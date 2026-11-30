@@ -7,6 +7,13 @@
   "compatibility_date": "2025-09-24",
   "compatibility_flags": ["nodejs_compat"],
   "main": "src/server.ts",
+  // Anti-clickjacking headers are added outside this repo, by a Response
+  // Header Transform Rule on the appmap.io zone (hostname eq appmap.io):
+  //   X-Frame-Options: SAMEORIGIN                (set)
+  //   Content-Security-Policy: frame-ancestors 'self'  (add)
+  // The CSP is added rather than set, so a policy sent by this worker or
+  // the legacy site is kept alongside it, and browsers enforce both. Pages
+  // that need to be framed by another site must be exempted in that rule.
   "routes": [{ "pattern": "appmap.io/*", "zone_name": "appmap.io" }],
   // Paired with `wrangler preview` in deploy-preview.yml. Worker Previews
   // require this block to exist; it may be empty when the Preview needs no
