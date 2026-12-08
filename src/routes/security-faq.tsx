@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/layout/Header";
 
-const securityFaqs = [
+const securityFaqs: { q: string; a: string; links?: { label: string; href: string }[] }[] = [
   {
     q: "Does AppMap send code or runtime data to the cloud?",
     a: "AppMap does not send traces to an AppMap-operated cloud. AppMap records, sanitizes, and compares traces in your developer environment or CI. Working AppMap traces stay in the developer environment. When Gold Traces are committed with the code, AppMap sanitizes them first. If the developer uses a hosted coding agent, some context goes to that provider. The provider's configuration and terms apply.",
@@ -21,6 +21,23 @@ const securityFaqs = [
   {
     q: "Does signing in with GitHub or GitLab give AppMap access to my code?",
     a: "No. GitHub and GitLab act as OAuth identity providers only. The requested scopes cover your email address and public profile, nothing else. AppMap requires no permissions to your hosted code.",
+  },
+  {
+    q: "What product telemetry does AppMap collect?",
+    a: "AppMap usage statistics and AppMap crash statistics are separate from runtime traces. Depending on the product and configuration, events can include product version, platform and session information, command or feature usage, and error details. Managed diagnostic reporting can include additional deployment and machine information. These diagnostics are not a cloud service for storing your application traces.",
+  },
+  {
+    q: "How do I turn off product telemetry?",
+    a: "For standard installations, set VS Code's Telemetry Level to off, or disable telemetry in the AppMap plugin settings in JetBrains. For a separately launched AppMap CLI, MCP server, coding agent or CI process using AppMap's shared telemetry client, set APPMAP_TELEMETRY_DISABLED=1 in the environment before starting that process. An IDE setting does not automatically govern independently launched processes. In managed deployments, a configured Splunk reporter can override individual IDE telemetry preferences; ask your administrator which policy applies.",
+    links: [
+      { label: "VS Code telemetry configuration", href: "https://github.com/getappmap/vscode-appland/blob/main/doc/telemetry.md" },
+      { label: "JetBrains organization configuration", href: "https://github.com/getappmap/appmap-intellij-plugin/blob/main/ORGANIZATION_CONFIGURATION.md" },
+      { label: "CLI telemetry configuration", href: "https://github.com/getappmap/appmap-js/blob/main/packages/telemetry/README.md" },
+    ],
+  },
+  {
+    q: "Is turning off telemetry the same as an offline or managed deployment?",
+    a: "No. Disabling telemetry does not disable all network traffic: sign-in, license checks, downloads, updates, remote configuration and hosted coding agents may still use the network. Enterprise deployments can use administrator-managed configuration, offline activation and internal distribution. Managed diagnostic reporting can be routed to a customer-controlled Splunk endpoint instead of the default telemetry service. Work with your administrator and AppMap to configure and verify the deployment's network requirements.",
   },
   {
     q: "How does AppMap work with MCP?",
@@ -78,6 +95,15 @@ function SecurityFaqPage() {
                     <span className="ml-4 text-[#ff07aa] transition-transform group-open:rotate-45">+</span>
                   </summary>
                   <p className="mt-3 text-[14.5px] leading-[1.6] text-[#a99fc7]">{f.a}</p>
+                  {f.links && (
+                    <ul className="mt-3 space-y-1 text-[14px]">
+                      {f.links.map((link) => (
+                        <li key={link.href}>
+                          <a href={link.href} className="text-[#ff07aa] hover:underline">{link.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </details>
               ))}
             </div>
