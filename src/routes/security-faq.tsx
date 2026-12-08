@@ -30,7 +30,7 @@ const securityFaqs: { q: string; a: string; links?: { label: string; href: strin
     q: "How do I turn off product telemetry?",
     a: "For standard installations, set VS Code's Telemetry Level to off, or disable telemetry in the AppMap plugin settings in JetBrains. For a separately launched AppMap CLI, MCP server, coding agent or CI process using AppMap's shared telemetry client, set APPMAP_TELEMETRY_DISABLED=1 in the environment before starting that process. An IDE setting does not automatically govern independently launched processes. In managed deployments, a configured Splunk reporter can override individual IDE telemetry preferences; ask your administrator which policy applies.",
     links: [
-      { label: "VS Code telemetry configuration", href: "https://github.com/getappmap/vscode-appland/blob/main/doc/telemetry.md" },
+      { label: "VS Code telemetry configuration", href: "https://github.com/getappmap/vscode-appland/blob/master/doc/telemetry.md" },
       { label: "JetBrains organization configuration", href: "https://github.com/getappmap/appmap-intellij-plugin/blob/main/ORGANIZATION_CONFIGURATION.md" },
       { label: "CLI telemetry configuration", href: "https://github.com/getappmap/appmap-js/blob/main/packages/telemetry/README.md" },
     ],
