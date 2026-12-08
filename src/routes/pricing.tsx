@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/layout/Header";
 
 const title =
-  "AppMap Pricing: Community, Team and Enterprise";
+  "Pricing: Community, Team and Enterprise | AppMap";
 const description =
-  "Free Community for eligible users. Team is $15 per developer per month for commercial use. Enterprise offers centrally managed deployment, security and support with custom pricing.";
+  "Community is free for eligible users. Team is $15 per developer per month with priority support. Enterprise is required when an organization deploys AppMap centrally.";
 const url = "https://appmap.io/pricing";
 
 export const Route = createFileRoute("/pricing")({
@@ -99,10 +99,10 @@ function PricingPage() {
               Pricing
             </div>
             <h1 className="mt-4 text-[40px] font-extrabold leading-[1.05] tracking-[-1.5px] text-[#f2effb] sm:text-[54px]">
-              Free to get started. Built for enterprise adoption.
+              Free for personal use and small businesses. Paid for larger organizations.
             </h1>
             <p className="mt-5 max-w-[760px] text-[17px] leading-[1.65] text-[#a99fc7]">
-              Start with AppMap Community if you qualify for free use. Team is a paid subscription for commercial development with priority support. Enterprise is for organizations standardizing AppMap across their engineering teams, with managed deployment, governance and support.
+              AppMap is open source. Community is free for eligible users, with everything included. Team adds priority support at $15 per developer per month. Enterprise is how organizations run AppMap: supported, centrally managed, and customized for your environment.
             </p>
           </div>
         </section>
@@ -116,7 +116,7 @@ function PricingPage() {
                 Free
               </div>
               <p className="mt-3 text-[14px] text-[#a99fc7]">
-                For personal use, education, noncommercial open-source projects, and small businesses with fewer than 250 employees and less than $10 million in annual revenue.
+                For personal use, education, noncommercial open-source projects, and businesses with fewer than 250 employees and less than $10 million in annual revenue.
               </p>
               <div className="mt-6 border-t border-[#2c2353]" />
               <Bullets items={community} />
@@ -136,7 +136,7 @@ function PricingPage() {
                 </span>
               </div>
               <p className="mt-3 text-[14px] text-[#a99fc7]">
-                For self-managed commercial development. A paid subscription is required for professional use in businesses with 250 or more employees or at least $10 million in annual revenue, and for government entities.
+                For teams running the behavioral review in CI who want the AppMap team on call. A paid subscription is required for professional use in businesses with 250 or more employees or at least $10 million in annual revenue, and for government entities.
               </p>
               <div className="mt-6 border-t border-[#2c2353]" />
               <Bullets items={team} />
@@ -153,7 +153,7 @@ function PricingPage() {
                 Contact us
               </div>
               <p className="mt-3 text-[14px] text-[#a99fc7]">
-                Custom pricing for organizations standardizing AppMap across teams. Required for centrally managed deployments.
+                Required when an organization deploys AppMap centrally.
               </p>
               <div className="mt-6 border-t border-[#2c2353]" />
               <Bullets items={enterprise} />
@@ -187,7 +187,7 @@ function PricingPage() {
               </ul>
             </div>
             <p className="mt-6 max-w-[820px] text-[16px] font-semibold leading-[1.6] text-[#f2effb]">
-              AppMap Enterprise is how organizations run it at scale: supported, centrally managed, and customized for your environment, with the AppMap team behind it.
+              AppMap is open source. AppMap Enterprise is how organizations run it: supported, centrally managed, and customized for your environment, with the AppMap team behind it.
             </p>
           </div>
         </section>
@@ -195,7 +195,7 @@ function PricingPage() {
         <section className="px-6 pb-24">
           <div className="mx-auto max-w-[1040px] text-center">
             <p className="text-[13px] text-[#a99fc7]">
-              Commercial subscription eligibility applies to AppMap offerings covered by our commercial terms. Rights granted under the licenses of open-source components remain unchanged. Use of the commercially licensed offerings is subject to the{" "}
+              Commercially licensed AppMap offerings are subject to the{" "}
               <a
                 href="https://appmap.io/community/terms-and-conditions.html"
                 target="_blank"
@@ -204,7 +204,7 @@ function PricingPage() {
               >
                 terms and conditions
               </a>
-              .
+              . The licenses of AppMap’s open-source components remain unchanged.
             </p>
           </div>
         </section>
