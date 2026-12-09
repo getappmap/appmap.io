@@ -155,11 +155,18 @@ async function fetchFromLegacySite(request: Request, origin: string): Promise<Re
     const resolved = location ? new URL(location, origin) : undefined;
     if (resolved && resolved.origin === new URL(origin).origin) {
       const target = (resolved.pathname || "/") + resolved.search;
-      // A redirect that only adds/removes a trailing slash or .html would
-      // ping-pong against the app's own slash-stripping redirect (e.g.
-      // /blog -> origin 308 /blog/ -> app 307 /blog -> ...). Serve the
-      // target's content directly instead of bouncing the browser.
-      if (normalizeLegacyPath(resolved.pathname) === normalizeLegacyPath(url.pathname)) {
+      // A redirect that only adds a trailing slash (/blog/post -> /blog/post/)
+      // goes to the browser as-is: the slash form is the canonical address
+      // (sitemap, canonical tag, internal links), and the worker serves it
+      // without the app's slash-stripping redirect (see the fetch handler).
+      const addsSlashOnly = resolved.pathname === url.pathname + "/";
+      // Other redirects that only add/remove .html (Pages strips .html from
+      // docs URLs) serve the target's content directly, so the .html address
+      // the docs' canonical tags use keeps returning 200.
+      if (
+        !addsSlashOnly &&
+        normalizeLegacyPath(resolved.pathname) === normalizeLegacyPath(url.pathname)
+      ) {
         const followed = await fetch(origin + target, {
           method: request.method,
           redirect: "manual",
@@ -225,36 +232,119 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   return brandedErrorResponse();
 }
 
+// Legacy-sitemap entries that must not be indexed, beyond the paths the
+// worker redirects (legacyRedirectLocation) — keep in step with
+// public/_redirects. Normalized paths, as normalizeLegacyPath returns them.
+const SITEMAP_EXCLUDE = new Set([
+  // public/_redirects sends these to /benchmarks
+  "/blog/2024/06/20/appmap-navie-swe-bench-leader",
+  "/blog/2024/06/20/appmap-swe-bench-leader",
+]);
+
+// Drop entries that redirect or are excluded, and drop <lastmod> from docs
+// entries: Jekyll stamps collection pages with the build time, so their
+// lastmod is always "now" and teaches Google to ignore it. Blog lastmod is
+// the post date, which is real.
+function filterLegacySitemap(xml: string): string {
+  return xml.replace(/<url>[\s\S]*?<\/url>\s*/g, (entry) => {
+    const loc = entry.match(/<loc>([^<]*)<\/loc>/)?.[1];
+    if (!loc) return entry;
+    let pathname: string;
+    try {
+      pathname = new URL(loc).pathname;
+    } catch {
+      return entry;
+    }
+    if (legacyRedirectLocation(pathname) || SITEMAP_EXCLUDE.has(normalizeLegacyPath(pathname)))
+      return "";
+    if (pathname.startsWith("/docs/")) return entry.replace(/\s*<lastmod>[^<]*<\/lastmod>/, "");
+    return entry;
+  });
+}
+
+const HSTS = "max-age=31536000";
+
+function withHsts(response: Response): Response {
+  if (response.headers.has("strict-transport-security")) return response;
+  // Responses from fetch() have immutable headers; copy before changing.
+  const copy = new Response(response.body, response);
+  copy.headers.set("strict-transport-security", HSTS);
+  return copy;
+}
+
+async function handle(request: Request, env: unknown, ctx: unknown): Promise<Response> {
+  const url = new URL(request.url);
+  const { pathname } = url;
+  // Plain HTTP is never served: one permanent hop to HTTPS. (Cloudflare's
+  // "Always Use HTTPS" does the same at the edge, if it's turned on.)
+  if (url.protocol === "http:" && url.hostname !== "localhost" && url.hostname !== "127.0.0.1") {
+    url.protocol = "https:";
+    return new Response(null, { status: 301, headers: { location: url.toString() } });
+  }
+  const location = legacyRedirectLocation(pathname);
+  if (location) {
+    return new Response(null, { status: 301, headers: { location } });
+  }
+  // The legacy site's sitemap (docs/blog, 200+ URLs), republished under
+  // a path the app doesn't own — the app serves its own /sitemap.xml.
+  // robots.txt lists both.
+  if (pathname === "/sitemap-docs.xml") {
+    const legacy = await fetchFromLegacySite(
+      new Request(new URL("/sitemap.xml", request.url), request),
+      legacyOrigin(env),
+    );
+    if (legacy && legacy.status === 200) {
+      const headers = new Headers(legacy.headers);
+      headers.delete("content-length");
+      headers.delete("etag");
+      headers.delete("content-encoding");
+      return new Response(filterLegacySitemap(await legacy.text()), { status: 200, headers });
+    }
+    if (legacy) return legacy;
+  }
+  if (LEGACY_PASSTHROUGH.has(normalizeLegacyPath(pathname))) {
+    const legacy = await fetchFromLegacySite(request, legacyOrigin(env));
+    if (legacy) return legacy;
+  }
+  const handler = await getServerEntry();
+  // Trailing-slash addresses belong to the legacy site (its blog posts and
+  // docs folders are canonical with the slash). The app's router would
+  // strip the slash with a 307 first, so ask the app about the slash-less
+  // path itself: if the app has no such page, serve the legacy page at the
+  // slash address with no redirect; if it does, redirect there permanently.
+  const isGet = request.method === "GET" || request.method === "HEAD";
+  if (isGet && pathname.length > 1 && pathname.endsWith("/")) {
+    const stripped = new URL(url);
+    stripped.pathname = pathname.replace(/\/+$/, "") || "/";
+    const appResponse = await normalizeCatastrophicSsrResponse(
+      await handler.fetch(new Request(stripped, request), env, ctx),
+    );
+    if (shouldTryLegacyFallback(request, appResponse)) {
+      const legacy = await fetchFromLegacySite(request, legacyOrigin(env));
+      return legacy ?? appResponse;
+    }
+    if (appResponse.status >= 200 && appResponse.status < 300) {
+      return new Response(null, {
+        status: 308,
+        headers: { location: stripped.pathname + stripped.search },
+      });
+    }
+    return appResponse;
+  }
+  const response = await handler.fetch(request, env, ctx);
+  const normalized = await normalizeCatastrophicSsrResponse(response);
+  if (shouldTryLegacyFallback(request, normalized)) {
+    const legacy = await fetchFromLegacySite(request, legacyOrigin(env));
+    if (legacy) return legacy;
+  }
+  return normalized;
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
-      const { pathname } = new URL(request.url);
-      const location = legacyRedirectLocation(pathname);
-      if (location) {
-        return new Response(null, { status: 301, headers: { location } });
-      }
-      // The legacy site's sitemap (docs/blog, 200+ URLs), republished under
-      // a path the app doesn't own — the app serves its own /sitemap.xml.
-      // robots.txt lists both.
-      if (pathname === "/sitemap-docs.xml") {
-        const legacy = await fetchFromLegacySite(
-          new Request(new URL("/sitemap.xml", request.url), request),
-          legacyOrigin(env),
-        );
-        if (legacy) return legacy;
-      }
-      if (LEGACY_PASSTHROUGH.has(normalizeLegacyPath(pathname))) {
-        const legacy = await fetchFromLegacySite(request, legacyOrigin(env));
-        if (legacy) return legacy;
-      }
-      const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
-      const normalized = await normalizeCatastrophicSsrResponse(response);
-      if (shouldTryLegacyFallback(request, normalized)) {
-        const legacy = await fetchFromLegacySite(request, legacyOrigin(env));
-        if (legacy) return legacy;
-      }
-      return normalized;
+      const response = await handle(request, env, ctx);
+      return new URL(request.url).protocol === "https:" ? withHsts(response) : response;
     } catch (error) {
       console.error(error);
       return brandedErrorResponse();
