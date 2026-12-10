@@ -4,7 +4,7 @@ import { SavingsCalculator } from "@/components/calculator/SavingsCalculator";
 
 const title = "AppMap Pricing: Community, Team, and Enterprise";
 const description =
-  "Community is free for individuals and organizations up to 25 developers. Team adds priority support at $15 per developer per month and is required above 25 developers. Enterprise is required for centrally managed deployment in your environment.";
+  "Community is free for eligible users. Team adds priority support at $15 per developer per month. Enterprise is required for centrally managed deployment in your environment.";
 const url = "https://appmap.io/pricing";
 
 export const Route = createFileRoute("/pricing")({
@@ -108,11 +108,15 @@ const whenYouNeed = [
 const planFaqs = [
   {
     q: "Can I use the CLI and skills on Community?",
-    a: "Yes. Community includes the AppMap CLI and skills for individuals and organizations up to 25 developers. An editor extension is not required.",
+    a: "Yes. Community includes the AppMap CLI and skills for eligible users: personal use, education, noncommercial open-source projects, and businesses below both size and revenue thresholds. An editor extension is not required.",
   },
   {
     q: "Does running a review in CI require Enterprise?",
     a: "No. Community and Team include behavioral review on your own repositories, including CI. Enterprise covers centrally managed deployment and the organization-wide controls and services described on this page. Contact AppMap to confirm the deployment scope.",
+  },
+  {
+    q: "When is a paid subscription required?",
+    a: "A paid subscription is required for professional use in businesses with 250 or more employees or at least $10 million in annual revenue, and for government entities. The licenses of AppMap’s open-source components remain unchanged.",
   },
   {
     q: "How is the developer count determined?",
@@ -134,10 +138,9 @@ function PricingPage() {
               Runtime evidence for your agent. Support for your team.
             </h1>
             <p className="mt-5 max-w-[820px] text-[17px] leading-[1.65] text-[#a99fc7]">
-              Start with the AppMap CLI and skills. Community is free for individuals and
-              organizations up to 25 developers. Team adds priority support at $15 per developer per
-              month and is required above 25 developers. Enterprise supports centrally managed
-              deployment in your environment.
+              Start with the AppMap CLI and skills. Community is free for eligible users.
+              Team adds priority support at $15 per developer per month. Enterprise supports
+              centrally managed deployment in your environment.
             </p>
           </div>
         </section>
@@ -151,7 +154,8 @@ function PricingPage() {
                 Free
               </div>
               <p className="mt-3 text-[14px] text-[#a99fc7]">
-                For individuals and organizations up to 25 developers who self-serve.
+                For personal use, education, noncommercial open-source projects, and businesses
+                with fewer than 250 employees and less than $10 million in annual revenue.
               </p>
               <div className="mt-6 border-t border-[#2c2353]" />
               <Bullets items={community} />
@@ -171,8 +175,9 @@ function PricingPage() {
                 </span>
               </div>
               <p className="mt-3 text-[14px] text-[#a99fc7]">
-                For organizations that want priority support with AppMap. Required above 25
-                developers.
+                For organizations that want priority support with AppMap. A paid subscription is
+                required for professional use in businesses with 250 or more employees or at least
+                $10 million in annual revenue, and for government entities.
               </p>
               <div className="mt-6 border-t border-[#2c2353]" />
               <Bullets items={team} />
@@ -203,6 +208,26 @@ function PricingPage() {
                   info@appmap.io
                 </a>
               </p>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="account-subscriptions" className="px-6 pb-14">
+          <div className="mx-auto max-w-[1120px] rounded-2xl border border-am-line bg-am-bg2 p-6 sm:p-8">
+            <h2 id="account-subscriptions" className="text-[22px] font-bold text-am-ink">
+              Account and subscriptions
+            </h2>
+            <p className="mt-3 max-w-[760px] text-[15px] leading-relaxed text-am-muted">
+              Sign in to your AppMap account to view subscription options or manage existing billing.
+              See the subscription guide for the steps to subscribe or manage your payment details.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+              <a href="https://getappmap.com" className="font-semibold text-am-ink underline underline-offset-4">
+                Sign in to manage subscriptions
+              </a>
+              <a href="/docs/reference/subscriptions.html" className="font-semibold text-am-ink underline underline-offset-4">
+                Subscription and billing guide
+              </a>
             </div>
           </div>
         </section>
@@ -349,7 +374,7 @@ function PricingPage() {
               >
                 terms and conditions
               </a>
-              .
+              . The licenses of AppMap’s open-source components remain unchanged.
             </p>
           </div>
         </section>
