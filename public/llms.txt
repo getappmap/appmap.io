@@ -37,6 +37,8 @@ AppMap operates no cloud data plane for traces. Working recordings normally stay
 - Contact AppMap to agree the covered developer count and deployment scope before purchase. Model and execution costs depend on the customer's chosen agent and environment; benchmark results are not a guaranteed bill.
 - [Skills license (MIT)](https://github.com/getappmap/skills/blob/main/LICENSE)
 - [Pricing](https://appmap.io/pricing): Compare Community, Team, and Enterprise.
+- [Account and subscriptions](https://getappmap.com/): Sign in to access existing account and subscription settings.
+- [Subscription guide](https://appmap.io/docs/reference/subscriptions.html): Official instructions for subscribing and managing billing.
 - [Savings scenario calculator](https://appmap.io/savings-calculator): Editable browser-only scenario comparing production and review remediation with Gold Traces running costs. Modeled values are not guaranteed ROI; blank annual costs are disclosed as unentered.
 - [Security FAQ](https://appmap.io/security-faq) and [Architecture](https://appmap.io/architecture): Review data handling and deployment before contacting AppMap.
 - [Temporary AppMap trial](https://appmap.io/security-faq#try-skills): An optional security-conscious prompt for trying AppMap on a temporary branch in a separate worktree or disposable checkout. It asks the agent to preserve existing work, set APPMAP_TELEMETRY_DISABLED=1 for trial CLI commands and separately started MCP servers, show the result and changes, and explain cleanup. A branch or worktree separates project changes but is not a security sandbox.
