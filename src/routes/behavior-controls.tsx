@@ -7,7 +7,7 @@ const description =
   "The control list behind AppMap's standards mapping: OWASP ASVS, CWE, and NIST SP 800-53 requirements a behavioral comparison can evidence.";
 const url = "https://appmap.io/behavior-controls";
 const intro =
-  "The Enterprise page maps seven public standards to the domains a behavioral comparison covers. Behind those standards are individual controls. This page lists the ones pulled from the publishers' own machine-readable sources: OWASP ASVS 4.0.3, CWE, and NIST SP 800-53 revision 5. Each entry carries a provisional classification. Shows means a behavioral comparison demonstrates the control directly. Supports means the comparison contributes evidence without being the whole answer. A review pass of these classifications is in progress. This list is illustrative, not a compliance certification.";
+  "The Enterprise page maps public standards to review questions a recorded scenario may help answer. This reference lists controls drawn from the publishers' own machine-readable sources: OWASP ASVS 4.0.3, CWE, and NIST SP 800-53 revision 5. Each entry carries a provisional review-question classification, not a detector-coverage claim. Shows means a captured scenario may directly demonstrate relevant behavior. Supports means it may contribute partial evidence. Verification applies only to the scenario that was captured. Review of these classifications is in progress. This list is illustrative, not validated detector coverage or a compliance certification.";
 
 export const Route = createFileRoute("/behavior-controls")({
   head: () => ({
@@ -18,7 +18,23 @@ export const Route = createFileRoute("/behavior-controls")({
       { property: "og:description", content: description },
       { property: "og:url", content: url },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://appmap.io/marketing-assets/og/og-card.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content:
+          "Code changes outrun our understanding. See how every change behaves before it merges.",
+      },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://appmap.io/marketing-assets/og/og-card.png" },
+      {
+        name: "twitter:image:alt",
+        content:
+          "Code changes outrun our understanding. See how every change behaves before it merges.",
+      },
     ],
     links: [{ rel: "canonical", href: url }],
   }),

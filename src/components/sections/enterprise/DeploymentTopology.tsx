@@ -3,11 +3,10 @@ const GOLD_BORDER = "rgba(255,7,170,.55)";
 const GOLD_BG = "rgba(255,7,170,.08)";
 const GRAY = "#5f54a0";
 
-const figureTitle =
-  "AppMap deployment topology: recording, storage, comparison, configuration, and reporting all inside your environment.";
+const figureTitle = "Example deployment with customer-managed execution and storage.";
 
 const caption =
-  "AppMap records, stores, compares, configures, and reports inside your environment. Telemetry routes to your internal observability stack, such as Splunk, or is disabled, so that data stays inside too. If the team chooses a hosted coding agent, some context goes to that provider, and the provider's configuration and terms apply.";
+  "Record and compare in your environment. Keep reviewed behavior with your code. Model access and telemetry follow your deployment settings.";
 
 /* ---------- reused chip grammar (from the branching workflow graphic) ---------- */
 
@@ -196,6 +195,7 @@ function Title({ x, y, children }: { x: number; y: number; children: string }) {
 export function DeploymentTopology() {
   return (
     <figure className="rounded-2xl border border-[#2c2353] bg-[#0d0a1a] p-4 sm:p-6">
+      <h3 className="mb-4 text-[17px] font-bold text-am-ink">{figureTitle}</h3>
       <div className="-mx-1 overflow-x-auto">
         <svg
           viewBox="0 0 1080 720"
@@ -222,37 +222,34 @@ export function DeploymentTopology() {
           <text x={40} y={39} fill="#a99fc7" fontSize={11} fontWeight={700} letterSpacing={1.2}>
             YOUR ENVIRONMENT
           </text>
-          <text x={186} y={39} fill="#a99fc7" fontSize={11}>
-            No AppMap cloud data plane.
-          </text>
 
           {/* ---------------- row 1 ---------------- */}
 
           {/* 1. developer workstation */}
           <Card x={32} y={70} w={400} h={250} />
-          <Title x={48} y={94}>Developer workstation</Title>
+          <Title x={48} y={94}>Coding workspace</Title>
           <text x={48} y={112} fill="#a99fc7" fontSize={10.5}>AppMap records and compares traces</text>
 
-          <Pill x={48} y={124} w={112} h={26} label="IDE (extension)" />
+          <Pill x={48} y={124} w={112} h={26} label="Agent + CLI" />
           <line x1={160} y1={137} x2={174} y2={137} stroke="#a78bfa" strokeWidth={1.6} markerEnd="url(#dt-arrow)" />
-          <Pill x={176} y={124} w={110} h={26} label="Language agent" />
+          <Pill x={176} y={124} w={110} h={26} label="Recorder" />
           <line x1={286} y1={137} x2={300} y2={137} stroke="#a78bfa" strokeWidth={1.6} markerEnd="url(#dt-arrow)" />
           <Pill x={302} y={124} w={92} h={26} label="Local traces" />
           <line x1={348} y1={150} x2={348} y2={164} stroke="#a78bfa" strokeWidth={1.6} markerEnd="url(#dt-arrow)" />
+          <Pill x={48} y={166} w={156} h={26} label="Editor views (optional)" />
           <Pill x={302} y={166} w={92} h={26} label="Query DB" />
 
-          <Pill x={48} y={196} w={100} h={26} label="MCP server" />
+          <Pill x={48} y={196} w={100} h={26} label="MCP (optional)" />
           <line x1={152} y1={209} x2={286} y2={209} stroke="#a78bfa" strokeWidth={1.6} markerStart="url(#dt-arrow)" markerEnd="url(#dt-arrow)" />
           <Pill x={290} y={196} w={104} h={26} label="Coding agent" />
-          <SmallBotSvg x={186} y={176} />
-          <SmallBotSvg x={202} y={176} color="#f59e0b" />
-          <text x={220} y={187} fill="#a99fc7" fontSize={10}>coding</text>
+          <SmallBotSvg x={216} y={176} />
+          <SmallBotSvg x={232} y={176} color="#f59e0b" />
+          <text x={250} y={187} fill="#a99fc7" fontSize={10}>coding</text>
 
           <TraceChipSvg x={48} y={236} scale={0.8} border="#2c2353" bg="#0f0b1d" />
           <TraceChipSvg x={84} y={236} scale={0.8} border="#2c2353" bg="#0f0b1d" />
           <Body x={124} y={232} w={296} h={60}>
-            <span style={{ fontFamily: "ui-monospace, monospace", color: MAIN }}>tmp/appmap</span> · working traces,
-            recorded locally, queried over MCP
+            <span style={{ fontFamily: "ui-monospace, monospace", color: MAIN }}>tmp/appmap</span> · working traces, recorded locally, queried by CLI or optional MCP
           </Body>
 
           {/* workstation -> repository */}
@@ -267,7 +264,7 @@ export function DeploymentTopology() {
             gold_traces/
           </text>
           <GoldStackSvg x={502} y={132} count={5} />
-          <Body x={500} y={182} w={186} h={40}>key traces, sanitized before commit</Body>
+          <Body x={500} y={182} w={186} h={40}>selected traces, reviewed and sanitized before commit</Body>
           <Body x={500} y={232} w={186} h={60}>versioned with the code, checkout delivers them</Body>
 
           {/* repository -> CI */}
@@ -293,13 +290,13 @@ export function DeploymentTopology() {
           <line x1={904} y1={240} x2={934} y2={240} stroke="#a78bfa" strokeWidth={1.6} markerEnd="url(#dt-arrow)" />
           <Pill x={938} y={227} w={94} h={26} label="PR comment" />
 
-          <Body x={768} y={272} w={264} h={36}>No outbound dependency on AppMap services</Body>
+          <Body x={768} y={272} w={264} h={36}>Uses your CI environment and configured model access.</Body>
 
           {/* ---------------- row 2 ---------------- */}
 
           {/* 4. extensions */}
           <Card x={32} y={360} w={246} h={112} />
-          <Title x={48} y={384}>Extensions</Title>
+          <Title x={48} y={384}>Editor views (optional)</Title>
           <Body x={46} y={392} w={218} h={72}>
             packaged for internal distribution or installed from the VS Code and JetBrains enterprise marketplaces
           </Body>
@@ -309,7 +306,8 @@ export function DeploymentTopology() {
           <Card x={292} y={360} w={246} h={112} />
           <Title x={308} y={384}>Agents and CLI</Title>
           <Body x={306} y={392} w={218} h={72}>
-            pulled from your language package registries (RubyGems, PyPI, npm, Maven Central)
+            Language recorders from package sources; CLI from release binaries. Internal
+            distribution for your environment.
           </Body>
           <path d="M 360 358 C 360 300, 231 250, 231 154" fill="none" stroke={GRAY} strokeWidth={1.5} strokeDasharray="5 4" markerEnd="url(#dt-arrow-gray)" />
 
@@ -320,8 +318,11 @@ export function DeploymentTopology() {
             APPMAP_CONFIG_URL
           </text>
           <Body x={566} y={408} w={218} h={62}>
-            one endpoint configures every install
-            <div>organization-registered installs, offline activation, internal distribution</div>
+            Shared configuration for managed installs
+            <div>
+              organization-registered installs, offline installation and activation support,
+              internal distribution
+            </div>
           </Body>
           <path d="M 600 358 C 540 352, 470 344, 424 326" fill="none" stroke={GRAY} strokeWidth={1.5} strokeDasharray="5 4" markerEnd="url(#dt-arrow-gray)" />
           <text x={512} y={348} textAnchor="middle" fill="#a99fc7" fontSize={9.5}>config</text>
@@ -330,18 +331,16 @@ export function DeploymentTopology() {
 
           {/* 7. internal observability */}
           <Card x={812} y={360} w={236} h={112} />
-          <Title x={828} y={384}>Internal observability</Title>
+          <Title x={828} y={384}>IDE usage telemetry</Title>
           <Body x={826} y={392} w={208} h={72}>
-            usage telemetry routed to your own stack (Splunk or similar), or disabled
+            Configured Splunk endpoint.
           </Body>
           <path d="M 300 322 C 300 334, 700 328, 1010 330 L 1010 356" fill="none" stroke={GRAY} strokeWidth={1.5} strokeDasharray="5 4" markerEnd="url(#dt-arrow-gray)" />
-          <text x={600} y={324} textAnchor="middle" fill="#a99fc7" fontSize={9.5}>telemetry</text>
-          <path d="M 950 322 L 950 356" fill="none" stroke={GRAY} strokeWidth={1.5} strokeDasharray="5 4" markerEnd="url(#dt-arrow-gray)" />
-          <text x={926} y={344} textAnchor="end" fill="#a99fc7" fontSize={9.5}>telemetry</text>
+          <text x={600} y={324} textAnchor="middle" fill="#a99fc7" fontSize={9.5}>IDE usage telemetry</text>
 
           {/* ---------------- row 3 ---------------- */}
           <Card x={32} y={490} w={1016} h={80} />
-          <Title x={48} y={518}>Self-hosted model endpoint</Title>
+          <Title x={48} y={518}>Self-hosted model endpoint (optional)</Title>
           <text x={48} y={538} fill="#a99fc7" fontSize={11}>the review and the agents use your model provider</text>
           <text x={48} y={557} fill="#f2effb" fontSize={11} fontWeight={700}>Bring your model. Keep your evidence.</text>
 
@@ -355,12 +354,19 @@ export function DeploymentTopology() {
             markerEnd="url(#dt-arrow-gray)"
           />
           <rect x={700} y={624} width={348} height={84} rx={14} fill="#0d0a1a" stroke={GRAY} strokeWidth={1.5} strokeDasharray="6 5" />
-          <text x={718} y={650} fill="#f2effb" fontSize={12.5} fontWeight={700}>Hosted coding agent (optional)</text>
-          <text x={718} y={670} fill="#a99fc7" fontSize={10.5}>some context goes to that provider</text>
-          <text x={718} y={688} fill="#a99fc7" fontSize={10.5}>provider&apos;s configuration and terms apply</text>
+          <text x={718} y={650} fill="#f2effb" fontSize={12.5} fontWeight={700}>Hosted model or agent (optional)</text>
+          <text x={718} y={670} fill="#a99fc7" fontSize={10.5}>Selected context uses your configured provider.</text>
         </svg>
       </div>
-      <figcaption className="mt-4 text-[13px] leading-[1.55] text-[#a99fc7]">{caption}</figcaption>
+      <figcaption className="mt-4 text-[13px] leading-[1.55] text-am-muted">{caption}</figcaption>
+      <a
+        href="https://appmap.io/docs/reference/telemetry.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-3 inline-block text-[13px] font-semibold text-am-brand hover:underline"
+      >
+        Telemetry controls
+      </a>
     </figure>
   );
 }

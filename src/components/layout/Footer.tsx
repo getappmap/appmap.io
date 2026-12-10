@@ -18,16 +18,25 @@ const cols: {
       { label: "Gold Traces", href: "/gold-traces" },
       { label: "Benchmarks", href: "/benchmarks" },
       { label: "Pricing", href: "/pricing" },
+      { label: "Savings calculator", href: "/savings-calculator" },
     ],
   },
   {
     heading: "Developers",
     links: [
+      { label: "Try with your agent", href: "/get-appmap" },
+      { label: "AppMap skills", href: "https://github.com/getappmap/skills" },
+      { label: "CLI + skills quickstart", href: "/cli-quickstart" },
+      {
+        label: "Agent docs",
+        href: "/docs/reference/gold-traces#installing-the-skills",
+        external: true,
+      },
       { label: "Docs", href: "/docs/appmap-docs", external: true },
       { label: "Support", href: "/support" },
       { label: "GitHub", href: "https://github.com/getappmap" },
-      { label: "VS Code", href: VSCODE_INSTALL_URL },
-      { label: "JetBrains", href: JETBRAINS_INSTALL_URL },
+      { label: "VS Code extension", href: VSCODE_INSTALL_URL },
+      { label: "JetBrains plugin", href: JETBRAINS_INSTALL_URL },
     ],
   },
   {

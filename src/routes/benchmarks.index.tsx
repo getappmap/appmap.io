@@ -475,7 +475,9 @@ grep -rn "ledger.write" src/
           <div className="mt-10">
             <h3 className="text-[19px] font-bold text-[#f2effb]">What the cost result means</h3>
             <p className="mt-3 max-w-[820px] text-[15.5px] leading-[1.7] text-[#a99fc7]">
-              In the primary study, a compact model reading traces solved every case at the lowest cost. Across the broader suite, the hybrid used a compact model for diagnosis and a frontier model for harder fixes. The trace reduced the search work before implementation. This is one internal study. The limits below apply.
+              In the primary study, a compact model reading traces solved every case at the lowest cost. Across the broader suite, the hybrid used a compact model for diagnosis and a frontier model for harder fixes. The trace reduced the search work before implementation. This is one internal study. Model and execution costs depend on your
+              chosen coding agent and environment. These measurements describe the study runs, not a
+              guaranteed bill. The limits below apply.
             </p>
           </div>
 
@@ -566,7 +568,7 @@ grep -rn "ledger.write" src/
           </ul>
           <div className="mt-9 flex flex-wrap items-start gap-3.5">
             <Link to="/get-appmap" className="rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)]">
-              Get AppMap
+              Try with your agent
             </Link>
           </div>
           <div className="mt-5">

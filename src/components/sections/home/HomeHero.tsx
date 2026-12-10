@@ -70,7 +70,7 @@ export function HomeHero({ variant = "B" }: { variant?: HeroVariant }) {
 
         <HeroBehaviorComparison />
 
-        <InstallPanels />
+        <InstallPanels variant={variant} />
       </div>
     </section>
   );
@@ -79,7 +79,7 @@ export function HomeHero({ variant = "B" }: { variant?: HeroVariant }) {
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff07aa]";
 
-function InstallPanels() {
+function InstallPanels({ variant }: { variant: HeroVariant }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const fallbackRef = useRef<HTMLTextAreaElement>(null);
 
@@ -117,6 +117,7 @@ function InstallPanels() {
           </button>
           <Link
             to="/get-appmap"
+            search={{ hero: variant }}
             className={`text-[13.5px] font-semibold text-[#f2effb] underline decoration-[#ff07aa] underline-offset-4 hover:text-[#ff07aa] ${focusRing}`}
           >
             Try with your agent

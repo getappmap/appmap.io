@@ -11,7 +11,7 @@ const CASING = "#131024";
 const BRANCHES = [
   { name: "agents/frontend", color: "#8b5cf6" },
   { name: "agents/paid-api", color: "#f59e0b" },
-  { name: "claude/python-api", color: "#34d399" },
+  { name: "agents/python-api", color: "#34d399" },
 ];
 
 /* ---------------- micro artifact thumbnails ---------------- */
@@ -323,7 +323,7 @@ const ROWS: Row[] = [
     kind: "commit",
     rail: 0,
     color: MAIN,
-    msg: "Release v1.3, baseline of 38 Gold Traces on main",
+    msg: "Release baseline, selected Gold Traces on main",
     author: "github-actions[bot]",
     chip: "gold_traces/",
     tone: "gold",
@@ -331,7 +331,7 @@ const ROWS: Row[] = [
   { kind: "out", rail: 1, msg: "agents/frontend: plan and nav work", author: "frontend-agent[bot]" },
   { kind: "out", rail: 2, msg: "agents/paid-api: quota on paid endpoints", author: "api-agent[bot]" },
   { kind: "commit", rail: 1, color: BRANCHES[0].color, artifact: "dep" },
-  { kind: "out", rail: 3, msg: "claude/python-api: middleware seam", author: "claude" },
+  { kind: "out", rail: 3, msg: "agents/python-api: middleware seam", author: "python-agent[bot]" },
   { kind: "commit", rail: 2, color: BRANCHES[1].color, artifact: "seq" },
   { kind: "commit", rail: 3, color: BRANCHES[2].color, artifact: "trace" },
   { kind: "commit", rail: 1, color: BRANCHES[0].color, artifact: "seq" },
@@ -352,12 +352,12 @@ const ROWS: Row[] = [
     color: "#F87171",
     msg: "Behavioral review: timeout composed twice on the fallback path",
     author: "appmap-review",
-    chip: "blocked before merge",
+    chip: "Review finding before merge",
     chipTone: "red",
     tone: "red",
   },
   { kind: "commit", rail: 2, color: BRANCHES[1].color, artifact: "seq" },
-  { kind: "merge", rail: 2, note: "compared to the gold traces on main: 1 changed, 1 new" },
+  { kind: "merge", rail: 2, note: "compared to the gold traces on main: recorded change reviewed" },
   { kind: "flow", note: "ci records fresh traces, the baseline advances" },
   {
     kind: "commit",
@@ -375,8 +375,8 @@ const ROWS: Row[] = [
     kind: "commit",
     rail: 0,
     color: MAIN,
-    msg: "Release v1.4.0, baseline frozen with the tag",
-    author: "elizabeth",
+    msg: "Release tag, selected baseline frozen",
+    author: "reviewer",
     chip: "gold_traces/",
     tone: "gold",
   },
@@ -662,20 +662,20 @@ type MRow =
   | { kind: "flow" };
 
 const M_ROWS: MRow[] = [
-  { kind: "commit", rail: 0, color: MAIN, art: "stack3", label: "38 Gold Traces on main", labelColor: "#ffb3e0" },
+  { kind: "commit", rail: 0, color: MAIN, art: "stack3", label: "Selected Gold Traces on main", labelColor: "#ffb3e0" },
   { kind: "out", rail: 1 },
   { kind: "out", rail: 2 },
   { kind: "commit", rail: 1, color: M_BRANCH_COLORS[0], art: "chip" },
   { kind: "commit", rail: 2, color: M_BRANCH_COLORS[1], art: "chip" },
-  { kind: "blocked", rail: 2, label: "blocked before merge" },
+  { kind: "blocked", rail: 2, label: "Review finding before merge" },
   { kind: "commit", rail: 2, color: M_BRANCH_COLORS[1], art: "chip" },
-  { kind: "merge", rail: 2, label: "1 changed, 1 new" },
+  { kind: "merge", rail: 2, label: "recorded change reviewed" },
   { kind: "flow" },
   { kind: "commit", rail: 0, color: MAIN, art: "plus", label: "baseline advances", labelColor: "#6d6395" },
   { kind: "commit", rail: 1, color: M_BRANCH_COLORS[0], art: "chip" },
   { kind: "merge", rail: 1, label: "behavior held" },
   { kind: "flow" },
-  { kind: "commit", rail: 0, color: MAIN, art: "stack2", label: "v1.4.0, baseline frozen", labelColor: "#ffb3e0" },
+  { kind: "commit", rail: 0, color: MAIN, art: "stack2", label: "Release tag, baseline frozen", labelColor: "#ffb3e0" },
 ];
 
 const M_OUT: Record<number, number> = {};
@@ -849,9 +849,14 @@ function MobileGraph() {
       className="overflow-hidden rounded-2xl border border-[#2c2353] p-3"
       style={{ background: "linear-gradient(180deg, #131024 0%, #0f0b1d 100%)" }}
     >
+      <div className="mb-2 flex items-center justify-between">
+        <span className="text-[10px] font-bold uppercase tracking-[1.2px] text-[#a99fc7]">
+          Example workflow
+        </span>
+      </div>
       <div className="grid grid-cols-2" style={{ gap: 6 }}>
         <RoleCard icon={<TargetIcon />} title="main · gold_traces/" titleColor="#ffb3e0" role="the baseline" pink />
-        <RoleCard icon={<MonitorBot />} title="appmap-review" titleColor="#ff8ad2" role="monitoring with Gold Traces" pink />
+        <RoleCard icon={<MonitorBot />} title="appmap-review" titleColor="#ff8ad2" role="reviewing recorded scenarios" pink />
         <RoleCard icon={<SmallBot color="#8b5cf6" size={16} />} title="agents/frontend" titleColor="#8b5cf6" role="coding" />
         <RoleCard icon={<SmallBot color="#f59e0b" size={16} />} title="agents/paid-api" titleColor="#f59e0b" role="coding" />
       </div>
@@ -863,8 +868,8 @@ function MobileGraph() {
       </div>
 
       <div className="mt-3 border-t border-[#2c2353] pt-2.5 text-[11px] text-[#6d6395]">
-        Coding agents work the branches. The monitor compares every change against the Gold Traces on main. The
-        release freezes the set.
+        Coding agents work the branches. Review compares recorded scenarios against the Gold Traces
+        on main. The release freezes the selected baseline.
       </div>
     </div>
   );
@@ -884,6 +889,11 @@ export function BranchingWorkflow() {
         className="hidden overflow-hidden rounded-2xl border border-[#2c2353] sm:block"
         style={{ background: "linear-gradient(180deg, #131024 0%, #0f0b1d 100%)" }}
       >
+        <div className="flex items-center justify-end border-b border-[#2c2353]/70 px-4 py-2 sm:px-5">
+          <span className="text-[10.5px] font-bold uppercase tracking-[1.3px] text-[#a99fc7]">
+            Example workflow
+          </span>
+        </div>
         <div className="relative">
           <div className="overflow-x-auto">
             <div className="min-w-[880px] p-4 sm:p-5">
@@ -910,8 +920,9 @@ export function BranchingWorkflow() {
           />
         </div>
         <div className="border-t border-[#2c2353] px-4 py-3 text-[12.5px] text-[#6d6395] sm:px-5">
-          Every branch is cut from main and returns to main. The Gold Traces live on main. Fresh traces
-          from the branch are compared against them at review, and the baseline advances after the merge.
+          Every branch is cut from main and returns to main. Selected Gold Traces live on main.
+          Fresh traces from recorded scenarios on the branch are compared against them at review,
+          and the baseline advances after the merge.
         </div>
       </div>
     </>

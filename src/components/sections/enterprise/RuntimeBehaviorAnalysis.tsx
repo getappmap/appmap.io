@@ -149,7 +149,9 @@ function Glyph({ kind, x, y }: { kind: GlyphKind; x: number; y: number }) {
           <path d="M1 8 Q1 12 5 12 L13 12" {...p} />
         </>
       )}
-      {kind === "shield" && <path d="M7 1 L13 3.5 V7.5 Q13 11.5 7 13.5 Q1 11.5 1 7.5 V3.5 Z" {...p} />}
+      {kind === "shield" && (
+        <path d="M7 1 L13 3.5 V7.5 Q13 11.5 7 13.5 Q1 11.5 1 7.5 V3.5 Z" {...p} />
+      )}
       {kind === "brackets" && (
         <>
           <path d="M5 2 L1 7 L5 12" {...p} />
@@ -167,7 +169,10 @@ function Glyph({ kind, x, y }: { kind: GlyphKind; x: number; y: number }) {
       {kind === "gear" && (
         <>
           <circle cx={7} cy={7} r={3} {...p} />
-          <path d="M7 0.6 V2.4 M7 11.6 V13.4 M0.6 7 H2.4 M11.6 7 H13.4 M2.6 2.6 L3.8 3.8 M10.2 10.2 L11.4 11.4 M11.4 2.6 L10.2 3.8 M3.8 10.2 L2.6 11.4" {...p} />
+          <path
+            d="M7 0.6 V2.4 M7 11.6 V13.4 M0.6 7 H2.4 M11.6 7 H13.4 M2.6 2.6 L3.8 3.8 M10.2 10.2 L11.4 11.4 M11.4 2.6 L10.2 3.8 M3.8 10.2 L2.6 11.4"
+            {...p}
+          />
         </>
       )}
       {kind === "linked" && (
@@ -215,7 +220,10 @@ function Bug({ x, y, angle, eyeId }: { x: number; y: number; angle: number; eyeI
   return (
     <g transform={`translate(${x},${y}) rotate(${angle})`}>
       {/* legs */}
-      <path d="M-6 -5 L-10 -9 M0 -6 L0 -11 M6 -5 L10 -9 M-6 5 L-10 9 M0 6 L0 11 M6 5 L10 9" {...s} />
+      <path
+        d="M-6 -5 L-10 -9 M0 -6 L0 -11 M6 -5 L10 -9 M-6 5 L-10 9 M0 6 L0 11 M6 5 L10 9"
+        {...s}
+      />
       {/* body */}
       <ellipse cx={0} cy={0} rx={8.5} ry={5.6} fill="#17102c" stroke="#F87171" strokeWidth={1.4} />
       <path d="M-6 0 H6" {...s} strokeWidth={0.9} />
@@ -255,7 +263,6 @@ export function InteractionWeb() {
     }, 3200);
     return () => window.clearInterval(id);
   }, []);
-
 
   return (
     <svg
@@ -374,7 +381,7 @@ export function InteractionWeb() {
 
 type StandardItem =
   | { type: "group"; label: string }
-  | { type: "row"; s: string; asks: string; captured: { value: string; unit?: string }[] };
+  | { type: "row"; s: string; asks: string; evidence: string };
 
 const STANDARD_ITEMS: StandardItem[] = [
   { type: "group", label: "Resilience, reliability, stability" },
@@ -382,138 +389,107 @@ const STANDARD_ITEMS: StandardItem[] = [
     type: "row",
     s: "ISO/IEC 25010:2023",
     asks: "Faultlessness, availability, fault tolerance, recoverability, time behaviour.",
-    captured: [{ value: "26 of 40", unit: "sub-characteristics" }],
+    evidence: "Observed failure handling, recovery, and timing in the captured scenario.",
   },
   {
     type: "row",
     s: "AWS Well-Architected, Reliability",
     asks: "Timeouts, retries, idempotency, changes tested before deploy.",
-    captured: [{ value: "7 of 13", unit: "questions" }],
+    evidence: "Timeout, retry, and idempotency relationships in the captured request.",
   },
   {
     type: "row",
     s: "DORA metrics / SRE readiness",
     asks: "Change failure rate, rework rate, dependencies, performance.",
-    captured: [
-      { value: "3 of 5", unit: "metrics" },
-      { value: "4 of 6", unit: "areas" },
-    ],
+    evidence: "Recorded change evidence and scenario results for review.",
   },
   {
     type: "row",
     s: "Operational resilience (US Sound Practices, UK PRA SS1/21)",
     asks: "Resilient system management, dependency mapping, scenario testing.",
-    captured: [{ value: "2 of 7 · 2 of 5" }],
+    evidence: "Dependency and scenario behavior captured for the selected path.",
   },
   { type: "group", label: "Change control and audit" },
   {
     type: "row",
     s: "EU DORA (2022/2554)",
     asks: "Every change tested, assessed, and verified. Dynamic testing in code review.",
-    captured: [{ value: "10 of 18", unit: "provisions" }],
+    evidence: "Before-and-after recordings for the tested change.",
   },
   {
     type: "row",
     s: "SOC 2 CC8 / SOX ITGC",
     asks: "Changes tested, documented, tracked, compared to a baseline.",
-    captured: [{ value: "9 of 17", unit: "points of focus" }],
+    evidence: "Recorded comparison and review artifacts for selected scenarios.",
   },
   {
     type: "row",
     s: "FFIEC (Development and Maintenance, 2024)",
     asks: "Test results kept. Unanticipated effects of a change found.",
-    captured: [{ value: "3 of 6", unit: "objectives" }],
+    evidence: "Test-linked runtime evidence for the captured path.",
   },
   { type: "group", label: "Security and secure development" },
   {
     type: "row",
     s: "OWASP Top 10 (2025) / ASVS 5.0",
     asks: "Access control, injection, authentication, logging, error handling.",
-    captured: [{ value: "6 of 10 · 242 of 345", unit: "requirements" }],
+    evidence:
+      "Observed access-control, injection, authentication, logging, or error-path relationships when exercised.",
   },
   {
     type: "row",
     s: "CWE Top 25 (2025)",
     asks: "Race conditions, missing authorization, unbounded resource use.",
-    captured: [{ value: "19 of 25" }],
+    evidence:
+      "Observed execution relevant to a reviewed weakness, without implying detection coverage.",
   },
   {
     type: "row",
     s: "NIST SSDF (SP 800-218)",
     asks: "Test executable code before release. Root-cause vulnerabilities.",
-    captured: [{ value: "8 of 19", unit: "practices" }],
+    evidence: "Recorded test behavior and root-cause evidence for the exercised path.",
   },
   {
     type: "row",
     s: "PCI DSS v4.0.1, Req 6",
     asks: "Code reviewed before release. Security impact of every change.",
-    captured: [{ value: "8 of 19", unit: "requirements" }],
+    evidence: "Before-and-after evidence for the captured change scenario.",
   },
 ];
 
-const STAGES = ["Develop", "Push", "PR", "CI", "Deploy", "Prod"] as const;
-
-const APPROACH_ROWS: { name: string; active: string[]; misses: string; appmap?: boolean }[] = [
+const APPROACH_ROWS: { name: string; question: string; info: string; appmap?: boolean }[] = [
   {
-    name: "Senior engineers reading diffs",
-    active: ["PR"],
-    misses: "Too many diffs to read. Approval becomes a formality.",
+    name: "Engineers reading diffs",
+    question: "Is this change correct, clear, and maintainable?",
+    info: "The diff, the surrounding code, and the reviewer's knowledge of the system.",
   },
   {
-    name: "AI code reviewers",
-    active: ["PR"],
-    misses: "Faster approval of the same guess about what the code does.",
+    name: "AI code review",
+    question: "Does the change contain likely bugs, risks, or style issues?",
+    info: "Source code and, in some tools, code graphs, sandboxed runs, or context from connected tools.",
   },
   {
-    name: "Test suites in CI",
-    active: ["CI"],
-    misses: "Green on every assertion. Silent on everything nobody asserted.",
+    name: "Tests, locally and in CI",
+    question: "Do the asserted outcomes still hold?",
+    info: "The assertions the team wrote, run on a developer machine or in CI.",
   },
   {
     name: "Linters, SAST, scanners",
-    active: ["PR", "CI"],
-    misses: "Clean against the list. The bug is not on the list.",
+    question: "Does the code match known risky patterns?",
+    info: "Rules applied to source code and dependencies.",
   },
   {
-    name: "Change boards, checklists",
-    active: ["Deploy"],
-    misses: "Everyone signed. No one saw it run.",
+    name: "Monitoring and incident review",
+    question: "How is the released software behaving?",
+    info: "Production telemetry, after users are running the change.",
   },
   {
-    name: "Canaries, APM, incident review",
-    active: ["Deploy", "Prod"],
-    misses: "Every fix is code and token churn. Or the customer finds it first.",
-  },
-  {
-    name: "AppMap behavioral comparison",
-    active: ["Develop", "Push", "PR", "CI"],
-    misses:
-      "Compares what the change did when it ran against the baseline, in development and again in CI.",
+    name: "AppMap recorded behavior",
+    question: "What did this change actually do when it ran?",
+    info: "Recorded requests, internal calls, and queries from your tests or requests, compared with saved behavior. It adds the interactions that only appear in a run, for the scenarios recorded.",
     appmap: true,
   },
 ];
-
-function StageTrack({ active, appmap }: { active: string[]; appmap?: boolean }) {
-  return (
-    <div className="flex items-start gap-3">
-      {STAGES.map((s) => {
-        const on = active.includes(s);
-        return (
-          <div key={s} className="flex w-[42px] flex-col items-center gap-1.5">
-            <span
-              className="h-3 w-3 rounded-full border"
-              style={{
-                background: on ? (appmap ? "#FF07AA" : "#F87171") : "#2c2353",
-                borderColor: on ? (appmap ? "#FF07AA" : "#F87171") : "#3f3566",
-              }}
-            />
-            <span className="text-[10px] leading-none text-[#a99fc7]">{s}</span>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
 
 /* ---------------- reusable graphic panel ---------------- */
 
@@ -532,7 +508,6 @@ export function InteractionWebPanel() {
 
 /* ---------------- section ---------------- */
 
-
 export function RuntimeBehaviorAnalysis() {
   return (
     <section id="runtime-behavior-analysis" className="px-6 pt-14 pb-20">
@@ -540,15 +515,20 @@ export function RuntimeBehaviorAnalysis() {
         <div className="text-[12px] font-bold uppercase tracking-[1.5px] text-[#ff07aa]">
           Runtime behavior analysis
         </div>
-        <h1 className="mt-4 text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-          Find the bugs between the components.
-        </h1>
+        <h2 className="mt-4 text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
+          Catch security issues and breaking changes before the PR merges.
+        </h2>
 
         <section className="px-0 pt-10 pb-2">
           <div className="mx-auto max-w-[840px] border-t border-b border-[#2c2353] py-10 text-center">
-            <div className="text-[12px] font-bold uppercase tracking-[1.5px] text-[#ff07aa]">Independent runtime evidence</div>
+            <div className="text-[12px] font-bold uppercase tracking-[1.5px] text-[#ff07aa]">
+              Runtime evidence
+            </div>
             <p className="mt-4 text-[17px] leading-[1.65] text-[#f2effb]">
-              A coding agent should not be the only judge of its own change. AppMap records behavior from the running application, outside the agent's reasoning. The agent can query it, the reviewer can inspect it, and the organization can keep the evidence in its own environment. The agent explains the evidence. It does not create it.
+              A coding agent should not be the only judge of its own change. AppMap records behavior
+              from the running application, outside the agent's reasoning. The agent can query it,
+              the reviewer can inspect it, and the organization can keep the evidence in its own
+              environment. The agent explains the evidence. It does not create it.
             </p>
           </div>
         </section>
@@ -556,31 +536,32 @@ export function RuntimeBehaviorAnalysis() {
         <div className="mt-8">
           <InteractionWebPanel />
         </div>
-        <p className="mt-3 text-[12.5px] text-[#a99fc7]/70">AppMap reports every behavior defect, whether it has a name or not. We have named 496 of them so far. <a href="https://github.com/evlawler/appmap-rules" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#ff07aa] hover:underline">Read the list &rarr;</a></p>
-
+        <p className="mt-3 text-[12.5px] text-[#a99fc7]/70">
+          AppMap reports observed behavioral differences in recorded scenarios. Named patterns can
+          help explain findings, and unnamed interactions can also appear in the comparison.
+        </p>
 
         {/* approaches table */}
         <h3 className="mt-16 text-[21px] font-bold tracking-[-0.4px] text-[#f2effb]">
-          Agents outrun every check
+          Add runtime evidence to the review
         </h3>
         <p className="mt-3 max-w-[820px] text-[15px] leading-[1.65] text-[#a99fc7]">
-          Agents now produce more changes than any stage of the pipeline can absorb. Reviewers skim,
-          test suites check only what was asserted, scanners match a catalog, and production finds the
-          rest. The agent that wrote the change is the one that has to fix it, and it is working in
-          development. AppMap compares runtime behavior there, and again in CI, before merge.
+          Tests, static analysis, agent review, and production observation each answer different
+          questions. AppMap complements them with observed relationships from recorded scenarios in
+          development and CI, within the limits of the paths that ran.
         </p>
         <div className="mt-6 overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#16112b]">
-          <table className="w-full min-w-[900px] border-collapse text-left">
+          <table className="w-full min-w-[760px] border-collapse text-left">
             <thead>
               <tr className="border-b border-[#2c2353]">
                 <th className="px-5 py-4 text-[12px] font-bold uppercase tracking-[1.2px] text-[#a99fc7]">
                   Approach
                 </th>
                 <th className="px-5 py-4 text-[12px] font-bold uppercase tracking-[1.2px] text-[#a99fc7]">
-                  When it runs
+                  Question it answers
                 </th>
                 <th className="px-5 py-4 text-[12px] font-bold uppercase tracking-[1.2px] text-[#a99fc7]">
-                  Why it fails
+                  Information it uses
                 </th>
               </tr>
             </thead>
@@ -599,10 +580,10 @@ export function RuntimeBehaviorAnalysis() {
                   >
                     {r.name}
                   </td>
-                  <td className="px-5 py-4">
-                    <StageTrack active={r.active} appmap={r.appmap} />
+                  <td className="px-5 py-4 text-[14px] leading-[1.55] text-[#f2effb]">
+                    {r.question}
                   </td>
-                  <td className="px-5 py-4 text-[14px] leading-[1.55] text-[#a99fc7]">{r.misses}</td>
+                  <td className="px-5 py-4 text-[14px] leading-[1.55] text-[#a99fc7]">{r.info}</td>
                 </tr>
               ))}
             </tbody>
@@ -614,7 +595,8 @@ export function RuntimeBehaviorAnalysis() {
           Answers to the questions you are already asking
         </h3>
         <p className="mt-3 max-w-[820px] text-[15px] leading-[1.65] text-[#a99fc7]">
-          Every review below asks what changed and what was tested. AppMap answers with a record of how the application behaved.
+          Every review below asks what changed and what was tested. AppMap answers with a record of
+          how the application behaved.
         </p>
         <div className="mt-6 overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#16112b]">
           <table className="w-full min-w-[760px] border-collapse text-left">
@@ -627,7 +609,7 @@ export function RuntimeBehaviorAnalysis() {
                   What it asks
                 </th>
                 <th className="px-5 py-4 text-[12px] font-bold uppercase tracking-[1.2px] text-[#a99fc7]">
-                  Captured in dev and CI by AppMap
+                  What a recorded scenario can show
                 </th>
               </tr>
             </thead>
@@ -644,27 +626,29 @@ export function RuntimeBehaviorAnalysis() {
                   </tr>
                 ) : (
                   <tr key={item.s} className="border-b border-[#2c2353] last:border-b-0 align-top">
-                    <td className="px-5 py-3.5 text-[14px] font-semibold text-[#f2effb]">{item.s}</td>
-                    <td className="px-5 py-3.5 text-[14px] leading-[1.55] text-[#a99fc7]">{item.asks}</td>
-                    <td className="lg:whitespace-nowrap px-5 py-3.5 text-[14px] font-semibold text-[#f2effb]">
-                      {item.captured.map((c, i) => (
-                        <span key={i}>
-                          {c.value}
-                          {c.unit && <span className="font-normal text-[#a99fc7]"> {c.unit}</span>}
-                          {i < item.captured.length - 1 && <span className="text-[#a99fc7]"> · </span>}
-                        </span>
-                      ))}
+                    <td className="px-5 py-3.5 text-[14px] font-semibold text-[#f2effb]">
+                      {item.s}
+                    </td>
+                    <td className="px-5 py-3.5 text-[14px] leading-[1.55] text-[#a99fc7]">
+                      {item.asks}
+                    </td>
+                    <td className="px-5 py-3.5 text-[14px] leading-[1.55] text-[#f2effb]">
+                      {item.evidence}
                     </td>
                   </tr>
-                )
+                ),
               )}
             </tbody>
           </table>
         </div>
         <p className="mt-3 text-[12.5px] text-[#a99fc7]/70">
-          Illustrative mapping, not a compliance certification. Counts are our reading of each standard's public text.
+          Illustrative review-question mapping, not validated detector coverage or a compliance
+          certification. Evidence applies only to captured scenarios and their recorded behavior.
         </p>
-        <p className="mt-2 text-[12.5px] text-[#a99fc7]/70">These are the questions reviewers already ask. The recording also answers the ones no standard has written down yet.</p>
+        <p className="mt-2 text-[12.5px] text-[#a99fc7]/70">
+          These are the questions reviewers already ask. The recording also answers the ones no
+          standard has written down yet.
+        </p>
         <p className="mt-3 text-[14px]">
           <a href="/behavior-controls" className="font-semibold text-[#ff07aa] hover:underline">
             The control list behind this mapping &rarr;

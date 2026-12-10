@@ -22,7 +22,7 @@ const panels = [
 
 export function BehavioralReview() {
   return (
-    <section className="border-b border-[#2c2353] px-6 py-20">
+    <section id="behavioral-review" className="scroll-mt-20 border-b border-[#2c2353] px-6 py-20">
       <div className="mx-auto max-w-[1120px]">
         <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.8px] text-[color:var(--color-am-ink)] sm:text-[34px]">
           Find problems that only show up when the code runs.
@@ -31,7 +31,8 @@ export function BehavioralReview() {
           Deep runtime evidence adds to what the code review shows. See performance problems, security and correctness issues, and unexpected changes while the code is still in development.
         </p>
         <p className="mt-3 max-w-[700px] text-[16px] text-[color:var(--color-am-muted)]">
-          The traces give coding agents runtime knowledge they cannot obtain any other way, current at every commit.
+          Recorded traces add observed runtime relationships to tests, static analysis, and agent
+          review. Rerun the covered scenarios to refresh the evidence for a later change.
         </p>
         <p className="mt-3 max-w-[700px] text-[16px] text-[color:var(--color-am-muted)]">
           Teams start free in their own repositories. AppMap Enterprise adds airgapped deployment, internal distribution, organization-registered installs, and telemetry into your internal observability systems for running Gold Trace programs at scale.
@@ -48,7 +49,8 @@ export function BehavioralReview() {
             className="aspect-[16/8] w-full rounded-xl border border-[color:var(--color-am-line)] bg-[color:var(--color-am-bg2)] object-cover shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
           />
           <div className="mt-3 text-center text-[13px] text-[color:var(--color-am-muted)]">
-            Sequence diagram view. Fully interactive in your editor. Each trace captures the full request path from HTTP to database.
+            Sequence diagram view. Interactive as a generated diagram or in an editor. This view
+            shows the request path captured in the recording.
           </div>
         </div>
 

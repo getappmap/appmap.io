@@ -33,8 +33,7 @@ export function Reviews() {
           What developers say about AppMap
         </h2>
         <p className="mt-3 max-w-[720px] text-[16px] text-[#a99fc7]">
-          Rated five stars by developers across the Visual Studio Code and JetBrains
-          marketplaces, from a community of more than 100,000 developers.
+          Selected reviews from the Visual Studio Code and JetBrains marketplaces.
         </p>
 
         <div className="marquee-scroll relative mt-9 overflow-hidden [@media(prefers-reduced-motion:reduce)]:overflow-x-auto">

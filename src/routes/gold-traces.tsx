@@ -4,7 +4,7 @@ import { VSCODE_INSTALL_URL, JETBRAINS_INSTALL_URL } from "@/components/layout/H
 
 const title = "AppMap Gold Traces | AppMap";
 const description =
-  "Gold Traces are curated recordings of runtime behavior, versioned in git with the code. Developers read them as diagrams. Coding agents query them over MCP.";
+  "Gold Traces are curated recordings of runtime behavior, versioned in git with the code. Coding agents read them with the AppMap CLI and skills or MCP. Developers inspect them as diagrams.";
 const url = "https://appmap.io/gold-traces";
 
 export const Route = createFileRoute("/gold-traces")({
@@ -90,47 +90,58 @@ function GoldTracesPage() {
               AppMap Gold Traces
             </h1>
             <p className="mt-5 max-w-[780px] text-[19px] leading-[1.6] text-[#a99fc7]">
-              Runtime behavior an agent could not otherwise obtain. Current at every commit. The
-              baseline every change is verified against.
+              Selected recordings of how covered scenarios behaved, versioned with the code. Query
+              them with the AppMap CLI and skills, inspect them as diagrams, and rerun the scenarios
+              to refresh the evidence.
             </p>
 
             <div className="mt-10 rounded-xl border border-[#ff07aa] bg-[#1c1538] p-6">
               <p className="max-w-[820px] text-[16px] leading-[1.7] text-[#f2effb]">
                 Found a <code className="font-mono text-[#ff07aa]">gold_traces/</code> directory in
                 a repository? Someone on the team keeps runtime behavior versioned with the code.
-                Install AppMap to read the traces as diagrams, and your coding agent can query them
-                over MCP.
+                Set up the AppMap CLI and skills so your coding agent can read the versioned traces
+                and compare your changes against them, while you inspect the same behavior as
+                diagrams.
               </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <a
-                  href={VSCODE_INSTALL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={primaryBtn}
-                >
-                  Install for VS Code
-                </a>
-                <a
-                  href={JETBRAINS_INSTALL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={secondaryBtn}
-                >
-                  Install for JetBrains
-                </a>
+              <div className="mt-5">
+                <Link to="/get-appmap" className={primaryBtn}>
+                  Try with your agent
+                </Link>
+                <p className="mt-3 text-[14px] text-[#a99fc7]">
+                  Optional editor extensions for inspecting diagrams:{" "}
+                  <a
+                    href={VSCODE_INSTALL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#f2effb] underline decoration-[#ff07aa] underline-offset-2"
+                  >
+                    VS Code
+                  </a>{" "}
+                  and{" "}
+                  <a
+                    href={JETBRAINS_INSTALL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#f2effb] underline decoration-[#ff07aa] underline-offset-2"
+                  >
+                    JetBrains
+                  </a>
+                  .
+                </p>
               </div>
             </div>
           </div>
         </section>
 
-        <Section heading="Context agents cannot get any other way" alt>
+        <Section heading="Runtime context alongside source and tests" alt>
           <p>
-            A coding agent usually cannot run the application. No environment, no database, no
-            credentials. From source it can only infer which queries fire, in what order, what a
-            route actually touches. Some of it cannot be recovered from source at all. A committed
-            trace is runtime ground truth without the runtime. Checkout delivers it with the code,
-            so it is current at every commit, on every branch. And because the agent did not create
-            the traces, they are a baseline it can verify its own changes against.
+            Source review and tests express intent and assertions. A Gold Trace adds observed calls,
+            queries, and errors from a scenario that ran. Checkout delivers the selected recording
+            with the code, and rerunning that covered scenario refreshes the evidence. The recording
+            is independent of the agent's reasoning and can be inspected by the agent and reviewer.
+          </p>
+          <p className="mt-4 text-[17px] font-semibold text-[#ff07aa]">
+            AppMap complements tests, static analysis, and agent review with recorded behavior.
           </p>
         </Section>
 
@@ -146,11 +157,10 @@ function GoldTracesPage() {
 
         <Section heading="The team's approved baseline">
           <p>
-            Gold Traces are the behaviors a team has approved: the flows that must hold across every
-            change, and the record intended changes must show up in. When code changes, the
-            comparison against the baseline shows what held, what moved, and whether anything moved
-            that shouldn't have. Developers and coding agents judge the change against the same
-            evidence.
+            Gold Traces are selected behaviors a team has approved: covered flows that should hold,
+            and scenarios where an intended change should be visible. When those scenarios run
+            again, the comparison shows what held and what moved. Developers and coding agents can
+            inspect the same evidence, within the limits of the recorded coverage.
           </p>
         </Section>
 
@@ -196,9 +206,8 @@ function GoldTracesPage() {
           </p>
           <p className="mt-4">
             Every trace conforms to one published specification, the same format for every language.
-            A <code className="font-mono text-[#f2effb]">gold_traces/</code> directory is portable: any
-            MCP-capable agent can consume it, and any tool written against the specification can
-            process it. The specification is open, at{" "}
+            A <code className="font-mono text-[#f2effb]">gold_traces/</code> directory is portable: any compatible coding agent using the AppMap CLI and skills or MCP can consume it, and
+            tools written against the specification can process it. The specification is open, at{" "}
             <a
               href="https://github.com/getappmap/appmap"
               target="_blank"
@@ -213,10 +222,10 @@ function GoldTracesPage() {
 
         <Section heading="One person configures. The team expands.">
           <p>
-            Setup happens once per repository and is committed with the code. The
-            appmap-gold-traces skill configures recording, creates the directory, and analyzes the
-            code and test suite to select the initial set, listed in{" "}
-            <code className="font-mono text-[#f2effb]">gold_traces/manifest.yml</code>. Where
+            Setup happens once per repository and is committed with the code. The developer asks the
+            coding agent to run appmap setup. The appmap-setup skill gets the repository recording.
+            The appmap-gold-traces skill creates the directory and analyzes the code and test suite to select the initial set, listed in{" "}
+            <code className="font-mono text-[#f2effb]">gold_traces/manifest.yaml</code>. Where
             coverage is missing, the skill suggests the test that would close it, and the coding
             agent can write it. After that, no one else configures anything. Coverage grows as a
             byproduct of normal work: a bug gets fixed, the path gets a trace, and later changes are compared
@@ -226,43 +235,44 @@ function GoldTracesPage() {
 
         <Section heading="What developers see" alt>
           <p>
-            The IDE extensions display any trace as a diagram: the execution path, the queries with
-            their sources, the API surface. The comparison between two revisions renders the same
-            way, showing what held and what changed.
+            The appmap-diagram skill draws a sequence diagram of the code path behind a finding. The
+            VS Code and JetBrains extensions also display any trace as a diagram: the execution
+            path, the queries with their sources, the API surface. The comparison between two
+            revisions renders the same way, showing what held and what changed.
           </p>
         </Section>
 
         <Section heading="What coding agents query">
           <p>
-            Agents read the same traces over MCP: call trees, routes, SQL. The appmap-review skill
-            compares the Gold Traces of a base and head revision, correlates the behavioral diff
-            with the code diff, and reports what the change did when it ran: API changes and drift,
-            SQL impact, security-affecting paths, unexpected side effects, performance changes. The
-            findings post to the pull request. The same review runs locally before push, or in CI.
+            Agents read the same traces through the AppMap CLI and skills, or optionally over MCP:
+            call trees, routes, SQL. The appmap-review skill compares the Gold Traces of a base and
+            head revision, correlates the behavioral diff with the code diff, and reports what the
+            change did when it ran: API changes and drift, SQL impact, security-affecting paths,
+            unexpected side effects, performance changes. The findings post to the pull request. The
+            same review runs locally before push, or in CI. To review a change that already merged,
+            the appmap-setup-review skill sets up a baseline first.
           </p>
         </Section>
 
         <Section heading="What issues does the review find?" alt>
           <p>
-            Not issues from a list. A linter or a static analyzer carries a catalog of known-bad
-            patterns and finds instances of them in your code. A behavioral review carries no
-            catalog. It compares the change against the recorded behavior the team has approved, and
-            reports what departed from it. That means it can expose the defects that are on no list: the
-            ones specific to your application, produced by parts that are each correct alone. No
-            rule says &quot;two clocks in AI fallback calls,&quot; and no rule could. Every test can pass
-            while the behavior changes. The comparison surfaces it because the behavior changed. A
-            catalog of known-bad patterns finds what everyone&apos;s code gets wrong. A baseline of
-            known-good behavior finds what your change got wrong. AppMap also includes a rule-based
-            scanner for known problems, such as N+1 queries.
+            Tests, static analysis, agent review, and behavioral comparison answer different
+            questions. AppMap compares selected scenarios against approved recordings and reports
+            observed differences in calls, queries, errors, and side effects. This can expose an
+            interaction that source review did not anticipate and assertions did not cover. Findings
+            are limited to the scenarios that ran. AppMap also includes a rule-based scanner for
+            known problems, such as N+1 queries.
           </p>
         </Section>
 
-        <Section heading="Sanitized before commit" alt>
+        <Section heading="Sanitize selected baselines before commit" alt>
           <p>
-            Before a Gold Trace is committed, the AppMap CLI's sanitize command removes data values that
-            may contain PII, secrets, or credentials. Gold Traces are development artifacts and are
-            excluded from the built application, the same way test and documentation directories
-            are.
+            The Gold Trace workflow sanitizes selected baseline recordings before commit. The AppMap
+            CLI's sanitize command removes data values that may contain PII, secrets, or
+            credentials. Raw working traces may contain sensitive data and are not automatically
+            sanitized; review them under your data policy. Gold Traces are development artifacts.
+            Keep them out of production packages and images with your project&apos;s build
+            configuration, as you would test and documentation files.
           </p>
         </Section>
 
@@ -279,14 +289,14 @@ function GoldTracesPage() {
           </p>
         </Section>
 
-        <Section heading="When the team is mostly agents" alt>
+        <Section heading="What do coding agents remember between sessions?" alt>
           <p>
-            Multiple agent sessions can touch the same code in a day. No agent sees the whole, and no
-            agent remembers yesterday. The Gold Trace set is the part that persists: the behaviors the
-            team has approved, in the repository, where every session reads them. The review checks
-            every change against that baseline no matter which agent or lane produced it, and the
-            drift watch covers pushes that skip the pull request. The application described above runs
-            this way.
+            Multiple agent sessions can touch the same code in a day. A session may not have the
+            whole repository history or another session's findings. Teams keep notes in the
+            repository so agents can reuse lessons. Gold Traces add selected recordings of what the
+            application did when covered scenarios ran. When configured, the review compares new
+            recordings against that baseline, and the drift watch covers pushes that skip the pull
+            request. The application described above runs this way.
           </p>
         </Section>
 

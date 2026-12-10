@@ -5,6 +5,7 @@ import { HomeHero } from "@/components/sections/home/HomeHero";
 import { BranchingWorkflow } from "@/components/sections/home/BranchingWorkflow";
 import { ReviewLoop } from "@/components/sections/home/ReviewLoop";
 import { PainStats } from "@/components/sections/home/PainStats";
+import { BeforeMerge } from "@/components/sections/shared/BeforeMerge";
 
 import { TrustBar } from "@/components/sections/home/TrustBar";
 import { ReviewWhatAIDid } from "@/components/sections/home/ReviewWhatAIDid";
@@ -67,22 +68,22 @@ export const Route = createFileRoute("/")({
               name: "Community",
               price: "0",
               priceCurrency: "USD",
-              description: "For developers who can self-serve.",
+              description: "Free for individuals and organizations up to 25 developers.",
             },
             {
               "@type": "Offer",
-              name: "Professional",
+              name: "Team",
               price: "15",
               priceCurrency: "USD",
               description:
-                "For a developer who wants priority support. $15 per developer per month.",
+                "Priority support at $15 per developer per month. Required above 25 developers. Same core product as Community, with no feature gates.",
             },
             {
               "@type": "Offer",
               name: "Enterprise",
               priceCurrency: "USD",
               description:
-                "For the organization. Controlled deployment, organizational configuration, and enterprise support.",
+                "Required for centrally managed deployment in your environment. Contact us for organizational rollout, controls, and support.",
             },
           ],
         }),
@@ -108,7 +109,7 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-[#0d0a1a]">
-      <Header />
+      <Header hero={heroVariant} />
       <main>
         <HomeHero variant={heroVariant} />
         <section className="border-t border-b border-[#2c2353] bg-[#0d0a1a] px-4 py-12 sm:px-6 sm:py-16">
@@ -128,6 +129,7 @@ function Index() {
         </section>
         <PainStats />
         <EnterpriseStrip />
+        <BeforeMerge />
         <Reviews />
         <ReviewLoop />
         <ReviewWhatAIDid />
@@ -135,7 +137,7 @@ function Index() {
         <TrustBar />
         <HowItWorksReveal />
         <BehavioralReview />
-        <ClosingCTA />
+        <ClosingCTA hero={heroVariant} />
       </main>
     </div>
   );
