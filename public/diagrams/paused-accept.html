@@ -6,7 +6,7 @@
 <title>AppMap recorded execution</title>
 <style>
 :root{
-  --bg:#f7f7f5; --card:#ffffff; --ink:#1d1f23; --muted:#6b7078; --line:#c9ccd1;
+  --bg:#f7f7f5; --card:#ffffff; --ink:#1d1f23; --muted:#5d626a; --line:#c9ccd1;
   --lane:#e9ebee; --call:#2f5fd0; --sql:#7a4fc4; --err:#c7362f; --err-bg:#fdecea;
   --ghost:#8a9099; --client:#b7791f; --client-bg:#fff6e6; --ok:#2e7d4f;
   --add:#2e7d4f; --del:#c7362f; --chg:#b7791f; --mov:#2f7f99;
@@ -33,6 +33,7 @@ h1{font-size:19px;margin:0 0 4px}
 .sub{color:var(--muted);margin:0 0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
 .diagram{overflow-x:auto;padding:8px 6px}
+.diagram:focus-visible{outline:2px solid var(--call);outline-offset:2px}
 .diagram svg{display:block;min-width:600px;width:100%;height:auto}
 
 /* svg text */
@@ -92,8 +93,8 @@ line[class^="s-"],path[class^="s-"]{stroke-width:1.5}
 <main style="max-width:790px">
   <h1>The request stops at accept()</h1>
   <p class="sub">AppMap trace fixture · test_unconditional_accept_rejected_while_paused_too · 1cde6e5</p>
-  <div class="card diagram">
-<svg viewBox="0 0 730 466" role="img" aria-label="The request stops at accept()">
+  <div class="card diagram" role="region" aria-label="Scrollable recorded execution diagram" tabindex="0">
+<svg viewBox="0 0 730 466" role="img" aria-label="The request stops at accept()" aria-describedby="trace-summary">
 <defs>
 <marker id="m-call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-call"/></marker>
 <marker id="m-sql" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="f-sql"/></marker>
@@ -146,6 +147,7 @@ WHERE contracts.id = %(pk_1)s::INTEGER</title>SELECT contracts.* FROM contracts 
 </svg>
   <div class="legend"><span class="lg lg-call">function call (recorded)</span><span class="lg lg-sql">SQL (recorded)</span><span class="lg lg-err">exception (recorded)</span></div>
   </div>
+  <p id="trace-summary">The recorded test calls accept(), which checks the game state and reads the game clock through game_now(). The server raises ContractError because the game is paused. A subsequent SELECT reads the contract; no database write follows accept() in this trace.</p>
 </main>
 </body>
 </html>
