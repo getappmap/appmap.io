@@ -13,7 +13,7 @@ AppMap operates no cloud data plane for traces. Working recordings normally stay
 ## Start here (for coding agents and developers)
 
 - [Try AppMap with your agent](https://appmap.io/get-appmap): Open your repository in Claude, ChatGPT, Grok, Cursor, Devin, or your usual agent and paste one plain-text prompt. It follows the canonical agent instructions, uses the AppMap CLI and complete latest released skills, investigates a useful scenario with appmap-analyze, and explicitly requests appmap-diagram output alongside a supported finding. Visual example pairs, optional follow-up tasks, optional editor extensions, demo booking, and community Slack follow.
-- [Canonical agent instructions](https://github.com/getappmap): Starting point included in the shared prompt for the user's existing agent.
+- [Canonical agent instructions](https://appmap.io/docs/reference/gold-traces#installing-the-skills): Installation guidance included in the shared prompt for the user's existing agent.
 - [AppMap skills repository](https://github.com/getappmap/skills): Official published AppMap skills set.
 - [Installing the skills](https://appmap.io/docs/reference/gold-traces#installing-the-skills): Documentation for installing the released skills together.
 - [appmap-setup skill](https://github.com/getappmap/skills/tree/main/appmap-setup): Official setup skill that installs and verifies the AppMap CLI binary from release sources (not npm) and configures recording.
@@ -30,8 +30,8 @@ AppMap operates no cloud data plane for traces. Working recordings normally stay
 
 ## Plans and buying
 
-- Community is free for individuals and organizations up to 25 developers. It includes the free and open-source AppMap skills, CLI-based recording and review, diagrams, Gold Traces, and local or own-repository CI. An editor extension is optional.
-- Team adds priority support at $15 per developer per month and is required above 25 developers. Community and Team have the same core product with no feature gates.
+- Community is free for eligible users; see https://appmap.io/pricing for eligibility. It includes the free and open-source AppMap skills, CLI-based recording and review, diagrams, Gold Traces, and local or own-repository CI. An editor extension is optional.
+- Team adds priority support at $15 per developer per month; see https://appmap.io/pricing for eligibility. Community and Team have the same core product with no feature gates.
 - Enterprise is required for centrally managed deployment in your environment. It supports organizational rollout and configuration, internal distribution, offline installation and activation support, organization-managed IDE usage telemetry to a configured Splunk endpoint, supported CI enforcement, customization, training, and an agreed SLA.
 - Basic telemetry controls are not paid-only. Using a hosted coding agent is an execution-location choice and does not by itself require Enterprise.
 - Contact AppMap to agree the covered developer count and deployment scope before purchase. Model and execution costs depend on the customer's chosen agent and environment; benchmark results are not a guaranteed bill.
