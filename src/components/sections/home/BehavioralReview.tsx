@@ -35,7 +35,11 @@ export function BehavioralReview() {
           review. Rerun the covered scenarios to refresh the evidence for a later change.
         </p>
         <p className="mt-3 max-w-[700px] text-[16px] text-[color:var(--color-am-muted)]">
-          Teams start free in their own repositories. AppMap Enterprise adds airgapped deployment, internal distribution, organization-registered installs, and telemetry into your internal observability systems for running Gold Trace programs at scale.
+          Teams can start in their own repositories. Community is free for eligible users; see the{" "}
+          <a href="/pricing" className="underline underline-offset-4">pricing page</a>{" "}
+          for details. AppMap Enterprise supports centrally managed deployment, internal distribution,
+          organization-registered installs, offline installation, and organization-managed IDE usage
+          telemetry for running Gold Trace programs at scale.
         </p>
 
 
