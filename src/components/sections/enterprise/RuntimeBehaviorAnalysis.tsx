@@ -536,7 +536,7 @@ export function RuntimeBehaviorAnalysis() {
         <div className="mt-8">
           <InteractionWebPanel />
         </div>
-        <p className="mt-3 text-[12.5px] text-[#a99fc7]/70">
+        <p className="mt-3 text-[12.5px] text-[#a99fc7]">
           AppMap reports observed behavioral differences in recorded scenarios. Named patterns can
           help explain findings, and unnamed interactions can also appear in the comparison.
         </p>
@@ -550,7 +550,7 @@ export function RuntimeBehaviorAnalysis() {
           questions. AppMap complements them with observed relationships from recorded scenarios in
           development and CI, within the limits of the paths that ran.
         </p>
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#16112b]">
+        <div tabIndex={0} className="mt-6 overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#16112b]">
           <table className="w-full min-w-[760px] border-collapse text-left">
             <thead>
               <tr className="border-b border-[#2c2353]">
@@ -598,7 +598,7 @@ export function RuntimeBehaviorAnalysis() {
           Every review below asks what changed and what was tested. AppMap answers with a record of
           how the application behaved.
         </p>
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#16112b]">
+        <div tabIndex={0} className="mt-6 overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#16112b]">
           <table className="w-full min-w-[760px] border-collapse text-left">
             <thead>
               <tr className="border-b border-[#2c2353]">
@@ -641,11 +641,11 @@ export function RuntimeBehaviorAnalysis() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-[12.5px] text-[#a99fc7]/70">
+        <p className="mt-3 text-[12.5px] text-[#a99fc7]">
           Illustrative review-question mapping, not validated detector coverage or a compliance
           certification. Evidence applies only to captured scenarios and their recorded behavior.
         </p>
-        <p className="mt-2 text-[12.5px] text-[#a99fc7]/70">
+        <p className="mt-2 text-[12.5px] text-[#a99fc7]">
           These are the questions reviewers already ask. The recording also answers the ones no
           standard has written down yet.
         </p>

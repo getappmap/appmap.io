@@ -221,7 +221,7 @@ function BenchmarksIndexPage() {
                 <p className="mt-4 text-[13.5px] leading-[1.7] text-slate-700">
                   I use lambdify() to generate some functions and save the code for further use. But the generated code for Indexed operation has some warnings [...] We should add following method to PythonCodePrinter:
                 </p>
-                <pre className="mt-4 max-w-full overflow-x-auto rounded-md border-l-4 border-amber-400 bg-amber-50 p-3 text-[12px] leading-[1.6] text-slate-800">
+                <pre tabIndex={0} className="mt-4 max-w-full overflow-x-auto rounded-md border-l-4 border-amber-400 bg-amber-50 p-3 text-[12px] leading-[1.6] text-slate-800">
                   <code>{sympyCode}</code>
                 </pre>
                 <p className="mt-auto pt-4 text-[12.5px] font-medium text-rose-600">
@@ -232,7 +232,7 @@ function BenchmarksIndexPage() {
             </div>
 
             <div className="relative min-w-0">
-              <span className="absolute -top-3 -left-3 z-10 rounded-lg bg-[#ff07aa] px-2.5 py-1 text-[11.5px] font-extrabold uppercase tracking-[0.6px] text-white shadow-md">
+              <span className="absolute -top-3 -left-3 z-10 rounded-lg bg-[#d6008f] px-2.5 py-1 text-[11.5px] font-extrabold uppercase tracking-[0.6px] text-white shadow-md">
                 This benchmark
               </span>
               <div className="flex h-full min-w-0 flex-col rounded-xl bg-white p-6 shadow-lg sm:p-7">
@@ -391,7 +391,7 @@ function BenchmarksIndexPage() {
                 <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#ff07aa]" />
                 <span className="ml-auto font-semibold text-[#fb7185]">~15 searches · static trajectory</span>
               </div>
-              <pre className="overflow-x-auto px-5 py-4 font-mono text-[12.5px] leading-[1.7] text-[#cdd8ee]">
+              <pre tabIndex={0} className="overflow-x-auto px-5 py-4 font-mono text-[12.5px] leading-[1.7] text-[#cdd8ee]">
 {`# the coding agent gropes for the same picture
 grep -r "payment" src/        # 214 hits
 read PaymentController.java
@@ -453,7 +453,7 @@ grep -rn "ledger.write" src/
               ))}
             </div>
 
-            <div className="mt-8 overflow-x-auto rounded-2xl border border-[#2c2353]">
+            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl border border-[#2c2353]">
               <table className="w-full min-w-[640px] text-[14.5px]">
                 <thead className="bg-[#1c1538] text-[12.5px] uppercase tracking-[0.5px] text-[#a99fc7]">
                   <tr>

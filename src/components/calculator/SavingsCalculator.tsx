@@ -311,7 +311,7 @@ function OptionalCostField({
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={Boolean(error)}
         aria-describedby={`${helperId}${error ? ` ${errorId}` : ""}`}
-        className="mt-3 w-full rounded-lg border border-[#2c2353] bg-[#0d0a1a] px-3 py-2 font-mono text-[14px] text-[#f2effb] outline-none placeholder:text-[#6d6395] focus:border-[#ff07aa] focus:ring-2 focus:ring-[#ff07aa]/25"
+        className="mt-3 w-full rounded-lg border border-[#2c2353] bg-[#0d0a1a] px-3 py-2 font-mono text-[14px] text-[#f2effb] outline-none placeholder:text-[#8f86b8] focus:border-[#ff07aa] focus:ring-2 focus:ring-[#ff07aa]/25"
       />
       {error ? (
         <p id={errorId} className="mt-2 text-[12.5px] font-semibold text-[#fda4a4]">

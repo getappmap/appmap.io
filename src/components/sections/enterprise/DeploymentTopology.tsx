@@ -196,7 +196,7 @@ export function DeploymentTopology() {
   return (
     <figure className="rounded-2xl border border-[#2c2353] bg-[#0d0a1a] p-4 sm:p-6">
       <h3 className="mb-4 text-[17px] font-bold text-am-ink">{figureTitle}</h3>
-      <div className="-mx-1 overflow-x-auto">
+      <div tabIndex={0} className="-mx-1 overflow-x-auto">
         <svg
           viewBox="0 0 1080 720"
           role="img"

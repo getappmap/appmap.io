@@ -240,7 +240,7 @@ function CliQuickstartPage() {
                 </div>
                 <div className="mt-3 text-[15px] leading-[1.65] text-[#a99fc7]">{s.body}</div>
                 {s.n === 6 && (
-                  <pre className="mt-4 overflow-x-auto rounded-lg border border-[#2c2353] bg-[#0d0a1a] p-4 text-[13px] leading-[1.55] text-[#f2effb]">
+                  <pre tabIndex={0} className="mt-4 overflow-x-auto rounded-lg border border-[#2c2353] bg-[#0d0a1a] p-4 text-[13px] leading-[1.55] text-[#f2effb]">
                     <code className="font-mono">{mcpConfig}</code>
                   </pre>
                 )}

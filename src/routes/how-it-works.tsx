@@ -333,7 +333,7 @@ function HowItWorksPage() {
                 decoding="async"
                 className="mt-5 w-full rounded-xl border border-[#2c2353] bg-[#16112b]"
               />
-              <p className="mt-3 text-[13px] text-[#a99fc7]/70">
+              <p className="mt-3 text-[13px] text-[#a99fc7]">
                 AppMap shows executed queries with their bindings and source locations.
               </p>
             </div>
@@ -388,7 +388,7 @@ function HowItWorksPage() {
             </p>
             <div className="mt-10 rounded-2xl border border-[#2c2353] bg-[#0d0a1a] p-6 sm:p-8">
               <div className="relative rounded-2xl border-2 border-dashed border-[#3f3566] bg-[#0d0a1a]/50 p-6 pt-8 sm:p-8 sm:pt-9">
-                <div className="absolute -top-[11px] left-4 bg-[#0d0a1a] px-2 text-[12px] font-bold uppercase tracking-[1.2px] text-[#a99fc7]/70 sm:left-6">
+                <div className="absolute -top-[11px] left-4 bg-[#0d0a1a] px-2 text-[12px] font-bold uppercase tracking-[1.2px] text-[#a99fc7] sm:left-6">
                   Where your code runs
                 </div>
                 <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto_1fr]">
@@ -461,7 +461,7 @@ function HowItWorksPage() {
                 hosted coding agent using a hosted model may send selected context to that provider
                 under its configuration and terms.
               </p>
-              <p className="mt-2 text-[12.5px] text-[#a99fc7]/70">
+              <p className="mt-2 text-[12.5px] text-[#a99fc7]">
                 CLI + skills work directly; optional MCP tools include get_call_tree, find_calls,
                 find_queries, and find_requests. Details in Docs.
               </p>
@@ -649,7 +649,7 @@ function Stage({ visual, title, sub }: { visual: React.ReactNode; title: string;
     <div className="flex w-[132px] flex-shrink-0 flex-col items-center text-center">
       <div className="flex h-[40px] items-center justify-center">{visual}</div>
       <div className="mt-2 text-[13px] font-bold text-[#f2effb]">{title}</div>
-      <div className="text-[11.5px] text-[#6d6395]">{sub}</div>
+      <div className="text-[11.5px] text-[#8f86b8]">{sub}</div>
     </div>
   );
 }
@@ -657,7 +657,7 @@ function Stage({ visual, title, sub }: { visual: React.ReactNode; title: string;
 function LifecycleStrip() {
   return (
     <div className="mt-8 max-w-[900px]">
-      <div className="overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#0d0a1a] p-5">
+      <div tabIndex={0} className="overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#0d0a1a] p-5">
         <div className="flex min-w-[760px] items-start justify-between gap-2">
           <Stage visual={<TraceChip />} title="Record locally" sub="tests, requests, processes" />
           <div className="pt-3.5">
@@ -733,7 +733,7 @@ function LifecycleStrip() {
           />
         </div>
       </div>
-      <p className="mt-3 text-[12.5px] text-[#6d6395]">
+      <p className="mt-3 text-[12.5px] text-[#8f86b8]">
         Record where the app runs. Commit the key traces. Query with CLI + skills or MCP. Compare at
         review. The baseline advances after the merge.
       </p>

@@ -296,7 +296,7 @@ function LaneCard({
       {sublabel && (
         <div
           className="mt-0.5 text-[10.5px]"
-          style={{ color: main ? "rgba(255,179,224,0.8)" : "#6d6395" }}
+          style={{ color: main ? "rgba(255,179,224,0.8)" : "#8f86b8" }}
         >
           {sublabel}
         </div>
@@ -543,17 +543,17 @@ function GraphRow({ row, index }: { row: Row; index: number }) {
 
       <div className="flex min-w-0 flex-1 items-center gap-2 pl-3" style={{ height: h }}>
         {row.kind === "flow" && (
-          <span className="text-[11.5px] italic text-[#6d6395]">{row.note}</span>
+          <span className="text-[11.5px] italic text-[#8f86b8]">{row.note}</span>
         )}
         {row.kind === "merge" && (
-          <span className="text-[11.5px] text-[#6d6395]">{row.note}</span>
+          <span className="text-[11.5px] text-[#8f86b8]">{row.note}</span>
         )}
         {row.kind === "out" && (
           <>
             <span className="truncate text-[12.5px]" style={{ color: BRANCHES[row.rail - 1].color }}>
               {row.msg}
             </span>
-            <span className="shrink-0 text-[12px] text-[#6d6395]">{row.author}</span>
+            <span className="shrink-0 text-[12px] text-[#8f86b8]">{row.author}</span>
           </>
         )}
         {row.kind === "commit" && row.msg && (
@@ -577,7 +577,7 @@ function GraphRow({ row, index }: { row: Row; index: number }) {
               </span>
             )}
             {row.author && (
-              <span className="shrink-0 text-[12px] text-[#6d6395]">{row.author}</span>
+              <span className="shrink-0 text-[12px] text-[#8f86b8]">{row.author}</span>
             )}
           </>
         )}
@@ -643,7 +643,7 @@ function RoleCard({
           {title}
         </span>
       </div>
-      <div className="mt-0.5 truncate text-[9.5px]" style={{ color: pink ? "rgba(255,179,224,0.8)" : "#6d6395" }}>
+      <div className="mt-0.5 truncate text-[9.5px]" style={{ color: pink ? "rgba(255,179,224,0.8)" : "#8f86b8" }}>
         {role}
       </div>
     </div>
@@ -671,7 +671,7 @@ const M_ROWS: MRow[] = [
   { kind: "commit", rail: 2, color: M_BRANCH_COLORS[1], art: "chip" },
   { kind: "merge", rail: 2, label: "recorded change reviewed" },
   { kind: "flow" },
-  { kind: "commit", rail: 0, color: MAIN, art: "plus", label: "baseline advances", labelColor: "#6d6395" },
+  { kind: "commit", rail: 0, color: MAIN, art: "plus", label: "baseline advances", labelColor: "#8f86b8" },
   { kind: "commit", rail: 1, color: M_BRANCH_COLORS[0], art: "chip" },
   { kind: "merge", rail: 1, label: "behavior held" },
   { kind: "flow" },
@@ -867,7 +867,7 @@ function MobileGraph() {
         ))}
       </div>
 
-      <div className="mt-3 border-t border-[#2c2353] pt-2.5 text-[11px] text-[#6d6395]">
+      <div className="mt-3 border-t border-[#2c2353] pt-2.5 text-[11px] text-[#8f86b8]">
         Coding agents work the branches. Review compares recorded scenarios against the Gold Traces
         on main. The release freezes the selected baseline.
       </div>
@@ -895,7 +895,7 @@ export function BranchingWorkflow() {
           </span>
         </div>
         <div className="relative">
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <div className="min-w-[880px] p-4 sm:p-5">
               {/* worktree strip */}
               <div className="flex items-stretch gap-2.5">
@@ -919,7 +919,7 @@ export function BranchingWorkflow() {
             aria-hidden="true"
           />
         </div>
-        <div className="border-t border-[#2c2353] px-4 py-3 text-[12.5px] text-[#6d6395] sm:px-5">
+        <div className="border-t border-[#2c2353] px-4 py-3 text-[12.5px] text-[#8f86b8] sm:px-5">
           Every branch is cut from main and returns to main. Selected Gold Traces live on main.
           Fresh traces from recorded scenarios on the branch are compared against them at review,
           and the baseline advances after the merge.

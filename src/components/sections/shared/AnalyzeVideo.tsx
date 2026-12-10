@@ -28,7 +28,7 @@ export function AnalyzeVideo({ className = "" }: { className?: string }) {
             <button
               type="button"
               onClick={() => setPlaying(true)}
-              aria-label={`Play video: ${ANALYZE_VIDEO.title} (${ANALYZE_VIDEO.duration})`}
+              aria-label={`Play video ${ANALYZE_VIDEO.duration}: ${ANALYZE_VIDEO.title}`}
               className="group absolute inset-0 h-full w-full focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#ff07aa]"
             >
               <img
@@ -39,14 +39,14 @@ export function AnalyzeVideo({ className = "" }: { className?: string }) {
                 className="h-full w-full object-cover"
               />
               <span className="absolute inset-0 bg-gradient-to-t from-[#0d0a1a]/85 via-transparent to-transparent" />
-              <span className="absolute bottom-3 left-3 flex items-center gap-3 rounded-full bg-[#ff07aa] py-2 pl-2 pr-5 text-[15px] font-bold text-white shadow-[0_10px_40px_rgba(255,7,170,0.6)] transition group-hover:brightness-110 sm:bottom-4 sm:left-4">
+              <span className="absolute bottom-3 left-3 flex items-center gap-3 rounded-full bg-[#d6008f] py-2 pl-2 pr-5 text-[15px] font-bold text-white shadow-[0_10px_40px_rgba(255,7,170,0.6)] transition group-hover:brightness-110 sm:bottom-4 sm:left-4">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20">
                   <svg viewBox="0 0 24 24" className="ml-0.5 h-6 w-6 fill-white" aria-hidden="true">
                     <path d="M8 5v14l11-7z" />
                   </svg>
                 </span>
-                Play video
-                <span className="font-semibold text-white/85">{ANALYZE_VIDEO.duration}</span>
+                Play video{" "}
+                <span className="font-semibold text-white">{ANALYZE_VIDEO.duration}</span>
               </span>
             </button>
           )}

@@ -12,7 +12,10 @@ export function EnterpriseStrip() {
         </p>
         <a
           href="/enterprise#runtime-behavior-analysis"
-          aria-label="See the full runtime behavior analysis, including the standards mapping and timing comparison"
+          // Duplicate of the text link below: a mouse shortcut only, so keyboard
+          // and screen-reader users meet one link instead of two.
+          aria-hidden="true"
+          tabIndex={-1}
           className="mt-8 block cursor-pointer"
         >
           <InteractionWebPanel />

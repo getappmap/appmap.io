@@ -74,7 +74,7 @@ function SupportPage() {
                 <div className="text-[16px] font-semibold text-[#f2effb]">Docs</div>
                 <p className="mt-1.5 text-[14.5px] text-[#a99fc7]">
                   Setup guides, reference, and troubleshooting live in{" "}
-                  <a href="/docs/appmap-docs" className="text-[#ff07aa] hover:underline">
+                  <a href="/docs/appmap-docs" className="text-[#ff07aa] underline underline-offset-2">
                     the documentation
                   </a>
                   .

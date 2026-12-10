@@ -112,7 +112,7 @@ export function BeforeMerge({ withIllustrations = false }: { withIllustrations?:
                   <DialogTrigger asChild>
                     <Button
                       variant="ghost"
-                      aria-label={`Enlarge diagram: ${b.title}`}
+                      aria-label={`Enlarge full diagram: ${b.title}`}
                       className="group block h-auto w-full overflow-hidden whitespace-normal rounded-lg border border-am-line bg-am-bg p-0 text-am-ink hover:bg-am-bg hover:text-am-ink focus-visible:ring-am-brand"
                     >
                       <img

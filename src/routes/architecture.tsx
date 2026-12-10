@@ -167,7 +167,7 @@ function Page() {
 
         <section className="px-6 py-16">
           <div className="mx-auto max-w-[1120px]">
-            <pre className="overflow-x-auto rounded-xl border border-[#2c2353] bg-[#1c1538] p-6 font-mono text-[13px] leading-[1.7] text-[#cdd8ee]">
+            <pre tabIndex={0} className="overflow-x-auto rounded-xl border border-[#2c2353] bg-[#1c1538] p-6 font-mono text-[13px] leading-[1.7] text-[#cdd8ee]">
               {analogy}
             </pre>
           </div>
@@ -211,7 +211,7 @@ function Page() {
               Git gives you a history of what the code said. AppMap Gold Traces give you a history
               of what the code did.
             </p>
-            <pre className="mt-8 overflow-x-auto rounded-xl border border-[#2c2353] bg-[#1c1538] p-6 font-mono text-[13px] leading-[1.7] text-[#cdd8ee]">
+            <pre tabIndex={0} className="mt-8 overflow-x-auto rounded-xl border border-[#2c2353] bg-[#1c1538] p-6 font-mono text-[13px] leading-[1.7] text-[#cdd8ee]">
               {goldTraceTree}
             </pre>
             <p className="mt-6 max-w-[820px] text-[15px] text-[#f2effb]">

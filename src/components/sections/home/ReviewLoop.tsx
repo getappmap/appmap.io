@@ -34,7 +34,7 @@ export function ReviewLoop() {
             height={900}
             className="block w-full rounded-2xl border border-[color:var(--color-am-line)] bg-[color:var(--color-am-bg2)] object-cover"
           />
-          <div className="mt-2 text-[12.5px] text-[#6d6395]">
+          <div className="mt-2 text-[12.5px] text-[#8f86b8]">
             Developers inspect the same traces as interactive diagrams, in generated HTML or in an
             editor.
           </div>

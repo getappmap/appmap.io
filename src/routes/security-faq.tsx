@@ -146,7 +146,7 @@ function SecurityFaqPage() {
                   Run these commands from your project repository. Choose branch and folder names
                   that are not already in use.
                 </p>
-                <pre className="mt-4 overflow-x-auto rounded-lg border border-[#2c2353] bg-[#0d0a1a] p-4 text-[13px] leading-[1.65] text-[#f2effb]">
+                <pre tabIndex={0} className="mt-4 overflow-x-auto rounded-lg border border-[#2c2353] bg-[#0d0a1a] p-4 text-[13px] leading-[1.65] text-[#f2effb]">
                   <code>
                     git worktree add -b appmap-trial ../appmap-trial HEAD{`\n`}cd ../appmap-trial
                   </code>
@@ -276,7 +276,7 @@ function SecurityFaqPage() {
             </h2>
             <p className="mt-4 max-w-[720px] text-[15.5px] leading-[1.7] text-[#a99fc7]">
               If you believe you have found a vulnerability in AppMap, email{" "}
-              <a href="mailto:info@appmap.io" className="text-[#ff07aa] hover:underline">
+              <a href="mailto:info@appmap.io" className="text-[#ff07aa] underline underline-offset-2">
                 info@appmap.io
               </a>{" "}
               with a description of the issue and steps to reproduce it. Please report
@@ -285,7 +285,7 @@ function SecurityFaqPage() {
             </p>
             <p className="mt-3 max-w-[720px] text-[15.5px] leading-[1.7] text-[#a99fc7]">
               This policy is also published at{" "}
-              <a href="/.well-known/security.txt" className="text-[#ff07aa] hover:underline">
+              <a href="/.well-known/security.txt" className="text-[#ff07aa] underline underline-offset-2">
                 /.well-known/security.txt
               </a>
               .
