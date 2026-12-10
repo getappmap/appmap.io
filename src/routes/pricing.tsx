@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/layout/Header";
 
 const title =
-  "Pricing: free for developers, paid when an organization deploys it | AppMap";
+  "Pricing: Community, Team and Enterprise | AppMap";
 const description =
-  "Community is free for developers and teams up to 25. Team is $15 per developer per month with priority support. Enterprise is required when an organization deploys AppMap centrally.";
+  "Community is free for eligible users. Team is $15 per developer per month with priority support. Enterprise is required when an organization deploys AppMap centrally.";
 const url = "https://appmap.io/pricing";
 
 export const Route = createFileRoute("/pricing")({
@@ -99,10 +99,10 @@ function PricingPage() {
               Pricing
             </div>
             <h1 className="mt-4 text-[40px] font-extrabold leading-[1.05] tracking-[-1.5px] text-[#f2effb] sm:text-[54px]">
-              Free for developers. Paid when your organization deploys it.
+              Free for personal use and small businesses. Paid for larger organizations.
             </h1>
             <p className="mt-5 max-w-[760px] text-[17px] leading-[1.65] text-[#a99fc7]">
-              AppMap is open source. Community is free for individuals and teams up to 25 developers, with everything included. Team adds priority support at $15 per developer per month. Enterprise is how organizations run AppMap: supported, centrally managed, and customized for your environment.
+              AppMap is open source. Community is free for eligible users, with everything included. Team adds priority support at $15 per developer per month. Enterprise is how organizations run AppMap: supported, centrally managed, and customized for your environment.
             </p>
           </div>
         </section>
@@ -116,7 +116,7 @@ function PricingPage() {
                 Free
               </div>
               <p className="mt-3 text-[14px] text-[#a99fc7]">
-                For developers and teams who self-serve. Individuals, and organizations up to 25 developers.
+                For personal use, education, noncommercial open-source projects, and businesses with fewer than 250 employees and less than $10 million in annual revenue.
               </p>
               <div className="mt-6 border-t border-[#2c2353]" />
               <Bullets items={community} />
@@ -136,7 +136,7 @@ function PricingPage() {
                 </span>
               </div>
               <p className="mt-3 text-[14px] text-[#a99fc7]">
-                For teams running the behavioral review in CI who want the AppMap team on call. Required above 25 developers.
+                For teams running the behavioral review in CI who want the AppMap team on call. A paid subscription is required for professional use in businesses with 250 or more employees or at least $10 million in annual revenue, and for government entities.
               </p>
               <div className="mt-6 border-t border-[#2c2353]" />
               <Bullets items={team} />
@@ -195,7 +195,7 @@ function PricingPage() {
         <section className="px-6 pb-24">
           <div className="mx-auto max-w-[1040px] text-center">
             <p className="text-[13px] text-[#a99fc7]">
-              By downloading and using AppMap you agree to the{" "}
+              Commercially licensed AppMap offerings are subject to the{" "}
               <a
                 href="https://appmap.io/community/terms-and-conditions.html"
                 target="_blank"
@@ -204,7 +204,7 @@ function PricingPage() {
               >
                 terms and conditions
               </a>
-              .
+              . The licenses of AppMap’s open-source components remain unchanged.
             </p>
           </div>
         </section>
