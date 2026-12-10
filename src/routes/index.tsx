@@ -68,7 +68,7 @@ export const Route = createFileRoute("/")({
               name: "Community",
               price: "0",
               priceCurrency: "USD",
-              description: "Free for individuals and organizations up to 25 developers.",
+              description: "Free for eligible users. See the pricing page for eligibility.",
             },
             {
               "@type": "Offer",
@@ -76,7 +76,7 @@ export const Route = createFileRoute("/")({
               price: "15",
               priceCurrency: "USD",
               description:
-                "Priority support at $15 per developer per month. Required above 25 developers. Same core product as Community, with no feature gates.",
+                "Priority support at $15 per developer per month. See the pricing page for eligibility. Same core product as Community, with no feature gates.",
             },
             {
               "@type": "Offer",
