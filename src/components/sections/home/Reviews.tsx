@@ -17,8 +17,8 @@ const reviews = [
 
 function ReviewCard({ quote, who }: { quote: string; who: string }) {
   return (
-    <div className="w-[420px] shrink-0 snap-start rounded-2xl border border-[#2c2353] bg-[#1c1538] p-6">
-      <div className="text-[15px] tracking-[2px] text-[#fbbf24]">★★★★★</div>
+    <div className="min-w-0 rounded-2xl border border-[#2c2353] bg-[#1c1538] p-6">
+      <div aria-label="5 out of 5 stars" role="img" className="text-[15px] tracking-[2px] text-[#fbbf24]">★★★★★</div>
       <p className="mt-3 text-[15px] leading-[1.55] text-[#f2effb]">"{quote}"</p>
       <div className="mt-4 text-[13px] font-semibold text-[#a99fc7]">{who}</div>
     </div>
@@ -36,20 +36,10 @@ export function Reviews() {
           Selected reviews from the Visual Studio Code and JetBrains marketplaces.
         </p>
 
-        <div className="marquee-scroll relative mt-9 overflow-hidden [@media(prefers-reduced-motion:reduce)]:overflow-x-auto">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#16112b] to-transparent [@media(prefers-reduced-motion:reduce)]:hidden" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#16112b] to-transparent [@media(prefers-reduced-motion:reduce)]:hidden" />
-
-          <div className="marquee-track flex w-max gap-5 hover:[animation-play-state:paused] [@media(prefers-reduced-motion:reduce)]:w-auto [@media(prefers-reduced-motion:reduce)]:animate-none">
-            {reviews.map((r) => (
-              <ReviewCard key={r.who} quote={r.quote} who={r.who} />
-            ))}
-            <div aria-hidden="true" tabIndex={-1} className="flex gap-5">
-              {reviews.map((r) => (
-                <ReviewCard key={`dup-${r.who}`} quote={r.quote} who={r.who} />
-              ))}
-            </div>
-          </div>
+        <div className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {reviews.map((r) => (
+            <ReviewCard key={r.who} quote={r.quote} who={r.who} />
+          ))}
         </div>
       </div>
     </section>
