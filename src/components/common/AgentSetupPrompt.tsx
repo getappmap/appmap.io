@@ -1,12 +1,12 @@
 import { useId, useRef, useState } from "react";
 
-export const AGENT_SETUP_PROMPT = `Try AppMap on this repository with my existing agent. Start with https://github.com/getappmap. Check that you can access the project and run the commands it needs. If access or execution is missing, explain the exact next step, or help me work from recordings and reports I provide.
+export const AGENT_SETUP_PROMPT = `Try AppMap on this repository with my existing agent. Start with https://appmap.io/docs/reference/gold-traces#installing-the-skills and the published skills at https://github.com/getappmap/skills. Check that you can access the project and run the commands it needs. If access or execution is missing, explain the exact next step, or help me work from recordings and reports I provide.
 
 Use the AppMap CLI and the complete skills from the latest published release. Read and follow the released SKILL.md instructions and helper scripts directly with your available tools; native skill registration is optional. Keep sibling skills and shared helpers together. If an instruction uses \${CLAUDE_SKILL_DIR}, substitute the actual folder containing that skill.
 
 Follow appmap-analyze to investigate one useful scenario or question in this code, reusing suitable setup and recordings. For a finding supported by a recording, use appmap-diagram and show the issue, its impact, and the rendered diagram together in your answer or report. Give me an artifact or preview I can open. If no issue is found, explain what ran and what was checked. Keep trial work isolated and raw recordings out of Git. Ask for a new session only if this agent requires it, and provide the exact continuation prompt. Never claim to have run code you could not run.`;
 
-export const AGENT_INSTRUCTIONS_URL = "https://github.com/getappmap";
+export const AGENT_INSTRUCTIONS_URL = "https://appmap.io/docs/reference/gold-traces#installing-the-skills";
 export const SKILLS_REPO_URL = "https://github.com/getappmap/skills";
 export const SETUP_SKILL_URL = "https://github.com/getappmap/skills/tree/main/appmap-setup";
 export const INSTALL_SKILLS_DOCS_URL =
