@@ -304,7 +304,12 @@ async function handle(request: Request, env: unknown, ctx: unknown): Promise<Res
   }
   const location = legacyRedirectLocation(pathname);
   if (location) {
-    return new Response(null, { status: 301, headers: { location } });
+    // Preserve campaign attribution and other existing query parameters on
+    // internal mapped redirects. Never forward them to third-party targets.
+    const target = location.startsWith("/") && !location.startsWith("//")
+      ? location + url.search
+      : location;
+    return new Response(null, { status: 301, headers: { location: target } });
   }
   // The legacy site's sitemap (docs/blog, 200+ URLs), republished under
   // a path the app doesn't own — the app serves its own /sitemap.xml.
