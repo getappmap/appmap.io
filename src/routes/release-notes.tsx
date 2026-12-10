@@ -72,7 +72,7 @@ const releaseGroups: { month: string; entries: { label: string; href: string }[]
   },
 ];
 
-const title = "Release Notes";
+const title = "AppMap Release Notes";
 const description =
   "What AppMap has shipped, most recent first. Everything links to public code.";
 
