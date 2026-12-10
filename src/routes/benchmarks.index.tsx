@@ -313,14 +313,14 @@ function BenchmarksIndexPage() {
 
           <div className="mt-6 rounded-2xl border border-[#2c2353] bg-[#1c1538] p-6 sm:p-8">
             <div className="text-[14px] text-[#a99fc7]">Root-cause accuracy (%) by tool-call budget</div>
-            <div className="mt-6 flex h-[260px] items-end gap-6 px-2 sm:gap-10">
+            <div className="mt-6 flex h-[260px] items-end gap-3 px-2 sm:gap-10">
               {accuracy.map((row) => (
                 <div key={row.label} className="flex h-full flex-1 flex-col items-center justify-end gap-3">
-                  <div className="flex h-full items-end gap-2">
-                    <div className="relative flex w-7 justify-center rounded-t-md bg-gradient-to-b from-[#ff07aa] to-[#d6008f] sm:w-9" style={{ height: `${row.appmap}%` }}>
+                  <div className="flex h-full items-end gap-1 sm:gap-2">
+                    <div className="relative flex w-4 justify-center rounded-t-md bg-gradient-to-b from-[#ff07aa] to-[#d6008f] sm:w-9" style={{ height: `${row.appmap}%` }}>
                       <span className="absolute -top-6 whitespace-nowrap text-[12.5px] font-bold text-[#ff07aa]">{row.appmap}</span>
                     </div>
-                    <div className="relative flex w-7 justify-center rounded-t-md bg-gradient-to-b from-[#fb7185] to-[#e11d48] sm:w-9" style={{ height: `${row.codeOnly}%` }}>
+                    <div className="relative flex w-4 justify-center rounded-t-md bg-gradient-to-b from-[#fb7185] to-[#e11d48] sm:w-9" style={{ height: `${row.codeOnly}%` }}>
                       <span className="absolute -top-6 whitespace-nowrap text-[12.5px] font-bold text-[#fb7185]">{row.codeOnly}</span>
                     </div>
                   </div>
