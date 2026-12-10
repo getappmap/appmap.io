@@ -189,7 +189,7 @@ function CliQuickstartPage() {
                 rel="noopener noreferrer"
                 className="font-semibold text-[#f2effb] underline decoration-[#ff07aa] underline-offset-4 hover:text-[#ff07aa]"
               >
-                Agent instructions on GitHub
+                Agent setup instructions
               </a>{" "}
               <span className="break-all">{AGENT_INSTRUCTIONS_URL}</span>
             </p>
