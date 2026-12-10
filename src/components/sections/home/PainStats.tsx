@@ -33,8 +33,8 @@ export function PainStats() {
           With AI coding agents, code is shipping fast. <span className="text-[#F87171]">Confidence is not.</span>
         </h2>
         <p className="mt-3 text-[17px] text-[#a99fc7]">
-          AppMap is architecture monitoring for coding agents. It records what each change did when
-          it ran and shows the developer what moved, at the pull request. That is where a defect
+          AppMap gives coding agents and reviewers runtime evidence before merge. It records selected
+          application scenarios and shows how behavior changed at the pull request. That is where a defect
           that passed every unit test can still be caught, before it reaches production.
         </p>
 
