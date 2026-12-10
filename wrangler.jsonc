@@ -7,13 +7,18 @@
   "compatibility_date": "2025-09-24",
   "compatibility_flags": ["nodejs_compat"],
   "main": "src/server.ts",
-  // Anti-clickjacking headers are added outside this repo, by a Response
-  // Header Transform Rule on the appmap.io zone (hostname eq appmap.io):
+  // Anti-clickjacking headers are sent by the worker (src/server.ts,
+  // withSecurityHeaders): X-Frame-Options: DENY and a separate CSP
+  // "frame-ancestors 'none'", on every response it returns.
+  // A Response Header Transform Rule on the appmap.io zone (hostname eq
+  // appmap.io) also adds headers outside this repo:
   //   X-Frame-Options: SAMEORIGIN                (set)
   //   Content-Security-Policy: frame-ancestors 'self'  (add)
-  // The CSP is added rather than set, so a policy sent by this worker or
-  // the legacy site is kept alongside it, and browsers enforce both. Pages
-  // that need to be framed by another site must be exempted in that rule.
+  // Browsers enforce every CSP they receive and CSP frame-ancestors takes
+  // precedence over X-Frame-Options, so framing is blocked everywhere either
+  // way. The rule's "set" still replaces the worker's X-Frame-Options value,
+  // so the rule should be changed to DENY / 'none' (or removed) in the
+  // Cloudflare dashboard to keep the two consistent.
   "routes": [{ "pattern": "appmap.io/*", "zone_name": "appmap.io" }],
   // Paired with `wrangler preview` in deploy-preview.yml. Worker Previews
   // require this block to exist; it may be empty when the Preview needs no
