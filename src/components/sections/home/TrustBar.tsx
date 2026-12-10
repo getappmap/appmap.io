@@ -2,19 +2,17 @@ type Src = { label: string; href: string };
 
 const cells: { n: string; l: string; sources?: Src[] }[] = [
   {
-    n: "~140K",
-    l: "editor installs",
+    n: "VS Code + JetBrains",
+    l: "optional editor extensions",
     sources: [
-      { label: "VS Code", href: "https://marketplace.visualstudio.com/items?itemName=appland.appmap" },
-      { label: "JetBrains", href: "https://plugins.jetbrains.com/plugin/16701-appmap-free-ai-architect" },
-    ],
-  },
-  {
-    n: "100K+",
-    l: "developer community",
-    sources: [
-      { label: "VS Code", href: "https://marketplace.visualstudio.com/items?itemName=appland.appmap" },
-      { label: "JetBrains", href: "https://plugins.jetbrains.com/plugin/16701-appmap-free-ai-architect" },
+      {
+        label: "VS Code",
+        href: "https://marketplace.visualstudio.com/items?itemName=appland.appmap",
+      },
+      {
+        label: "JetBrains",
+        href: "https://plugins.jetbrains.com/plugin/16701-appmap-free-ai-architect",
+      },
     ],
   },
   {
@@ -29,9 +27,9 @@ export function TrustBar() {
     <section className="px-6 py-12">
       <div className="mx-auto max-w-[1120px]">
         <h2 className="mb-8 text-[28px] font-extrabold leading-tight tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-          Developers trust AppMap
+          AppMap across developer tools
         </h2>
-        <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-[#2c2353] bg-[#2c2353] sm:grid-cols-3">
+        <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-[#2c2353] bg-[#2c2353] sm:grid-cols-2">
           {cells.map((c) => (
             <div key={c.l} className="bg-[#16112b] p-6 text-center">
               <div className="text-[28px] font-extrabold text-[#f2effb]">{c.n}</div>

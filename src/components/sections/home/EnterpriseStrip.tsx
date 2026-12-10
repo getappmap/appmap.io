@@ -8,11 +8,14 @@ export function EnterpriseStrip() {
           Accelerate review and acceptance of AI code changes
         </h2>
         <p className="mt-4 max-w-[760px] text-[16px] leading-relaxed text-[#a99fc7]">
-          AppMap runs locally in development and centrally in the pull request flow and CI, across large codebases and many teams. Reviewers, coding agents, and compliance teams see the same record of what each change did, so organizations can accept changes faster.
+          AppMap runs locally in development and in your own pull request workflows and CI, across large codebases and many teams. AppMap does not host your traces. Reviewers, coding agents, and compliance teams see the same record of what each change did, so organizations can accept changes faster.
         </p>
         <a
           href="/enterprise#runtime-behavior-analysis"
-          aria-label="See the full runtime behavior analysis, including the standards mapping and timing comparison"
+          // Duplicate of the text link below: a mouse shortcut only, so keyboard
+          // and screen-reader users meet one link instead of two.
+          aria-hidden="true"
+          tabIndex={-1}
           className="mt-8 block cursor-pointer"
         >
           <InteractionWebPanel />

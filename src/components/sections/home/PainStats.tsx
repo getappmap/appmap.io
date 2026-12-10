@@ -1,24 +1,27 @@
-const SONAR = "https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding/";
-const SMARTBEAR = "https://smartbear.com/news/news-releases/smartbear-survey-70-of-software-experts-concerned/";
+const SONAR_VERIFY =
+  "https://www.sonarsource.com/company/press-releases/sonar-data-reveals-critical-verification-gap-in-ai-coding/";
+const FAROS = "https://faros.ai/blog/ai-acceleration-whiplash-takeaways";
+const OCTOVERSE =
+  "https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/";
 
 const stats = [
   {
     number: "96%",
-    body: "of developers do not fully trust AI-generated code",
-    sourceLabel: "Sonar, 2026",
-    sourceUrl: SONAR,
+    body: "of developers do not fully trust that AI-generated code is functionally correct. Only 48% always check it before committing.",
+    sourceLabel: "Sonar, State of Code Developer Survey, Jan 2026",
+    sourceUrl: SONAR_VERIFY,
   },
   {
-    number: "70%",
-    body: "of software leaders say quality has already degraded as AI sped up delivery",
-    sourceLabel: "SmartBear, 2026",
-    sourceUrl: SMARTBEAR,
+    number: "31.3%",
+    body: "more pull requests merged with no review at all, human or agent, as teams moved to high AI adoption",
+    sourceLabel: "Faros AI, AI Engineering Report, Apr 2026",
+    sourceUrl: FAROS,
   },
   {
-    number: "60%",
-    body: "hit quality issues last year because code outran testing",
-    sourceLabel: "SmartBear, 2026",
-    sourceUrl: SMARTBEAR,
+    number: "23%",
+    body: "more pull requests merged on GitHub each month than a year earlier, 43.2 million in all",
+    sourceLabel: "GitHub Octoverse, Oct 2025",
+    sourceUrl: OCTOVERSE,
   },
 ];
 
@@ -30,7 +33,9 @@ export function PainStats() {
           With AI coding agents, code is shipping fast. <span className="text-[#F87171]">Confidence is not.</span>
         </h2>
         <p className="mt-3 text-[17px] text-[#a99fc7]">
-          AI writes more of the code every month. Developers and coding agents still have to work out what each change will do when it runs.
+          AppMap gives coding agents and reviewers runtime evidence before merge. It records selected
+          application scenarios and shows how behavior changed at the pull request. That is where a defect
+          that passed every unit test can still be caught, before it reaches production.
         </p>
 
         <ul className="mt-10 grid gap-5 grid-cols-1 sm:grid-cols-3">
@@ -59,10 +64,15 @@ export function PainStats() {
 
         <div className="mt-8 rounded-xl border border-[#2c2353] border-l-2 border-l-[#ff07aa] bg-[#16112b] p-6">
           <h3 className="text-[21px] font-bold leading-tight text-[#f2effb] sm:text-[22px]">
-            Catch unexpected behavior while the change is still in the editor.
+            What did this change do to the rest of the application?
           </h3>
           <p className="mt-2 max-w-[860px] text-[15px] leading-relaxed text-[#a99fc7] sm:text-[16px]">
-            AppMap gives developers and coding agents runtime evidence as they work, so they can investigate calls, queries, exceptions, and side effects before the change merges.
+            A coding agent works on the task it was given. What the change did outside that task is
+            what the reviewing developer needs to see. In a recorded scenario, AppMap can show new
+            calls between components, new queries, new calls to outside services, a permission check
+            present on one path and missing on the path beside it, or a timeout stacked on another
+            timeout. Findings can be attached to the pull request with the recording that shows
+            them.
           </p>
         </div>
       </div>

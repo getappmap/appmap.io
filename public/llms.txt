@@ -1,22 +1,69 @@
 # AppMap
 
-AppMap helps developers and AI agents understand what AI-written code actually does at runtime. It builds a behavioral model of how your software runs, in your editor, so every change can be reviewed and trusted. The model can travel with the pull request and is read by any AI agent over MCP. Free, open source, local.
+> Behavioral context for coding agents and humans. See, review and fix behavior before you ship it.
 
-AppMap Gold Traces are recordings promoted into approved before/after behavioral baselines: invariant flows must hold across a change, intended changes must show up. Deterministic traces compare byte-for-byte; real-world traces compare normalized behavior.
+AppMap helps teams catch security issues and breaking behavior before merge, make behavior clear with findings and diagrams, and keep what they learned with the code. Every change adds code. It should also add understanding.
+
+AppMap gives agents the AppMap CLI and skills to record, investigate, and review what an application actually does at runtime. Developers start with one plain-text prompt in Claude, ChatGPT, Grok, Cursor, Devin, or their usual agent. Agents can read and follow the released SKILL.md instructions and helper scripts directly with their existing tools; native skill registration is optional. To create new recordings, the session needs project access and command execution. No editor extension is required.
+
+Agents work with AppMap directly through the CLI (~/.appmap/bin/appmap, or .appmap/bin/appmap.exe on Windows) and skills. MCP is an optional interface for agents that query indexed traces over Model Context Protocol. VS Code and JetBrains extensions are optional editor tools for inspecting recordings as interactive diagrams (the VS Code extension also installs and updates AppMap skills).
+
+AppMap operates no cloud data plane for traces. Working recordings normally stay in tmp/appmap/ (gitignored) and generated reports and diagrams in .appmap/ (gitignored) inside the execution environment where the app runs. Raw working traces may contain sensitive data and need review under the user's data policy. The Gold Trace workflow sanitizes selected baseline recordings before commit to gold_traces/baseline/appmaps/, with a manifest at gold_traces/manifest.yaml. Recording and storage are separate from inference: any local or hosted coding agent using a hosted model may send selected context to that provider under its configuration and terms.
+
+## Start here (for coding agents and developers)
+
+- [Try AppMap with your agent](https://appmap.io/get-appmap): Open your repository in Claude, ChatGPT, Grok, Cursor, Devin, or your usual agent and paste one plain-text prompt. It follows the canonical agent instructions, uses the AppMap CLI and complete latest released skills, investigates a useful scenario with appmap-analyze, and explicitly requests appmap-diagram output alongside a supported finding. Visual example pairs, optional follow-up tasks, optional editor extensions, demo booking, and community Slack follow.
+- [Canonical agent instructions](https://appmap.io/docs/reference/gold-traces#installing-the-skills): Installation guidance included in the shared prompt for the user's existing agent.
+- [AppMap skills repository](https://github.com/getappmap/skills): Official published AppMap skills set.
+- [Installing the skills](https://appmap.io/docs/reference/gold-traces#installing-the-skills): Documentation for installing the released skills together.
+- [appmap-setup skill](https://github.com/getappmap/skills/tree/main/appmap-setup): Official setup skill that installs and verifies the AppMap CLI binary from release sources (not npm) and configures recording.
+- [CLI + skills quickstart](https://appmap.io/cli-quickstart): The same agent-first analysis and diagram prompt, optional after-first-result tasks, manual CLI reference using ~/.appmap/bin/appmap and a See the result step, and optional MCP configuration.
+- [Community Slack](https://join.slack.com/t/appmap-group/shared_invite/zt-4jtem5d2v-QtDDiN6GF_m3GusF10j~5Q): Ask questions in the AppMap community Slack.
 
 ## Why it matters for AI agents
 
-- Runtime context: Coding agents often work without the application environment, database, or credentials. Source code can show possible execution paths, but not which calls, queries, and side effects occurred in a specific run. AppMap traces supply those runtime facts with the repository.
+- Runtime context: To create new recordings, an agent must be able to build and run the application. Existing recordings and Gold Traces can be inspected without reproducing the original runtime and must be labeled as existing evidence.
+- Catch problems before merge: AppMap records traces from the running application, outside the agent's reasoning, so teams can investigate security issues and breaking behavior while the change is still in review. Findings apply to the scenarios that ran and do not establish coverage of unrecorded paths.
+- Keep what you learned: Retain useful tests, selected recordings that have been reviewed and sanitized, and reviewed findings so later work starts from existing understanding. Refresh evidence by rerunning the covered scenarios.
+- Make behavior clear: Shared explanations and focused diagrams support the human decision about what to merge.
+- Complementary review: AppMap adds recorded runtime relationships to tests, static analysis, and agent review.
 
-- Independent evidence: AppMap records traces from the running application, outside the agent's reasoning. Agents can query the traces, but they do not create them.
+## Plans and buying
 
-## Where to look
-- Home: https://appmap.io/
-- How it works: https://appmap.io/how-it-works
-- Gold Traces: https://appmap.io/gold-traces
-- Architecture: https://appmap.io/architecture
-- Benchmarks: https://appmap.io/benchmarks
-- Compatibility: https://appmap.io/how-it-works#compatibility
-- Enterprise: https://appmap.io/enterprise
-- Research paper (read online): https://appmap.io/research/runtime-rca
-- GitHub: https://github.com/getappmap
+- Community is free for eligible users; see https://appmap.io/pricing for eligibility. It includes the free and open-source AppMap skills, CLI-based recording and review, diagrams, Gold Traces, and local or own-repository CI. An editor extension is optional.
+- Team adds priority support at $15 per developer per month; see https://appmap.io/pricing for eligibility. Community and Team have the same core product with no feature gates.
+- Enterprise is required for centrally managed deployment in your environment. It supports organizational rollout and configuration, internal distribution, offline installation and activation support, organization-managed IDE usage telemetry to a configured Splunk endpoint, supported CI enforcement, customization, training, and an agreed SLA.
+- Basic telemetry controls are not paid-only. Using a hosted coding agent is an execution-location choice and does not by itself require Enterprise.
+- Contact AppMap to agree the covered developer count and deployment scope before purchase. Model and execution costs depend on the customer's chosen agent and environment; benchmark results are not a guaranteed bill.
+- [Skills license (MIT)](https://github.com/getappmap/skills/blob/main/LICENSE)
+- [Pricing](https://appmap.io/pricing): Compare Community, Team, and Enterprise.
+- [Account and subscriptions](https://getappmap.com/): Sign in to access existing account and subscription settings.
+- [Subscription guide](https://appmap.io/docs/reference/subscriptions.html): Official instructions for subscribing and managing billing.
+- [Savings scenario calculator](https://appmap.io/savings-calculator): Editable browser-only scenario comparing production and review remediation with Gold Traces running costs. Modeled values are not guaranteed ROI; blank annual costs are disclosed as unentered.
+- [Security FAQ](https://appmap.io/security-faq) and [Architecture](https://appmap.io/architecture): Review data handling and deployment before contacting AppMap.
+- [Temporary AppMap trial](https://appmap.io/security-faq#try-skills): An optional security-conscious prompt for trying AppMap on a temporary branch in a separate worktree or disposable checkout. It asks the agent to preserve existing work, set APPMAP_TELEMETRY_DISABLED=1 for trial CLI commands and separately started MCP servers, show the result and changes, and explain cleanup. A branch or worktree separates project changes but is not a security sandbox.
+- [Usage telemetry controls](https://appmap.io/security-faq#telemetry): Usage telemetry is on by default. Set APPMAP_TELEMETRY_DISABLED=1 in each AppMap CLI or MCP process environment; an IDE or MCP-only setting does not cover independently started processes. The FAQ links the official agent/MCP, terminal/CI, VS Code, JetBrains, organization-managed telemetry, and event-inspection documentation. Disabling usage telemetry does not disable configured LLM-provider or calling-agent transfers.
+
+## Pages
+
+- [Home](https://appmap.io/): Give your agent a recording of the calls and queries behind a change. Get clear findings and diagrams to understand the risks before merge, then keep what you learned with the code. Context for AI and pictures for you.
+- [How it works](https://appmap.io/how-it-works): From a code change to a decision you can explain. Compare recorded scenarios, review findings and diagrams, and keep selected evidence with the code. The #before-merge section shows how AppMap helps catch security issues and breaking changes before the PR merges.
+- [Gold Traces](https://appmap.io/gold-traces): Versioned runtime baselines in git.
+- [Architecture](https://appmap.io/architecture): How runtime context flows across execution environments, agents, and repositories.
+- [Benchmarks](https://appmap.io/benchmarks): Root-cause analysis benchmark evidence. Model and execution costs depend on the chosen agent and environment.
+- [Pricing](https://appmap.io/pricing): Community eligibility, Team pricing and support, and Enterprise deployment requirements.
+- [Savings calculator](https://appmap.io/savings-calculator): Editable scenario for production versus review remediation and Gold Traces running costs, with explicit assumptions and unentered-cost disclosure.
+- [Enterprise](https://appmap.io/enterprise): Make code acceptance a shared, repeatable practice, with organizational rollout in your environment and no AppMap cloud for traces.
+- [Security FAQ](https://appmap.io/security-faq): Data handling, storage, and telemetry controls.
+- [Research paper](https://appmap.io/research/runtime-rca): Read the runtime root-cause analysis paper online.
+- [GitHub](https://github.com/getappmap): Public AppMap repositories.
+- [Compatibility](https://appmap.io/how-it-works#compatibility): Supported languages and frameworks.
+- [Documentation](https://appmap.io/docs/appmap-docs): Product documentation and reference, including the CLI, MCP and editor extensions.
+- [Support](https://appmap.io/support): Support options, community Slack and the support email.
+- [Blog](https://appmap.io/blog/): Articles and how-to guides.
+- [Release notes](https://appmap.io/release-notes): What AppMap has shipped, most recent first.
+
+## Security
+
+- [Report a security issue](https://appmap.io/security-faq#report-a-security-issue): Private disclosure by email.
+- [security.txt](https://appmap.io/.well-known/security.txt): Machine-readable security contact and policy (RFC 9116).

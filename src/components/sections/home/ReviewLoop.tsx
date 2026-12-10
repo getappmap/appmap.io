@@ -1,5 +1,5 @@
+import { Link } from "@tanstack/react-router";
 import { MotionOrPoster } from "@/components/common/MotionOrPoster";
-import { BehavioralReviewCard } from "@/components/sections/home/BehavioralReviewCard";
 
 export function ReviewLoop() {
   return (
@@ -9,13 +9,21 @@ export function ReviewLoop() {
           Review behavior before it ships.
         </h2>
         <p className="mt-2 max-w-[680px] text-[17px] text-[color:var(--color-am-muted)]">
-          Keep the code review. Add a review of what the change did when it ran. AppMap compares fresh traces with the base revision and shows what held and what changed. Developers inspect the diagrams. Coding agents query the same traces. The findings can go straight to the pull request.
+          Keep the code review. Add a review of what the change did when it ran. AppMap compares
+          fresh traces with the base revision and shows what held and what changed. Developers
+          inspect the diagrams. Coding agents query the same traces. The findings can go straight to
+          the pull request.
         </p>
 
-        <div className="mt-8">
-          <BehavioralReviewCard />
+        <div className="mt-6">
+          <Link
+            to="/how-it-works"
+            hash="before-merge"
+            className="text-[15px] font-semibold text-[#ff07aa] hover:underline"
+          >
+            See what AppMap catches before merge →
+          </Link>
         </div>
-
 
         <div className="mt-6">
           <MotionOrPoster
@@ -26,12 +34,11 @@ export function ReviewLoop() {
             height={900}
             className="block w-full rounded-2xl border border-[color:var(--color-am-line)] bg-[color:var(--color-am-bg2)] object-cover"
           />
-          <div className="mt-2 text-[12.5px] text-[#6d6395]">
-            Developers open the same traces as interactive diagrams in the editor.
+          <div className="mt-2 text-[12.5px] text-[#8f86b8]">
+            Developers inspect the same traces as interactive diagrams, in generated HTML or in an
+            editor.
           </div>
         </div>
-
-
       </div>
     </section>
   );

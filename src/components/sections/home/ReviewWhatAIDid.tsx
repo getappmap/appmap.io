@@ -24,10 +24,12 @@ export function ReviewWhatAIDid() {
     <section className="border-b border-[color:var(--color-am-line)] bg-[color:var(--color-am-bg2)] px-6 py-20">
       <div className="mx-auto max-w-[1120px]">
         <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.8px] text-[color:var(--color-am-ink)] sm:text-[34px]">
-          See what every change does.
+          See what the recorded change did.
         </h2>
         <p className="mt-3 max-w-[700px] text-[16px] text-[color:var(--color-am-muted)]">
-          AppMap runs in development and CI, before code merges. Each change produces fresh traces. AppMap turns them into maps developers can inspect to see what ran, what the change touched, and where behavior moved.
+          AppMap runs in development and CI, before code merges. Record a covered scenario before
+          and after a change, then turn the traces into maps developers can inspect to see what ran,
+          what the change touched, and where behavior moved.
         </p>
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
           {items.map((it) => (
@@ -54,7 +56,8 @@ export function ReviewWhatAIDid() {
           ))}
         </div>
         <p className="mt-6 text-center text-[13.5px] text-[color:var(--color-am-muted)]">
-          Three representative views. Explore the broader visual set in your editor before the change merges.
+          Three representative views. Inspect generated diagrams or explore the broader visual set
+          in an editor before the change merges.
         </p>
       </div>
     </section>

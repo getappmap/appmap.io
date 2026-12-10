@@ -2,8 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { Header } from "@/components/layout/Header";
 import { HomeHero } from "@/components/sections/home/HomeHero";
+import { BranchingWorkflow } from "@/components/sections/home/BranchingWorkflow";
 import { ReviewLoop } from "@/components/sections/home/ReviewLoop";
 import { PainStats } from "@/components/sections/home/PainStats";
+import { BeforeMerge } from "@/components/sections/shared/BeforeMerge";
 
 import { TrustBar } from "@/components/sections/home/TrustBar";
 import { ReviewWhatAIDid } from "@/components/sections/home/ReviewWhatAIDid";
@@ -14,29 +16,39 @@ import { ClosingCTA } from "@/components/sections/home/ClosingCTA";
 import { BenchmarkStrip } from "@/components/sections/home/BenchmarkStrip";
 import { EnterpriseStrip } from "@/components/sections/home/EnterpriseStrip";
 
-const title = "AppMap: Runtime evidence for AI-assisted development";
+const title = "AppMap | See, review and fix code behavior before you ship";
 const description =
-  "Code changes outrun our understanding. See how every change behaves before it merges. AppMap records locally in your environment, commits the key traces to the repository, and coding agents and developers verify every change against them.";
-
-
+  "Give your coding agent recorded calls and queries behind a change. Understand the risks with clear findings and diagrams, then keep what you learned with the code.";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { hero?: "A" | "B" } =>
+    search.hero === "A" || search.hero === "B" ? { hero: search.hero } : {},
   head: () => ({
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
       { property: "og:url", content: "https://appmap.io/" },
       { property: "og:locale", content: "en_US" },
       { property: "og:image", content: "https://appmap.io/marketing-assets/og/og-card.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Code changes outrun our understanding. See how every change behaves before it merges." },
+      {
+        property: "og:image:alt",
+        content:
+          "Code changes outrun our understanding. See how every change behaves before it merges.",
+      },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: "https://appmap.io/marketing-assets/og/og-card.png" },
+      {
+        name: "twitter:image:alt",
+        content:
+          "Code changes outrun our understanding. See how every change behaves before it merges.",
+      },
     ],
     links: [{ rel: "canonical", href: "https://appmap.io/" }],
 
@@ -56,22 +68,22 @@ export const Route = createFileRoute("/")({
               name: "Community",
               price: "0",
               priceCurrency: "USD",
-              description: "For developers who can self-serve.",
+              description: "Free for eligible users. See the pricing page for eligibility.",
             },
             {
               "@type": "Offer",
-              name: "Professional",
+              name: "Team",
               price: "15",
               priceCurrency: "USD",
               description:
-                "For a developer who wants priority support. $15 per developer per month.",
+                "Priority support at $15 per developer per month. See the pricing page for eligibility. Same core product as Community, with no feature gates.",
             },
             {
               "@type": "Offer",
               name: "Enterprise",
               priceCurrency: "USD",
               description:
-                "For the organization. Controlled deployment, organizational configuration, and enterprise support.",
+                "Required for centrally managed deployment in your environment. Contact us for organizational rollout, controls, and support.",
             },
           ],
         }),
@@ -83,10 +95,7 @@ export const Route = createFileRoute("/")({
           "@type": "Organization",
           name: "AppMap",
           url: "https://appmap.io",
-          sameAs: [
-            "https://github.com/getappmap",
-            "https://twitter.com/getappmap",
-          ],
+          sameAs: ["https://github.com/getappmap", "https://twitter.com/getappmap"],
         }),
       },
     ],
@@ -95,13 +104,32 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const { hero } = Route.useSearch();
+  const heroVariant = hero ?? "B";
+
   return (
     <div className="min-h-screen bg-[#0d0a1a]">
-      <Header />
+      <Header hero={heroVariant} />
       <main>
-        <HomeHero />
+        <HomeHero variant={heroVariant} />
+        <section className="border-t border-b border-[#2c2353] bg-[#0d0a1a] px-4 py-12 sm:px-6 sm:py-16">
+          <div className="mx-auto max-w-[1120px]">
+            <h2 className="max-w-[760px] text-[24px] font-extrabold leading-tight tracking-[-0.7px] text-[#f2effb] sm:text-[32px]">
+              Keep understanding with the code.
+            </h2>
+            <p className="mt-3 max-w-[760px] text-[15.5px] leading-[1.6] text-[#a99fc7] sm:text-[16.5px]">
+              Keep useful tests, selected recordings, and reviewed findings with the code.
+              Developers and agents can revisit the same behavior and build on what the team already
+              learned.
+            </p>
+            <div className="mt-6">
+              <BranchingWorkflow />
+            </div>
+          </div>
+        </section>
         <PainStats />
         <EnterpriseStrip />
+        <BeforeMerge />
         <Reviews />
         <ReviewLoop />
         <ReviewWhatAIDid />
@@ -109,8 +137,7 @@ function Index() {
         <TrustBar />
         <HowItWorksReveal />
         <BehavioralReview />
-        <ClosingCTA />
-
+        <ClosingCTA hero={heroVariant} />
       </main>
     </div>
   );

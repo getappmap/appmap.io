@@ -1,4 +1,4 @@
-import { VSCODE_INSTALL_URL, JETBRAINS_INSTALL_URL } from "@/components/layout/Header";
+import { Link } from "@tanstack/react-router";
 import nvidiaBadge from "@/assets/badges/nvidia-inception-badge.png";
 import mongoBadge from "@/assets/badges/mongo-db-partner-badge.png";
 import techcrunchBadge from "@/assets/badges/appmap-techcrunch-finalist-ko.svg";
@@ -24,7 +24,7 @@ const badges: { label: string; src?: string; render?: () => React.ReactNode }[] 
   { label: "TechCrunch Finalist", src: techcrunchBadge },
 ];
 
-export function ClosingCTA() {
+export function ClosingCTA({ hero }: { hero?: "A" | "B" }) {
   return (
     <section className="px-6 py-20">
       <div className="mx-auto max-w-[1120px]">
@@ -36,35 +36,26 @@ export function ClosingCTA() {
           }}
         >
           <h2 className="text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-            Know what your software does before you merge it.
+            Every change adds code. It should also add understanding.
           </h2>
           <p className="mx-auto mt-3 max-w-[640px] text-[16px] text-[#a99fc7]">
-            Maps for developers. Runtime context for coding agents. Behavioral diffs before merge. Start free in VS Code or JetBrains.
+            Start with one useful question about your code. Get an explanation and a diagram you can
+            share.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3.5">
-            <a
-              href="/book-a-demo"
+            <Link
+              to="/get-appmap"
+              search={hero ? { hero } : {}}
               className="rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110"
             >
-              Book a Demo
-            </a>
-            <a
-
-              href={VSCODE_INSTALL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110"
-            >
-              Install for VS Code
-            </a>
-            <a
-              href={JETBRAINS_INSTALL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              Try with your agent <span aria-hidden="true">&rarr;</span>
+            </Link>
+            <Link
+              to="/book-a-demo"
               className="rounded-lg border border-[#2c2353] px-5 py-2.5 text-[14px] font-semibold text-[#f2effb] transition hover:border-[#a99fc7]"
             >
-              Install for JetBrains
-            </a>
+              Book a Demo
+            </Link>
           </div>
         </div>
 

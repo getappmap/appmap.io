@@ -87,7 +87,7 @@ function SweBenchPage() {
           <div className="space-y-5">
             {cards.map((c) => (
               <div key={c.title} className="rounded-2xl border border-[#2c2353] bg-[#1c1538] p-6 sm:p-8">
-                <h3 className="text-[19px] font-bold text-[#f2effb]">{c.title}</h3>
+                <h2 className="text-[19px] font-bold text-[#f2effb]">{c.title}</h2>
                 <p className="mt-2 text-[15.5px] leading-[1.65] text-[#a99fc7]">{c.body}</p>
               </div>
             ))}

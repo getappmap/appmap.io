@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -127,10 +128,11 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const childMatchId = useRouterState({ select: (state) => state.matches[1]?.id });
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <Outlet key={childMatchId} />
       <Footer />
     </QueryClientProvider>
   );

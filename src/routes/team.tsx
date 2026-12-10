@@ -146,18 +146,24 @@ function TeamPage() {
               Work with us
             </h2>
             <p className="mt-6 max-w-[760px] text-[17px] leading-[1.7] text-[#a99fc7]">
-              AppMap is free for developers and teams.
+              Community is free for individuals and organizations up to 25 developers. Team adds
+              priority support at $15 per developer per month and is required above 25 developers.{" "}
+              <Link to="/pricing" className="font-semibold text-[#ff07aa] hover:underline">
+                Compare plans
+              </Link>
+              .
             </p>
             <p className="mt-4 max-w-[760px] text-[17px] leading-[1.7] text-[#a99fc7]">
-              Organizations that need controlled deployment, internal distribution, enterprise
-              configuration, integrations, training, and support can work with us directly.
+              Enterprise is required for centrally managed deployment. Organizations that need
+              internal distribution, enterprise configuration, integrations, training, and support
+              can work with us directly.
             </p>
             <div className="mt-8 flex flex-wrap gap-3.5">
               <Link
                 to="/get-appmap"
                 className="rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110"
               >
-                Get AppMap
+                Try with your agent
               </Link>
               <Link
                 to="/enterprise"
