@@ -8,7 +8,7 @@ const releaseGroups: { month: string; entries: { label: string; href: string }[]
       {
         label:
           "appmap.io relaunched: new positioning, homepage, how-it-works, enterprise, and pricing pages",
-        href: "https://github.com/siteforward-ai/appmap.io",
+        href: "https://github.com/getappmap/appmap.io",
       },
       {
         label: "Review skill output refined: interpreted findings in the sticky PR comment",
