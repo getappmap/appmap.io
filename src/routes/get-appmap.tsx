@@ -115,7 +115,7 @@ function GetAppMapPage() {
                 rel="noopener noreferrer"
                 className={referenceLink}
               >
-                Agent instructions on GitHub &rarr;
+                Agent setup instructions &rarr;
               </a>
               <p className="mt-1 break-all text-[12.5px] text-[#a99fc7]">
                 {AGENT_INSTRUCTIONS_URL}
