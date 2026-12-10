@@ -74,7 +74,10 @@ function BehaviorControlsPage() {
                 <h2 className="text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
                   {source} <span className="font-normal text-[#a99fc7]">({controls.length})</span>
                 </h2>
-                <div tabIndex={0} className="mt-6 overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#0d0a1a]">
+                <div
+                  tabIndex={0}
+                  className="mt-6 overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#0d0a1a]"
+                >
                   <table className="w-full min-w-[820px] border-collapse text-left">
                     <thead>
                       <tr className="border-b border-[#2c2353]">

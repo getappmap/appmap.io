@@ -221,7 +221,10 @@ function BenchmarksIndexPage() {
                 <p className="mt-4 text-[13.5px] leading-[1.7] text-slate-700">
                   I use lambdify() to generate some functions and save the code for further use. But the generated code for Indexed operation has some warnings [...] We should add following method to PythonCodePrinter:
                 </p>
-                <pre tabIndex={0} className="mt-4 max-w-full overflow-x-auto rounded-md border-l-4 border-amber-400 bg-amber-50 p-3 text-[12px] leading-[1.6] text-slate-800">
+                <pre
+                  tabIndex={0}
+                  className="mt-4 max-w-full overflow-x-auto rounded-md border-l-4 border-amber-400 bg-amber-50 p-3 text-[12px] leading-[1.6] text-slate-800"
+                >
                   <code>{sympyCode}</code>
                 </pre>
                 <p className="mt-auto pt-4 text-[12.5px] font-medium text-rose-600">
@@ -317,10 +320,16 @@ function BenchmarksIndexPage() {
               {accuracy.map((row) => (
                 <div key={row.label} className="flex h-full flex-1 flex-col items-center justify-end gap-3">
                   <div className="flex h-full items-end gap-1 sm:gap-2">
-                    <div className="relative flex w-4 justify-center rounded-t-md bg-gradient-to-b from-[#ff07aa] to-[#d6008f] sm:w-9" style={{ height: `${row.appmap}%` }}>
+                    <div
+                      className="relative flex w-4 justify-center rounded-t-md bg-gradient-to-b from-[#ff07aa] to-[#d6008f] sm:w-9"
+                      style={{ height: `${row.appmap}%` }}
+                    >
                       <span className="absolute -top-6 whitespace-nowrap text-[12.5px] font-bold text-[#ff07aa]">{row.appmap}</span>
                     </div>
-                    <div className="relative flex w-4 justify-center rounded-t-md bg-gradient-to-b from-[#fb7185] to-[#e11d48] sm:w-9" style={{ height: `${row.codeOnly}%` }}>
+                    <div
+                      className="relative flex w-4 justify-center rounded-t-md bg-gradient-to-b from-[#fb7185] to-[#e11d48] sm:w-9"
+                      style={{ height: `${row.codeOnly}%` }}
+                    >
                       <span className="absolute -top-6 whitespace-nowrap text-[12.5px] font-bold text-[#fb7185]">{row.codeOnly}</span>
                     </div>
                   </div>
@@ -391,7 +400,10 @@ function BenchmarksIndexPage() {
                 <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#ff07aa]" />
                 <span className="ml-auto font-semibold text-[#fb7185]">~15 searches · static trajectory</span>
               </div>
-              <pre tabIndex={0} className="overflow-x-auto px-5 py-4 font-mono text-[12.5px] leading-[1.7] text-[#cdd8ee]">
+              <pre
+                tabIndex={0}
+                className="overflow-x-auto px-5 py-4 font-mono text-[12.5px] leading-[1.7] text-[#cdd8ee]"
+              >
 {`# the coding agent gropes for the same picture
 grep -r "payment" src/        # 214 hits
 read PaymentController.java

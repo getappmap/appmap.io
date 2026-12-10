@@ -286,7 +286,8 @@ function withSecurityHeaders(response: Response, https: boolean): Response {
   const copy = new Response(response.body, response);
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) copy.headers.set(name, value);
   const csp = copy.headers.get("content-security-policy") ?? "";
-  if (!/frame-ancestors\s+'none'/.test(csp)) copy.headers.append("content-security-policy", FRAME_ANCESTORS);
+  if (!/frame-ancestors\s+'none'/.test(csp))
+    copy.headers.append("content-security-policy", FRAME_ANCESTORS);
   if (https && !copy.headers.has("strict-transport-security"))
     copy.headers.set("strict-transport-security", HSTS);
   return copy;

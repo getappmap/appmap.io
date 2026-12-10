@@ -82,7 +82,10 @@ export function HowItWorksReveal() {
                 AppMap in development
               </h3>
               <p className="mt-1 text-[13px] text-[#ff07aa]">Deep execution context</p>
-              <pre tabIndex={0} className="mt-5 overflow-x-auto rounded-md border border-[color:var(--color-am-line)] bg-[color:var(--color-am-bg2)] p-3 font-mono text-[11px] leading-[1.5] text-[color:var(--color-am-ink)]">
+              <pre
+                tabIndex={0}
+                className="mt-5 overflow-x-auto rounded-md border border-[color:var(--color-am-line)] bg-[color:var(--color-am-bg2)] p-3 font-mono text-[11px] leading-[1.5] text-[color:var(--color-am-ink)]"
+              >
 {deepTrace.map((row) => (
   <span key={row.text} className="block whitespace-pre">
     {"  ".repeat(row.indent)}
