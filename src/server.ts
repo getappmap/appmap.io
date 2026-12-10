@@ -284,9 +284,16 @@ const SECURITY_HEADERS: Record<string, string> = {
 function withSecurityHeaders(response: Response, https: boolean): Response {
   // Responses from fetch() have immutable headers; copy before changing.
   const copy = new Response(response.body, response);
-  for (const [name, value] of Object.entries(SECURITY_HEADERS)) copy.headers.set(name, value);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+    // Enforce anti-framing and MIME protection; keep upstream privacy and
+    // feature policies intact rather than silently replacing their directives.
+    if (name === "x-frame-options" || name === "x-content-type-options" || !copy.headers.has(name))
+      copy.headers.set(name, value);
+  }
   const csp = copy.headers.get("content-security-policy") ?? "";
-  if (!/frame-ancestors\s+'none'/.test(csp))
+  // Only an independent, exact deny policy is sufficient. A substring match
+  // can mistake a mixed source list or an ignored duplicate directive for deny.
+  if (!csp.split(",").some((policy) => policy.trim() === FRAME_ANCESTORS))
     copy.headers.append("content-security-policy", FRAME_ANCESTORS);
   if (https && !copy.headers.has("strict-transport-security"))
     copy.headers.set("strict-transport-security", HSTS);
