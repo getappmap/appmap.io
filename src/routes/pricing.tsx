@@ -108,7 +108,7 @@ const whenYouNeed = [
 const planFaqs = [
   {
     q: "Can I use the CLI and skills on Community?",
-    a: "Yes. Community includes the AppMap CLI and skills for eligible users: personal use, education, noncommercial open-source projects, and businesses below both size and revenue thresholds. An editor extension is not required.",
+    a: "Yes. Community includes the AppMap CLI and skills for eligible users: individuals and organizations with up to 25 developers. An editor extension is not required.",
   },
   {
     q: "Does running a review in CI require Enterprise?",
@@ -116,7 +116,7 @@ const planFaqs = [
   },
   {
     q: "When is a paid subscription required?",
-    a: "A paid subscription is required for professional use in businesses with 250 or more employees or at least $10 million in annual revenue, and for government entities. The licenses of AppMap’s open-source components remain unchanged.",
+    a: "A paid subscription is required above 25 developers. The licenses of AppMap’s open-source components remain unchanged.",
   },
   {
     q: "How is the developer count determined?",
@@ -154,8 +154,7 @@ function PricingPage() {
                 Free
               </div>
               <p className="mt-3 text-[14px] text-[#a99fc7]">
-                For personal use, education, noncommercial open-source projects, and businesses
-                with fewer than 250 employees and less than $10 million in annual revenue.
+                For individuals and organizations with up to 25 developers.
               </p>
               <div className="mt-6 border-t border-[#2c2353]" />
               <Bullets items={community} />
@@ -176,8 +175,7 @@ function PricingPage() {
               </div>
               <p className="mt-3 text-[14px] text-[#a99fc7]">
                 For organizations that want priority support with AppMap. A paid subscription is
-                required for professional use in businesses with 250 or more employees or at least
-                $10 million in annual revenue, and for government entities.
+                required above 25 developers.
               </p>
               <div className="mt-6 border-t border-[#2c2353]" />
               <Bullets items={team} />

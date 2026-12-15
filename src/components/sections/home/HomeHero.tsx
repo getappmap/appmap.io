@@ -77,6 +77,7 @@ export function HomeHero({ variant = "A" }: { variant?: HeroVariant }) {
               </Link>
               <Link
                 to="/book-a-demo"
+                search={{ hero: "B" }}
                 className={`rounded-lg border border-[#a99fc7]/50 px-5 py-2.5 text-[14.5px] font-semibold text-[#f2effb] transition hover:border-[#f2effb] ${focusRing}`}
               >
                 Book a demo

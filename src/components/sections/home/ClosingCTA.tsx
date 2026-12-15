@@ -63,6 +63,7 @@ export function ClosingCTA({ hero }: { hero?: "A" | "B" }) {
             </Link>
             <Link
               to="/book-a-demo"
+              search={hero ? { hero } : {}}
               className="rounded-lg border border-[#2c2353] px-5 py-2.5 text-[14px] font-semibold text-[#f2effb] transition hover:border-[#a99fc7]"
             >
               Book a Demo

@@ -1,3 +1,5 @@
+import { createServerFn } from "@tanstack/react-start";
+import { getCookie, setCookie, setResponseHeader } from "@tanstack/react-start/server";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Header } from "@/components/layout/Header";
@@ -21,7 +23,25 @@ const title = "AppMap | See, review and fix code behavior before you ship";
 const description =
   "Give your coding agent recorded calls and queries behind a change. Understand the risks with clear findings and diagrams, then keep what you learned with the code.";
 
+// Resolve before SSR so the first paint and hydration agree. Explicit campaign
+// links take precedence without overwriting a visitor's random assignment.
+const assignHomepage = createServerFn({ method: "GET" }).handler((): "A" | "B" => {
+  setResponseHeader("Cache-Control", "private, no-store");
+  const saved = getCookie("appmap_home_v1");
+  if (saved === "A" || saved === "B") return saved;
+  const variant = Math.random() < 0.5 ? "A" : "B";
+  setCookie("appmap_home_v1", variant, {
+    path: "/",
+    secure: true,
+    httpOnly: true,
+    sameSite: "lax",
+  });
+  return variant;
+});
+
 export const Route = createFileRoute("/")({
+  loaderDeps: ({ search }) => ({ hero: search.hero }),
+  loader: async ({ deps }) => deps.hero ?? (await assignHomepage()),
   validateSearch: (search: Record<string, unknown>): { hero?: "A" | "B" } =>
     search.hero === "A" || search.hero === "B" ? { hero: search.hero } : {},
   head: () => ({
@@ -105,13 +125,12 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { hero } = Route.useSearch();
-  const heroVariant = hero ?? "A";
+  const heroVariant = Route.useLoaderData();
 
   return (
     <div className="min-h-screen bg-[#0d0a1a]">
       <Header hero={heroVariant} />
-      <main>
+      <main data-homepage-variant={heroVariant}>
         <HomeHero variant={heroVariant} />
         {heroVariant === "B" ? (
           <HomeNarrativeB />

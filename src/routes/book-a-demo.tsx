@@ -8,6 +8,8 @@ const description =
   "See your code run. Live. Book time with the AppMap team to walk through runtime evidence in your environment.";
 
 export const Route = createFileRoute("/book-a-demo")({
+  validateSearch: (search: Record<string, unknown>): { hero?: "A" | "B" } =>
+    search.hero === "A" || search.hero === "B" ? { hero: search.hero } : {},
   head: () => ({
     meta: [
       { title },
