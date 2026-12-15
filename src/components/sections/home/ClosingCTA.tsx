@@ -24,21 +24,7 @@ const badges: { label: string; src?: string; render?: () => React.ReactNode }[] 
   { label: "TechCrunch Finalist", src: techcrunchBadge },
 ];
 
-const CLOSING_COPY = {
-  A: {
-    headline: "Every change adds code. It should also add understanding.",
-    support:
-      "Start with one useful question about your code. Get an explanation and a diagram you can share.",
-  },
-  B: {
-    headline: "What did your last code review verify?",
-    support:
-      "Run one scenario on both revisions with your agent, and see which behavior changed before you approve.",
-  },
-} as const;
-
 export function ClosingCTA({ hero }: { hero?: "A" | "B" }) {
-  const copy = CLOSING_COPY[hero ?? "A"];
   return (
     <section className="px-6 py-20">
       <div className="mx-auto max-w-[1120px]">
@@ -50,9 +36,9 @@ export function ClosingCTA({ hero }: { hero?: "A" | "B" }) {
           }}
         >
           <h2 className="text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-            {copy.headline}
+            Every change adds code. It should also add understanding.
           </h2>
-          <p className="mx-auto mt-3 max-w-[640px] text-[16px] text-[#a99fc7]">{copy.support}</p>
+          <p className="mx-auto mt-3 max-w-[640px] text-[16px] text-[#a99fc7]">Start with one useful question about your code. Get an explanation and a diagram you can share.</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3.5">
             <Link
               to="/get-appmap"

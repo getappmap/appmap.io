@@ -96,7 +96,7 @@ export function HomeHero({ variant = "A" }: { variant?: HeroVariant }) {
 
         <HeroBehaviorComparison />
 
-        {variant === "A" && <InstallPanels variant={variant} />}
+        <InstallPanels variant={variant} />
       </div>
     </section>
   );
@@ -105,7 +105,7 @@ export function HomeHero({ variant = "A" }: { variant?: HeroVariant }) {
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff07aa]";
 
-export function InstallPanels({ variant }: { variant: HeroVariant }) {
+function InstallPanels({ variant }: { variant: HeroVariant }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const fallbackRef = useRef<HTMLTextAreaElement>(null);
 
@@ -124,7 +124,7 @@ export function InstallPanels({ variant }: { variant: HeroVariant }) {
   }
 
   return (
-    <div className="order-3 grid gap-3.5 sm:gap-5 lg:order-none lg:col-span-2 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+    <div id="developers" className="scroll-mt-20 order-3 grid gap-3.5 sm:gap-5 lg:order-none lg:col-span-2 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
       <div className="flex flex-col rounded-2xl border border-[#ff07aa]/60 bg-[linear-gradient(135deg,rgba(255,7,170,0.16),rgba(162,28,175,0.10))] p-4 sm:p-5 shadow-[0_18px_60px_-20px_rgba(255,7,170,0.45)]">
         <h2 className="text-[12.5px] font-bold uppercase tracking-[1.4px] text-[#ff07aa] sm:text-[13px]">
           Agents &amp; skills
