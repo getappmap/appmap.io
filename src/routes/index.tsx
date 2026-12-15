@@ -14,6 +14,7 @@ import { Reviews } from "@/components/sections/home/Reviews";
 import { HowItWorksReveal } from "@/components/sections/home/HowItWorksReveal";
 import { ClosingCTA } from "@/components/sections/home/ClosingCTA";
 import { BenchmarkStrip } from "@/components/sections/home/BenchmarkStrip";
+import { HomeNarrativeB } from "@/components/sections/home/HomeNarrativeB";
 import { EnterpriseStrip } from "@/components/sections/home/EnterpriseStrip";
 
 const title = "AppMap | See, review and fix code behavior before you ship";
@@ -105,38 +106,44 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { hero } = Route.useSearch();
-  const heroVariant = hero ?? "B";
+  const heroVariant = hero ?? "A";
 
   return (
     <div className="min-h-screen bg-[#0d0a1a]">
       <Header hero={heroVariant} />
       <main>
         <HomeHero variant={heroVariant} />
-        <section className="border-t border-b border-[#2c2353] bg-[#0d0a1a] px-4 py-12 sm:px-6 sm:py-16">
-          <div className="mx-auto max-w-[1120px]">
-            <h2 className="max-w-[760px] text-[24px] font-extrabold leading-tight tracking-[-0.7px] text-[#f2effb] sm:text-[32px]">
-              Keep understanding with the code.
-            </h2>
-            <p className="mt-3 max-w-[760px] text-[15.5px] leading-[1.6] text-[#a99fc7] sm:text-[16.5px]">
-              Keep useful tests, selected recordings, and reviewed findings with the code.
-              Developers and agents can revisit the same behavior and build on what the team already
-              learned.
-            </p>
-            <div className="mt-6">
-              <BranchingWorkflow />
-            </div>
-          </div>
-        </section>
-        <PainStats />
-        <EnterpriseStrip />
-        <BeforeMerge />
-        <Reviews />
-        <ReviewLoop />
-        <ReviewWhatAIDid />
-        <BenchmarkStrip />
-        <TrustBar />
-        <HowItWorksReveal />
-        <BehavioralReview />
+        {heroVariant === "B" ? (
+          <HomeNarrativeB />
+        ) : (
+          <>
+            <section className="border-t border-b border-[#2c2353] bg-[#0d0a1a] px-4 py-12 sm:px-6 sm:py-16">
+              <div className="mx-auto max-w-[1120px]">
+                <h2 className="max-w-[760px] text-[24px] font-extrabold leading-tight tracking-[-0.7px] text-[#f2effb] sm:text-[32px]">
+                  Keep understanding with the code.
+                </h2>
+                <p className="mt-3 max-w-[760px] text-[15.5px] leading-[1.6] text-[#a99fc7] sm:text-[16.5px]">
+                  Keep useful tests, selected recordings, and reviewed findings with the code.
+                  Developers and agents can revisit the same behavior and build on what the team
+                  already learned.
+                </p>
+                <div className="mt-6">
+                  <BranchingWorkflow />
+                </div>
+              </div>
+            </section>
+            <PainStats />
+            <EnterpriseStrip />
+            <BeforeMerge />
+            <Reviews />
+            <ReviewLoop />
+            <ReviewWhatAIDid />
+            <BenchmarkStrip />
+            <TrustBar />
+            <HowItWorksReveal />
+            <BehavioralReview />
+          </>
+        )}
         <ClosingCTA hero={heroVariant} />
       </main>
     </div>

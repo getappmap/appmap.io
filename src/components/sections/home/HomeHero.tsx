@@ -24,24 +24,23 @@ const HERO_COPY = {
     body: "Give your agent a recording of the calls and queries behind a change. Get clear findings and diagrams to understand the risks before merge, then keep what you learned with the code. Context for AI and pictures for you.",
   },
   B: {
-    eyebrow: "Behavioral context for coding agents and humans",
+    eyebrow: "Software verification at scale",
     headline: (
       <>
-        AI writes the <span className="underline decoration-2 underline-offset-4">code</span>.
+        AI writes <span className="underline decoration-2 underline-offset-4">code</span> faster
       </>
     ),
     secondLine: (
       <>
-        See, review and fix{" "}
-        <em className="italic underline decoration-2 underline-offset-4">behavior</em> before you
-        ship it.
+        than teams can <em className="italic underline decoration-2 underline-offset-4">verify</em>{" "}
+        how it behaves.
       </>
     ),
-    body: "Give your agent a recording of the calls and queries behind a change. Get clear findings and diagrams to understand the risks before merge, then keep what you learned with the code. Context for AI and pictures for you.",
+    body: "Your team is still accountable for security and uptime. AppMap helps developers verify more of the behavior that matters before each release, including whether customer data stays within account boundaries.",
   },
 } as const;
 
-export function HomeHero({ variant = "B" }: { variant?: HeroVariant }) {
+export function HomeHero({ variant = "A" }: { variant?: HeroVariant }) {
   const copy = HERO_COPY[variant];
 
   return (
@@ -66,11 +65,37 @@ export function HomeHero({ variant = "B" }: { variant?: HeroVariant }) {
           <p className="mt-2.5 max-w-[560px] text-[14.5px] leading-[1.5] text-[#a99fc7] sm:mt-3.5 sm:text-[16.5px] sm:leading-[1.55]">
             {copy.body}
           </p>
+          {variant === "B" && (
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-6">
+              <Link
+                to="/"
+                search={{ hero: "B" }}
+                hash="tenant-isolation"
+                className={`rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110 ${focusRing}`}
+              >
+                See the security example
+              </Link>
+              <Link
+                to="/book-a-demo"
+                className={`rounded-lg border border-[#a99fc7]/50 px-5 py-2.5 text-[14.5px] font-semibold text-[#f2effb] transition hover:border-[#f2effb] ${focusRing}`}
+              >
+                Book a demo
+              </Link>
+              <Link
+                to="/"
+                search={{ hero: "B" }}
+                hash="developers"
+                className={`text-[13.5px] font-semibold text-[#a99fc7] underline decoration-[#ff07aa] underline-offset-4 hover:text-[#f2effb] ${focusRing}`}
+              >
+                Developer setup
+              </Link>
+            </div>
+          )}
         </div>
 
         <HeroBehaviorComparison />
 
-        <InstallPanels variant={variant} />
+        {variant === "A" && <InstallPanels variant={variant} />}
       </div>
     </section>
   );
@@ -79,7 +104,7 @@ export function HomeHero({ variant = "B" }: { variant?: HeroVariant }) {
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff07aa]";
 
-function InstallPanels({ variant }: { variant: HeroVariant }) {
+export function InstallPanels({ variant }: { variant: HeroVariant }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const fallbackRef = useRef<HTMLTextAreaElement>(null);
 
