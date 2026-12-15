@@ -11,6 +11,7 @@ import {
 
 const BENEFITS = [
   {
+    anchor: "tenant-isolation",
     title: "Protect customer data",
     body: "Keep one customer's information out of another customer's results.",
     img: "/assets/examples/workflow-tenant-count-before-after.svg",
@@ -91,7 +92,8 @@ export function BeforeMerge({ withIllustrations = false }: { withIllustrations?:
           {BENEFITS.map((b) => (
             <article
               key={b.title}
-              className="grid min-w-0 items-center gap-6 rounded-lg border border-am-line bg-am-card p-5 sm:p-6 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)]"
+              id={b.anchor}
+              className="scroll-mt-20 grid min-w-0 items-center gap-6 rounded-lg border border-am-line bg-am-card p-5 sm:p-6 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)]"
             >
               <div>
                 <h3 className="text-[21px] font-bold leading-snug text-am-ink">{b.title}</h3>
