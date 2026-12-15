@@ -6,10 +6,10 @@ export function BenchmarkStrip() {
           Does runtime context improve AI coding performance?
         </h2>
         <p className="mt-4 max-w-[720px] text-[16px] leading-relaxed text-[#a99fc7]">
-          In one internal study, yes. Under a three-tool-call limit, agents using AppMap reached
-          100% root-cause accuracy. Source-only agents reached 28%. For an organization running
-          agents across many repositories, that means fewer investigations ending without a
-          diagnosis.
+          In one internal two-problem primary study, under a three-tool-call limit, agents using
+          AppMap reached 100% root-cause accuracy. Source-only agents reached 28%. This is a scoped
+          study result and a hypothesis for further evaluation, not a predicted outcome for every
+          organization.
         </p>
 
         <p className="mt-3 max-w-[720px] text-[16px] font-semibold text-[#f2effb]">
@@ -19,7 +19,8 @@ export function BenchmarkStrip() {
           The lowest-cost configuration that solved every primary-study case was a compact model reading traces.
         </p>
         <p className="mt-3 max-w-[720px] text-[13px] text-[#7c8aa6]">
-          One internal study, Claude models. Method and limits in the benchmark.
+          One internal study, Claude models. Method and limits in the benchmark. Model and execution
+          costs depend on your chosen agent and environment.
         </p>
         <div className="mt-7 flex flex-wrap gap-3.5">
           <a

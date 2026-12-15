@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="940" viewBox="0 0 1440 940" role="img" aria-labelledby="title desc">
+<title id="title">Loan charge-off: preserving the missing installment</title>
+<desc id="desc">Before and after diagram of a lending application charge-off. Before the fix, only three of four installments are counted and the loan shows EUR 50.00 of false overpayment. After the fix, all four are counted and the overpayment is zero.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ff36b1"/></marker></defs>
+<rect x="0" y="0" width="1440" height="940" rx="0" fill="#131024"/>
+<text x="42" y="37" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#ff36b1" text-anchor="start">APPMAP  /  RUNTIME EVIDENCE</text>
+<text x="42" y="87" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="700" fill="#f5f1fc" text-anchor="start">A missing installment distorts the balance</text>
+<text x="42" y="121" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#b8aaca" text-anchor="start">Lending application · loan charge-off, before and after the fix</text>
+<rect x="40" y="160" width="664" height="622" rx="18" fill="#1d1734" stroke="#504266" stroke-width="1.5"/>
+<text x="65" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#ff36b1" text-anchor="start">BEFORE</text>
+<text x="65" y="230" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#f5f1fc" text-anchor="start">Same-day installment omitted</text>
+<line x1="140" y1="328" x2="140" y2="628" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="58.0" y="280" width="164" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="140" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Processor</text>
+<line x1="372" y1="328" x2="372" y2="628" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="290.0" y="280" width="164" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="372" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Loan record</text>
+<line x1="604" y1="328" x2="604" y2="628" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="522.0" y="280" width="164" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="604" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Schedule updater</text>
+<path d="M140,355 h28 v25 h-27" fill="none" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="181" y="372" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#ff8bd3" text-anchor="start">Process transaction</text>
+<text x="256.0" y="412" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Read eligible installments</text>
+<line x1="140" y1="423" x2="372" y2="423" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="273" y="443" width="208" height="68" rx="9" fill="#281b37" stroke="#ffadbd" stroke-width="1.5"/>
+<text x="287" y="466" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffadbd" text-anchor="start">INSTALLMENTS</text>
+<text x="287" y="489" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#f5f1fc" text-anchor="start">3 installments</text>
+<text x="372.0" y="545" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Update repayment schedule</text>
+<line x1="140" y1="556" x2="604" y2="556" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="604" y="589" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#b8aaca" text-anchor="middle">Nested work collapsed</text>
+<rect x="65" y="651" width="614" height="105" rx="12" fill="#291a3c"/>
+<text x="84" y="680" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#b8aaca" text-anchor="start">RESULT</text>
+<text x="84" y="721" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#ffadbd" text-anchor="start">EUR 50.00</text>
+<text x="315" y="717" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#f5f1fc" text-anchor="start">false overpayment</text>
+<rect x="736" y="160" width="664" height="622" rx="18" fill="#1d1734" stroke="#504266" stroke-width="1.5"/>
+<text x="761" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#ff36b1" text-anchor="start">AFTER</text>
+<text x="761" y="230" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#f5f1fc" text-anchor="start">Fourth installment retained</text>
+<line x1="836" y1="328" x2="836" y2="628" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="754.0" y="280" width="164" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="836" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Processor</text>
+<line x1="1068" y1="328" x2="1068" y2="628" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="986.0" y="280" width="164" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="1068" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Loan record</text>
+<line x1="1300" y1="328" x2="1300" y2="628" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="1218.0" y="280" width="164" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="1300" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Schedule updater</text>
+<path d="M836,355 h28 v25 h-27" fill="none" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="877" y="372" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#ff8bd3" text-anchor="start">Process transaction</text>
+<text x="952.0" y="412" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Read eligible installments</text>
+<line x1="836" y1="423" x2="1068" y2="423" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="969" y="443" width="208" height="68" rx="9" fill="#251d3d" stroke="#b9a2ff" stroke-width="1.5"/>
+<text x="983" y="466" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#b9a2ff" text-anchor="start">INSTALLMENTS</text>
+<text x="983" y="489" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#f5f1fc" text-anchor="start">4 installments</text>
+<text x="1068.0" y="545" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Update repayment schedule</text>
+<line x1="836" y1="556" x2="1300" y2="556" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1300" y="589" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#b8aaca" text-anchor="middle">Nested work collapsed</text>
+<rect x="761" y="651" width="614" height="105" rx="12" fill="#291a3c"/>
+<text x="780" y="680" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#b8aaca" text-anchor="start">RESULT</text>
+<text x="780" y="721" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#b9a2ff" text-anchor="start">EUR 0.00</text>
+<text x="1011" y="717" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#f5f1fc" text-anchor="start">overpayment</text>
+<text x="42" y="820" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#b8aaca" text-anchor="start">Solid arrows: recorded calls. Colored boxes: results.</text>
+<text x="42" y="853" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#b8aaca" text-anchor="start"></text>
+<text x="42" y="879" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#b8aaca" text-anchor="start"></text>
+<text x="42" y="914" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#b8aaca" text-anchor="start">© 2026 Elizabeth Lawler · CC BY 4.0</text>
+</svg>

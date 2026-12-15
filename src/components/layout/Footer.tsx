@@ -18,16 +18,26 @@ const cols: {
       { label: "Gold Traces", href: "/gold-traces" },
       { label: "Benchmarks", href: "/benchmarks" },
       { label: "Pricing", href: "/pricing" },
+      { label: "Account and subscriptions", href: "https://getappmap.com" },
+      { label: "Savings calculator", href: "/savings-calculator" },
     ],
   },
   {
     heading: "Developers",
     links: [
+      { label: "Try with your agent", href: "/get-appmap" },
+      { label: "AppMap skills", href: "https://github.com/getappmap/skills" },
+      { label: "CLI + skills quickstart", href: "/cli-quickstart" },
+      {
+        label: "Agent docs",
+        href: "/docs/reference/gold-traces#installing-the-skills",
+        external: true,
+      },
       { label: "Docs", href: "/docs/appmap-docs", external: true },
       { label: "Support", href: "/support" },
       { label: "GitHub", href: "https://github.com/getappmap" },
-      { label: "VS Code", href: VSCODE_INSTALL_URL },
-      { label: "JetBrains", href: JETBRAINS_INSTALL_URL },
+      { label: "VS Code extension", href: VSCODE_INSTALL_URL },
+      { label: "JetBrains plugin", href: JETBRAINS_INSTALL_URL },
     ],
   },
   {
@@ -62,9 +72,9 @@ export function Footer() {
         </div>
         {cols.map((col) => (
           <div key={col.heading}>
-            <h4 className="mb-3 text-[13px] font-semibold uppercase tracking-[0.6px] text-[#f2effb]">
+            <h2 className="mb-3 text-[13px] font-semibold uppercase tracking-[0.6px] text-[#f2effb]">
               {col.heading}
-            </h4>
+            </h2>
             {col.links.map((l) =>
               l.contactDialog ? (
                 <ContactLink
@@ -100,7 +110,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} AppLand, Inc. All rights reserved.</p>
           <p className="mt-1">AppLand and AppMap are registered trademarks of AppLand, Inc.</p>
         </div>
-        <nav className="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <nav aria-label="Legal and security" className="flex flex-wrap items-center gap-x-5 gap-y-1">
           <a href="/community/privacy-policy" className="transition-colors hover:text-[#a99fc7]">
             Privacy
           </a>

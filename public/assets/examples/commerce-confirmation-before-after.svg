@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1100" viewBox="0 0 1440 1100" role="img" aria-labelledby="title desc">
+<title id="title">Email confirmation: preserve an already-mailed link</title>
+<desc id="desc">Before and after diagram of a commerce application. Before the fix, an admin re-save replaces a pending email confirmation token, so a link already emailed to the customer is rejected. After the fix, the token is kept and the link confirms the email.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ff36b1"/></marker></defs>
+<rect x="0" y="0" width="1440" height="1100" rx="0" fill="#131024"/>
+<text x="42" y="37" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#ff36b1" text-anchor="start">APPMAP  /  RUNTIME EVIDENCE</text>
+<text x="42" y="87" font-family="DejaVu Sans, Arial, sans-serif" font-size="32" font-weight="700" fill="#f5f1fc" text-anchor="start">A harmless re-save breaks an existing email link</text>
+<text x="42" y="121" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#b8aaca" text-anchor="start">Commerce application · admin re-saves a pending email address</text>
+<rect x="40" y="160" width="664" height="790" rx="18" fill="#1d1734" stroke="#504266" stroke-width="1.5"/>
+<text x="65" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#ff36b1" text-anchor="start">BEFORE</text>
+<text x="65" y="230" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#f5f1fc" text-anchor="start">The token is replaced</text>
+<text x="65" y="277" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="600" fill="#f5f1fc" text-anchor="start">1  Admin re-saves the same pending address</text>
+<line x1="145" y1="348" x2="145" y2="530" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="62.0" y="300" width="166" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="145" y="330" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Admin endpoint</text>
+<line x1="372" y1="348" x2="372" y2="530" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="289.0" y="300" width="166" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="372" y="330" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Token service</text>
+<line x1="599" y1="348" x2="599" y2="530" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="516.0" y="300" width="166" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="599" y="330" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Account store</text>
+<text x="258.5" y="377" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#ff8bd3" text-anchor="middle">Generate a new token</text>
+<line x1="145" y1="388" x2="372" y2="388" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="372.0" y="433" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Store replacement token</text>
+<line x1="145" y1="444" x2="599" y2="444" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="226" y="457" width="292" height="90" rx="9" fill="#281b37" stroke="#ffadbd" stroke-width="1.5"/>
+<text x="240" y="480" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffadbd" text-anchor="start">OBSERVED EFFECT</text>
+<text x="240" y="503" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#f5f1fc" text-anchor="start">Existing link now carries</text>
+<text x="240" y="525" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#f5f1fc" text-anchor="start">the previous token</text>
+<line x1="65" y1="555" x2="679" y2="555" stroke="#504266" stroke-width="2"/>
+<text x="65" y="589" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="600" fill="#f5f1fc" text-anchor="start">2  User opens the existing emailed link</text>
+<line x1="145" y1="661" x2="145" y2="857" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="62.0" y="613" width="166" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="145" y="634" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Confirmation</text>
+<text x="145" y="652" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#b8aaca" text-anchor="middle">endpoint</text>
+<line x1="599" y1="661" x2="599" y2="857" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="516.0" y="613" width="166" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="599" y="643" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Account store</text>
+<text x="372.0" y="693" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Find account by the existing token</text>
+<line x1="145" y1="704" x2="599" y2="704" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="105" y="738" width="534" height="90" rx="9" fill="#281b37" stroke="#ffadbd" stroke-width="1.5"/>
+<text x="119" y="761" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffadbd" text-anchor="start">RESULT</text>
+<text x="119" y="784" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#f5f1fc" text-anchor="start">No account matches the previous token</text>
+<text x="119" y="806" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#f5f1fc" text-anchor="start">302 redirect · confirmation link rejected</text>
+<rect x="736" y="160" width="664" height="790" rx="18" fill="#1d1734" stroke="#504266" stroke-width="1.5"/>
+<text x="761" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#ff36b1" text-anchor="start">AFTER</text>
+<text x="761" y="230" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#f5f1fc" text-anchor="start">The existing link still works</text>
+<text x="761" y="277" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="600" fill="#f5f1fc" text-anchor="start">1  Admin re-saves the same pending address</text>
+<line x1="841" y1="348" x2="841" y2="530" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="758.0" y="300" width="166" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="841" y="330" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Admin endpoint</text>
+<line x1="1068" y1="348" x2="1068" y2="530" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="985.0" y="300" width="166" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="1068" y="330" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#b8aaca" text-anchor="middle">Token service</text>
+<line x1="1295" y1="348" x2="1295" y2="530" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="1212.0" y="300" width="166" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="1295" y="330" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Account store</text>
+<rect x="801" y="375" width="534" height="90" rx="9" fill="#251d3d" stroke="#b9a2ff" stroke-width="1.5"/>
+<text x="815" y="398" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#b9a2ff" text-anchor="start">WHAT CHANGED</text>
+<text x="815" y="421" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#f5f1fc" text-anchor="start">No token-generation call or token update is present.</text>
+<text x="815" y="443" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#f5f1fc" text-anchor="start">The same pending token is preserved.</text>
+<line x1="761" y1="555" x2="1375" y2="555" stroke="#504266" stroke-width="2"/>
+<text x="761" y="589" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="600" fill="#f5f1fc" text-anchor="start">2  User opens the existing emailed link</text>
+<line x1="841" y1="661" x2="841" y2="857" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="758.0" y="613" width="166" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="841" y="634" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Confirmation</text>
+<text x="841" y="652" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#b8aaca" text-anchor="middle">endpoint</text>
+<line x1="1295" y1="661" x2="1295" y2="857" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="1212.0" y="613" width="166" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="1295" y="643" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Account store</text>
+<text x="1068.0" y="693" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Find account by the existing token</text>
+<line x1="841" y1="704" x2="1295" y2="704" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1068.0" y="751" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#ff8bd3" text-anchor="middle">Confirm email and clear pending address</text>
+<line x1="841" y1="762" x2="1295" y2="762" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="801" y="789" width="534" height="90" rx="9" fill="#251d3d" stroke="#b9a2ff" stroke-width="1.5"/>
+<text x="815" y="812" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#b9a2ff" text-anchor="start">RESULT</text>
+<text x="815" y="835" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#f5f1fc" text-anchor="start">Existing token found · email confirmed</text>
+<text x="815" y="857" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#f5f1fc" text-anchor="start">302 redirect to account settings</text>
+<text x="42" y="987" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#b8aaca" text-anchor="start">Solid arrows: recorded calls and database operations.</text>
+<text x="42" y="1017" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#b8aaca" text-anchor="start"></text>
+<text x="42" y="1047" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#b8aaca" text-anchor="start"></text>
+<text x="42" y="1077" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#b8aaca" text-anchor="start">Source: public runtime review</text>
+</svg>

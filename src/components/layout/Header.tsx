@@ -15,15 +15,20 @@ const navLinks: { label: string; href: string; external?: boolean }[] = [
   { label: "Benchmarks", href: "/benchmarks" },
   { label: "Enterprise", href: "/enterprise" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Docs", href: "/docs/appmap-docs", external: true },
+  {
+    label: "Agent docs",
+    href: "https://appmap.io/docs/reference/gold-traces#installing-the-skills",
+    external: true,
+  },
   { label: "Blog", href: "/blog", external: true },
 ];
 
 export interface HeaderProps {
   className?: string;
+  hero?: "A" | "B";
 }
 
-export function Header({ className = "" }: HeaderProps) {
+export function Header({ className = "", hero }: HeaderProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -62,9 +67,10 @@ export function Header({ className = "" }: HeaderProps) {
         <div className="ml-auto hidden items-center gap-3 md:flex">
           <Link
             to="/get-appmap"
+            search={hero ? { hero } : {}}
             className="rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-4 py-2 text-[14px] font-semibold text-white shadow-[0_6px_24px_-6px_rgba(255,7,170,0.5)] transition-[filter] hover:brightness-110"
           >
-            Get AppMap
+            Try with your agent
           </Link>
         </div>
 
@@ -122,10 +128,11 @@ export function Header({ className = "" }: HeaderProps) {
             <div className="mt-3 flex flex-col gap-3 border-t border-[#2c2353] pt-3">
               <Link
                 to="/get-appmap"
+                search={hero ? { hero } : {}}
                 onClick={() => setOpen(false)}
                 className="rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-4 py-2 text-center text-sm font-semibold text-white"
               >
-                Get AppMap
+                Try with your agent
               </Link>
               <a
                 href={GITHUB_URL}

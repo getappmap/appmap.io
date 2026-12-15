@@ -14,6 +14,7 @@ import { Route as SupportRouteImport } from './routes/support'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SecurityFaqRouteImport } from './routes/security-faq'
 import { Route as SecurityRouteImport } from './routes/security'
+import { Route as SavingsCalculatorRouteImport } from './routes/savings-calculator'
 import { Route as ReleaseNotesRouteImport } from './routes/release-notes'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -21,6 +22,7 @@ import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as GoldTracesRouteImport } from './routes/gold-traces'
 import { Route as GetAppmapRouteImport } from './routes/get-appmap'
+import { Route as ExamplesRouteImport } from './routes/examples'
 import { Route as EnterpriseRouteImport } from './routes/enterprise'
 import { Route as CompatibilityRouteImport } from './routes/compatibility'
 import { Route as CompanyRouteImport } from './routes/company'
@@ -68,6 +70,11 @@ const SecurityRoute = SecurityRouteImport.update({
   path: '/security',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SavingsCalculatorRoute = SavingsCalculatorRouteImport.update({
+  id: '/savings-calculator',
+  path: '/savings-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReleaseNotesRoute = ReleaseNotesRouteImport.update({
   id: '/release-notes',
   path: '/release-notes',
@@ -101,6 +108,11 @@ const GoldTracesRoute = GoldTracesRouteImport.update({
 const GetAppmapRoute = GetAppmapRouteImport.update({
   id: '/get-appmap',
   path: '/get-appmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamplesRoute = ExamplesRouteImport.update({
+  id: '/examples',
+  path: '/examples',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnterpriseRoute = EnterpriseRouteImport.update({
@@ -224,6 +236,7 @@ export interface FileRoutesByFullPath {
   '/company': typeof CompanyRoute
   '/compatibility': typeof CompatibilityRoute
   '/enterprise': typeof EnterpriseRoute
+  '/examples': typeof ExamplesRoute
   '/get-appmap': typeof GetAppmapRoute
   '/gold-traces': typeof GoldTracesRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -231,6 +244,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/release-notes': typeof ReleaseNotesRoute
+  '/savings-calculator': typeof SavingsCalculatorRoute
   '/security': typeof SecurityRoute
   '/security-faq': typeof SecurityFaqRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -258,6 +272,7 @@ export interface FileRoutesByTo {
   '/company': typeof CompanyRoute
   '/compatibility': typeof CompatibilityRoute
   '/enterprise': typeof EnterpriseRoute
+  '/examples': typeof ExamplesRoute
   '/get-appmap': typeof GetAppmapRoute
   '/gold-traces': typeof GoldTracesRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -265,6 +280,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/release-notes': typeof ReleaseNotesRoute
+  '/savings-calculator': typeof SavingsCalculatorRoute
   '/security': typeof SecurityRoute
   '/security-faq': typeof SecurityFaqRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -294,6 +310,7 @@ export interface FileRoutesById {
   '/company': typeof CompanyRoute
   '/compatibility': typeof CompatibilityRoute
   '/enterprise': typeof EnterpriseRoute
+  '/examples': typeof ExamplesRoute
   '/get-appmap': typeof GetAppmapRoute
   '/gold-traces': typeof GoldTracesRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -301,6 +318,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/release-notes': typeof ReleaseNotesRoute
+  '/savings-calculator': typeof SavingsCalculatorRoute
   '/security': typeof SecurityRoute
   '/security-faq': typeof SecurityFaqRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -331,6 +349,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/compatibility'
     | '/enterprise'
+    | '/examples'
     | '/get-appmap'
     | '/gold-traces'
     | '/how-it-works'
@@ -338,6 +357,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/release-notes'
+    | '/savings-calculator'
     | '/security'
     | '/security-faq'
     | '/sitemap.xml'
@@ -365,6 +385,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/compatibility'
     | '/enterprise'
+    | '/examples'
     | '/get-appmap'
     | '/gold-traces'
     | '/how-it-works'
@@ -372,6 +393,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/release-notes'
+    | '/savings-calculator'
     | '/security'
     | '/security-faq'
     | '/sitemap.xml'
@@ -400,6 +422,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/compatibility'
     | '/enterprise'
+    | '/examples'
     | '/get-appmap'
     | '/gold-traces'
     | '/how-it-works'
@@ -407,6 +430,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/release-notes'
+    | '/savings-calculator'
     | '/security'
     | '/security-faq'
     | '/sitemap.xml'
@@ -436,6 +460,7 @@ export interface RootRouteChildren {
   CompanyRoute: typeof CompanyRoute
   CompatibilityRoute: typeof CompatibilityRoute
   EnterpriseRoute: typeof EnterpriseRoute
+  ExamplesRoute: typeof ExamplesRoute
   GetAppmapRoute: typeof GetAppmapRoute
   GoldTracesRoute: typeof GoldTracesRoute
   HowItWorksRoute: typeof HowItWorksRoute
@@ -443,6 +468,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ReleaseNotesRoute: typeof ReleaseNotesRoute
+  SavingsCalculatorRoute: typeof SavingsCalculatorRoute
   SecurityRoute: typeof SecurityRoute
   SecurityFaqRoute: typeof SecurityFaqRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -497,6 +523,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SecurityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/savings-calculator': {
+      id: '/savings-calculator'
+      path: '/savings-calculator'
+      fullPath: '/savings-calculator'
+      preLoaderRoute: typeof SavingsCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/release-notes': {
       id: '/release-notes'
       path: '/release-notes'
@@ -544,6 +577,13 @@ declare module '@tanstack/react-router' {
       path: '/get-appmap'
       fullPath: '/get-appmap'
       preLoaderRoute: typeof GetAppmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/examples': {
+      id: '/examples'
+      path: '/examples'
+      fullPath: '/examples'
+      preLoaderRoute: typeof ExamplesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/enterprise': {
@@ -720,6 +760,7 @@ const rootRouteChildren: RootRouteChildren = {
   CompanyRoute: CompanyRoute,
   CompatibilityRoute: CompatibilityRoute,
   EnterpriseRoute: EnterpriseRoute,
+  ExamplesRoute: ExamplesRoute,
   GetAppmapRoute: GetAppmapRoute,
   GoldTracesRoute: GoldTracesRoute,
   HowItWorksRoute: HowItWorksRoute,
@@ -727,6 +768,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ReleaseNotesRoute: ReleaseNotesRoute,
+  SavingsCalculatorRoute: SavingsCalculatorRoute,
   SecurityRoute: SecurityRoute,
   SecurityFaqRoute: SecurityFaqRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

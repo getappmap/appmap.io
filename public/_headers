@@ -1,0 +1,5 @@
+# Static asset responses can bypass src/server.ts. Match its anti-framing policy.
+# This restricts framing of our resources, not the resources our pages can embed.
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY

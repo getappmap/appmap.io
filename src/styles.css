@@ -148,6 +148,7 @@
   --color-am-ink: #f2effb;
   --color-am-muted: #a99fc7;
   --color-am-brand: #ff07aa;
+  --color-am-success: oklch(0.8 0.13 175);
   --color-am-brand-d: #d6008f;
   --color-am-violet: #8b5cf6;
   --color-am-violet-l: #a78bfa;

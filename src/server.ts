@@ -264,11 +264,39 @@ function filterLegacySitemap(xml: string): string {
 
 const HSTS = "max-age=31536000";
 
-function withHsts(response: Response): Response {
-  if (response.headers.has("strict-transport-security")) return response;
+// Anti-framing (clickjacking) protection, sent by the worker itself so it
+// covers app pages, proxied legacy docs and blog pages, redirects and error
+// pages alike. No appmap.io page is meant to be framed, by another site or by
+// appmap.io itself. The CSP is appended as its own policy so any policy the
+// legacy origin sends is kept: browsers enforce every policy they receive.
+// This does not restrict what appmap.io pages embed (that is frame-src), so
+// the YouTube, Vimeo and Loom players on our pages keep working.
+const FRAME_ANCESTORS = "frame-ancestors 'none'";
+const SECURITY_HEADERS: Record<string, string> = {
+  "x-frame-options": "DENY",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  // Only features no appmap.io page uses. Autoplay, fullscreen and the
+  // other features the embedded video players need are left alone.
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+};
+
+function withSecurityHeaders(response: Response, https: boolean): Response {
   // Responses from fetch() have immutable headers; copy before changing.
   const copy = new Response(response.body, response);
-  copy.headers.set("strict-transport-security", HSTS);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+    // Enforce anti-framing and MIME protection; keep upstream privacy and
+    // feature policies intact rather than silently replacing their directives.
+    if (name === "x-frame-options" || name === "x-content-type-options" || !copy.headers.has(name))
+      copy.headers.set(name, value);
+  }
+  const csp = copy.headers.get("content-security-policy") ?? "";
+  // Only an independent, exact deny policy is sufficient. A substring match
+  // can mistake a mixed source list or an ignored duplicate directive for deny.
+  if (!csp.split(",").some((policy) => policy.trim() === FRAME_ANCESTORS))
+    copy.headers.append("content-security-policy", FRAME_ANCESTORS);
+  if (https && !copy.headers.has("strict-transport-security"))
+    copy.headers.set("strict-transport-security", HSTS);
   return copy;
 }
 
@@ -283,7 +311,12 @@ async function handle(request: Request, env: unknown, ctx: unknown): Promise<Res
   }
   const location = legacyRedirectLocation(pathname);
   if (location) {
-    return new Response(null, { status: 301, headers: { location } });
+    // Preserve campaign attribution and other existing query parameters on
+    // internal mapped redirects. Never forward them to third-party targets.
+    const target = location.startsWith("/") && !location.startsWith("//")
+      ? location + url.search
+      : location;
+    return new Response(null, { status: 301, headers: { location: target } });
   }
   // The legacy site's sitemap (docs/blog, 200+ URLs), republished under
   // a path the app doesn't own — the app serves its own /sitemap.xml.
@@ -342,12 +375,12 @@ async function handle(request: Request, env: unknown, ctx: unknown): Promise<Res
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const https = new URL(request.url).protocol === "https:";
     try {
-      const response = await handle(request, env, ctx);
-      return new URL(request.url).protocol === "https:" ? withHsts(response) : response;
+      return withSecurityHeaders(await handle(request, env, ctx), https);
     } catch (error) {
       console.error(error);
-      return brandedErrorResponse();
+      return withSecurityHeaders(brandedErrorResponse(), https);
     }
   },
 };

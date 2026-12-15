@@ -42,6 +42,7 @@ export function MotionOrPoster({ src, poster, alt, className, width, height }: P
       poster={poster}
       autoPlay
       loop
+      controls
       muted
       playsInline
       preload="metadata"

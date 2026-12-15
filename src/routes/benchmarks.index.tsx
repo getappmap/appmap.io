@@ -221,7 +221,10 @@ function BenchmarksIndexPage() {
                 <p className="mt-4 text-[13.5px] leading-[1.7] text-slate-700">
                   I use lambdify() to generate some functions and save the code for further use. But the generated code for Indexed operation has some warnings [...] We should add following method to PythonCodePrinter:
                 </p>
-                <pre className="mt-4 max-w-full overflow-x-auto rounded-md border-l-4 border-amber-400 bg-amber-50 p-3 text-[12px] leading-[1.6] text-slate-800">
+                <pre
+                  tabIndex={0}
+                  className="mt-4 max-w-full overflow-x-auto rounded-md border-l-4 border-amber-400 bg-amber-50 p-3 text-[12px] leading-[1.6] text-slate-800"
+                >
                   <code>{sympyCode}</code>
                 </pre>
                 <p className="mt-auto pt-4 text-[12.5px] font-medium text-rose-600">
@@ -232,7 +235,7 @@ function BenchmarksIndexPage() {
             </div>
 
             <div className="relative min-w-0">
-              <span className="absolute -top-3 -left-3 z-10 rounded-lg bg-[#ff07aa] px-2.5 py-1 text-[11.5px] font-extrabold uppercase tracking-[0.6px] text-white shadow-md">
+              <span className="absolute -top-3 -left-3 z-10 rounded-lg bg-[#d6008f] px-2.5 py-1 text-[11.5px] font-extrabold uppercase tracking-[0.6px] text-white shadow-md">
                 This benchmark
               </span>
               <div className="flex h-full min-w-0 flex-col rounded-xl bg-white p-6 shadow-lg sm:p-7">
@@ -313,14 +316,20 @@ function BenchmarksIndexPage() {
 
           <div className="mt-6 rounded-2xl border border-[#2c2353] bg-[#1c1538] p-6 sm:p-8">
             <div className="text-[14px] text-[#a99fc7]">Root-cause accuracy (%) by tool-call budget</div>
-            <div className="mt-6 flex h-[260px] items-end gap-6 px-2 sm:gap-10">
+            <div className="mt-6 flex h-[260px] items-end gap-3 px-2 sm:gap-10">
               {accuracy.map((row) => (
                 <div key={row.label} className="flex h-full flex-1 flex-col items-center justify-end gap-3">
-                  <div className="flex h-full items-end gap-2">
-                    <div className="relative flex w-7 justify-center rounded-t-md bg-gradient-to-b from-[#ff07aa] to-[#d6008f] sm:w-9" style={{ height: `${row.appmap}%` }}>
+                  <div className="flex h-full items-end gap-1 sm:gap-2">
+                    <div
+                      className="relative flex w-4 justify-center rounded-t-md bg-gradient-to-b from-[#ff07aa] to-[#d6008f] sm:w-9"
+                      style={{ height: `${row.appmap}%` }}
+                    >
                       <span className="absolute -top-6 whitespace-nowrap text-[12.5px] font-bold text-[#ff07aa]">{row.appmap}</span>
                     </div>
-                    <div className="relative flex w-7 justify-center rounded-t-md bg-gradient-to-b from-[#fb7185] to-[#e11d48] sm:w-9" style={{ height: `${row.codeOnly}%` }}>
+                    <div
+                      className="relative flex w-4 justify-center rounded-t-md bg-gradient-to-b from-[#fb7185] to-[#e11d48] sm:w-9"
+                      style={{ height: `${row.codeOnly}%` }}
+                    >
                       <span className="absolute -top-6 whitespace-nowrap text-[12.5px] font-bold text-[#fb7185]">{row.codeOnly}</span>
                     </div>
                   </div>
@@ -391,7 +400,10 @@ function BenchmarksIndexPage() {
                 <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#ff07aa]" />
                 <span className="ml-auto font-semibold text-[#fb7185]">~15 searches · static trajectory</span>
               </div>
-              <pre className="overflow-x-auto px-5 py-4 font-mono text-[12.5px] leading-[1.7] text-[#cdd8ee]">
+              <pre
+                tabIndex={0}
+                className="overflow-x-auto px-5 py-4 font-mono text-[12.5px] leading-[1.7] text-[#cdd8ee]"
+              >
 {`# the coding agent gropes for the same picture
 grep -r "payment" src/        # 214 hits
 read PaymentController.java
@@ -453,7 +465,7 @@ grep -rn "ledger.write" src/
               ))}
             </div>
 
-            <div className="mt-8 overflow-x-auto rounded-2xl border border-[#2c2353]">
+            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl border border-[#2c2353]">
               <table className="w-full min-w-[640px] text-[14.5px]">
                 <thead className="bg-[#1c1538] text-[12.5px] uppercase tracking-[0.5px] text-[#a99fc7]">
                   <tr>
@@ -475,7 +487,9 @@ grep -rn "ledger.write" src/
           <div className="mt-10">
             <h3 className="text-[19px] font-bold text-[#f2effb]">What the cost result means</h3>
             <p className="mt-3 max-w-[820px] text-[15.5px] leading-[1.7] text-[#a99fc7]">
-              In the primary study, a compact model reading traces solved every case at the lowest cost. Across the broader suite, the hybrid used a compact model for diagnosis and a frontier model for harder fixes. The trace reduced the search work before implementation. This is one internal study. The limits below apply.
+              In the primary study, a compact model reading traces solved every case at the lowest cost. Across the broader suite, the hybrid used a compact model for diagnosis and a frontier model for harder fixes. The trace reduced the search work before implementation. This is one internal study. Model and execution costs depend on your
+              chosen coding agent and environment. These measurements describe the study runs, not a
+              guaranteed bill. The limits below apply.
             </p>
           </div>
 
@@ -566,7 +580,7 @@ grep -rn "ledger.write" src/
           </ul>
           <div className="mt-9 flex flex-wrap items-start gap-3.5">
             <Link to="/get-appmap" className="rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)]">
-              Get AppMap
+              Try with your agent
             </Link>
           </div>
           <div className="mt-5">

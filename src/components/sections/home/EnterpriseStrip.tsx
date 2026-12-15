@@ -1,18 +1,29 @@
 import { InteractionWebPanel } from "@/components/sections/enterprise/RuntimeBehaviorAnalysis";
 
-export function EnterpriseStrip() {
+const DEFAULT_HEADING = "Accelerate review and acceptance of AI code changes";
+const DEFAULT_BODY =
+  "AppMap runs locally in development and in your own pull request workflows and CI, across large codebases and many teams. AppMap does not host your traces. Reviewers, coding agents, and compliance teams see the same record of what each change did, so organizations can accept changes faster.";
+
+export function EnterpriseStrip({
+  heading = DEFAULT_HEADING,
+  body = DEFAULT_BODY,
+}: {
+  heading?: string;
+  body?: string;
+}) {
   return (
     <section className="border-b border-[color:var(--color-am-line)] bg-[color:var(--color-am-bg2)] px-6 py-20">
       <div className="mx-auto max-w-[1120px]">
         <h2 className="max-w-[820px] text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-          Accelerate review and acceptance of AI code changes
+          {heading}
         </h2>
-        <p className="mt-4 max-w-[760px] text-[16px] leading-relaxed text-[#a99fc7]">
-          AppMap runs locally in development and centrally in the pull request flow and CI, across large codebases and many teams. Reviewers, coding agents, and compliance teams see the same record of what each change did, so organizations can accept changes faster.
-        </p>
+        <p className="mt-4 max-w-[760px] text-[16px] leading-relaxed text-[#a99fc7]">{body}</p>
         <a
           href="/enterprise#runtime-behavior-analysis"
-          aria-label="See the full runtime behavior analysis, including the standards mapping and timing comparison"
+          // Duplicate of the text link below: a mouse shortcut only, so keyboard
+          // and screen-reader users meet one link instead of two.
+          aria-hidden="true"
+          tabIndex={-1}
           className="mt-8 block cursor-pointer"
         >
           <InteractionWebPanel />

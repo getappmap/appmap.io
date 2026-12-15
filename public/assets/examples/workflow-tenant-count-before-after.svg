@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1060" viewBox="0 0 1440 1060" role="img" aria-labelledby="title desc">
+<title id="title">Run search: the total needs the same tenant boundary</title>
+<desc id="desc">Before and after diagram of a workflow service. Before the fix, the list query is limited to one tenant but the total count query is not, so the total is six instead of five. After the fix, both queries are tenant-scoped and both report five.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ff36b1"/></marker></defs>
+<rect x="0" y="0" width="1440" height="1060" rx="0" fill="#131024"/>
+<text x="42" y="37" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#ff36b1" text-anchor="start">APPMAP  /  RUNTIME EVIDENCE</text>
+<text x="42" y="87" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="700" fill="#f5f1fc" text-anchor="start">The rows are scoped. The total must be, too.</text>
+<text x="42" y="121" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#b8aaca" text-anchor="start">Workflow service · one task shared across two tenants</text>
+<rect x="40" y="160" width="664" height="742" rx="18" fill="#1d1734" stroke="#504266" stroke-width="1.5"/>
+<text x="65" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#ff36b1" text-anchor="start">BEFORE</text>
+<text x="65" y="230" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#f5f1fc" text-anchor="start">The count crosses tenants</text>
+<line x1="140" y1="328" x2="140" y2="739" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="58.0" y="280" width="164" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="140" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Test execution</text>
+<line x1="372" y1="328" x2="372" y2="739" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="290.0" y="280" width="164" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="372" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Search handler</text>
+<line x1="604" y1="328" x2="604" y2="739" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="522.0" y="280" width="164" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="604" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Run-store client</text>
+<text x="256.0" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Search runs</text>
+<line x1="140" y1="377" x2="372" y2="377" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="372.0" y="416" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Find matching runs</text>
+<line x1="140" y1="427" x2="604" y2="427" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="372.0" y="466" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Build row filter</text>
+<line x1="140" y1="477" x2="604" y2="477" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="116" y="494" width="512" height="68" rx="9" fill="#251d3d" stroke="#b8aaca" stroke-width="1.5"/>
+<text x="130" y="517" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#b8aaca" text-anchor="start">QUERY PARAMETERS</text>
+<text x="130" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#f5f1fc" text-anchor="start">Row query is constrained by tenant and task.</text>
+<text x="372.0" y="602" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Count matching runs</text>
+<line x1="140" y1="613" x2="604" y2="613" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="372.0" y="650" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Build count filter</text>
+<line x1="140" y1="661" x2="604" y2="661" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="116" y="679" width="512" height="68" rx="9" fill="#281b37" stroke="#ffadbd" stroke-width="1.5"/>
+<text x="130" y="702" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffadbd" text-anchor="start">QUERY PARAMETERS</text>
+<text x="130" y="725" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#f5f1fc" text-anchor="start">Count query is constrained by task only.</text>
+<rect x="65" y="786" width="614" height="90" rx="12" fill="#291a3c"/>
+<text x="84" y="813" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#b8aaca" text-anchor="start">TEST RESULT</text>
+<text x="84" y="851" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" font-weight="700" fill="#ffadbd" text-anchor="start">5 rows  /  6 total</text>
+<rect x="736" y="160" width="664" height="742" rx="18" fill="#1d1734" stroke="#504266" stroke-width="1.5"/>
+<text x="761" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#ff36b1" text-anchor="start">AFTER</text>
+<text x="761" y="230" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#f5f1fc" text-anchor="start">The count matches the rows</text>
+<line x1="836" y1="328" x2="836" y2="739" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="754.0" y="280" width="164" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="836" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Test execution</text>
+<line x1="1068" y1="328" x2="1068" y2="739" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="986.0" y="280" width="164" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="1068" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Search handler</text>
+<line x1="1300" y1="328" x2="1300" y2="739" stroke="#504266" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="1218.0" y="280" width="164" height="48" rx="8" fill="#2a2143" stroke="#504266" stroke-width="1.5"/>
+<text x="1300" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#f5f1fc" text-anchor="middle">Run-store client</text>
+<text x="952.0" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Search runs</text>
+<line x1="836" y1="377" x2="1068" y2="377" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1068.0" y="416" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Find matching runs</text>
+<line x1="836" y1="427" x2="1300" y2="427" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1068.0" y="466" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Build row filter</text>
+<line x1="836" y1="477" x2="1300" y2="477" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="812" y="494" width="512" height="68" rx="9" fill="#251d3d" stroke="#b8aaca" stroke-width="1.5"/>
+<text x="826" y="517" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#b8aaca" text-anchor="start">QUERY PARAMETERS</text>
+<text x="826" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#f5f1fc" text-anchor="start">Row query is constrained by tenant and task.</text>
+<text x="1068.0" y="602" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Count matching runs</text>
+<line x1="836" y1="613" x2="1300" y2="613" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1068.0" y="650" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#ff8bd3" text-anchor="middle">Build count filter</text>
+<line x1="836" y1="661" x2="1300" y2="661" stroke="#ff36b1" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="812" y="679" width="512" height="68" rx="9" fill="#251d3d" stroke="#b9a2ff" stroke-width="1.5"/>
+<text x="826" y="702" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#b9a2ff" text-anchor="start">QUERY PARAMETERS</text>
+<text x="826" y="725" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#f5f1fc" text-anchor="start">Count query is constrained by tenant and task.</text>
+<rect x="761" y="786" width="614" height="90" rx="12" fill="#291a3c"/>
+<text x="780" y="813" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#b8aaca" text-anchor="start">TEST RESULT</text>
+<text x="780" y="851" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" font-weight="700" fill="#b9a2ff" text-anchor="start">5 rows  /  5 total</text>
+<text x="42" y="937" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#b8aaca" text-anchor="start"></text>
+<text x="42" y="966" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#b8aaca" text-anchor="start">Query filters come from the recording. Totals come from the test.</text>
+<text x="42" y="995" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#b8aaca" text-anchor="start">The rows stayed within one tenant. Only the total count was wrong.</text>
+<text x="42" y="1033" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#b8aaca" text-anchor="start">© 2026 Elizabeth Lawler · CC BY 4.0</text>
+</svg>

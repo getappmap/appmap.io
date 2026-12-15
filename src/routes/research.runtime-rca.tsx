@@ -65,7 +65,7 @@ function PaperViewer() {
         <p className="mt-5 max-w-[720px] text-[14px] leading-relaxed text-[#8d83ab]">
           The full paper is readable here, {PAGE_COUNT} pages. The PDF is not distributed from this
           page. If you need a copy for citation or internal review, write to{" "}
-          <a className="text-[#ff07aa] hover:underline" href="mailto:info@appmap.io">
+          <a className="text-[#ff07aa] underline underline-offset-2" href="mailto:info@appmap.io">
             info@appmap.io
           </a>
           .
@@ -94,7 +94,7 @@ function PaperViewer() {
                 style={{ aspectRatio: `${PAGE_W} / ${PAGE_H}`, pointerEvents: "none" }}
               />
               <div className="absolute inset-0" aria-hidden="true" />
-              <figcaption className="border-t border-[#2c2353] px-4 py-2 text-[11px] text-[#6d6395]">
+              <figcaption className="border-t border-[#2c2353] px-4 py-2 text-[11px] text-[#8f86b8]">
                 Page {p.n} of {PAGE_COUNT}
               </figcaption>
             </figure>
