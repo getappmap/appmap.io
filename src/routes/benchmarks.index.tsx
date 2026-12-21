@@ -200,29 +200,6 @@ function BenchmarksIndexPage() {
         </div>
       </section>
 
-      {/* 3. Why SWE-bench could not isolate diagnosis */}
-      <section className="px-6 py-20">
-        <div className="mx-auto max-w-[1120px]">
-          <h2 className="text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">Why SWE-bench could not isolate diagnosis</h2>
-          <p className="mt-4 max-w-[760px] text-[16px] leading-[1.7] text-[#a99fc7]">
-            SWE-bench remains valuable for comparing overall agent capability. It was not designed to isolate the value of root-cause evidence.
-          </p>
-          <div className="mt-8 rounded-xl border-l-2 border-[#ff07aa] bg-[#16112b] px-6 py-5">
-            <p className="max-w-[820px] text-[16px] leading-[1.65] text-[#f2effb]">
-              SWE-bench asks whether an agent can resolve a known issue. This study asks whether runtime evidence helps an agent discover an unknown cause.
-            </p>
-          </div>
-          <div className="mt-7">
-            <Link
-              to="/benchmarks/swe-bench"
-              className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#f2effb] underline underline-offset-4 transition-colors hover:text-[#ff07aa]"
-            >
-              Want to learn more? Why SWE-bench could not isolate diagnosis, with citations →
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* 4. A benchmark designed to require diagnosis */}
       <section className="border-t border-b border-[#2c2353] bg-[#16112b] px-6 py-20">
         <div className="mx-auto max-w-[1120px]">
@@ -605,6 +582,29 @@ grep -rn "ledger.write" src/
           </div>
           <div className="mt-5">
             <PaperRequest />
+          </div>
+        </div>
+      </section>
+
+      {/* 10. Why SWE-bench could not isolate diagnosis */}
+      <section className="px-6 py-20">
+        <div className="mx-auto max-w-[1120px]">
+          <h2 className="text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">Why SWE-bench could not isolate diagnosis</h2>
+          <p className="mt-4 max-w-[760px] text-[16px] leading-[1.7] text-[#a99fc7]">
+            SWE-bench remains valuable for comparing overall agent capability. It was not designed to isolate the value of root-cause evidence.
+          </p>
+          <div className="mt-8 rounded-xl border-l-2 border-[#ff07aa] bg-[#16112b] px-6 py-5">
+            <p className="max-w-[820px] text-[16px] leading-[1.65] text-[#f2effb]">
+              SWE-bench asks whether an agent can resolve a known issue. This study asks whether runtime evidence helps an agent discover an unknown cause.
+            </p>
+          </div>
+          <div className="mt-7">
+            <Link
+              to="/benchmarks/swe-bench"
+              className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#f2effb] underline underline-offset-4 transition-colors hover:text-[#ff07aa]"
+            >
+              Want to learn more? Why SWE-bench could not isolate diagnosis, with citations →
+            </Link>
           </div>
         </div>
       </section>
