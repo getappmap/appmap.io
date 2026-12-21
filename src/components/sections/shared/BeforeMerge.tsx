@@ -54,16 +54,12 @@ export function BeforeMerge({ withIllustrations = false }: { withIllustrations?:
     >
       <div className="mx-auto max-w-[1120px]">
         <h2 className="max-w-[860px] text-[28px] font-extrabold leading-tight tracking-[-0.8px] text-[#f2effb] sm:text-[36px]">
-          {withIllustrations
-            ? "Catch security issues and breaking changes before the PR merges."
-            : "You can inspect complex code changes that AI code reviews can gloss over."}
+          Catch security issues and breaking changes before the PR merges.
         </h2>
-        {withIllustrations && (
-          <p className="mt-4 max-w-[760px] text-[17px] leading-[1.65] text-[#a99fc7]">
-            AppMap helps your agent see how a change affects running software, so you can fix problems
-            before users encounter them.
-          </p>
-        )}
+        <p className="mt-4 max-w-[760px] text-[17px] leading-[1.65] text-[#a99fc7]">
+          AppMap helps your agent see how a change affects running software, so you can fix problems
+          before users encounter them.
+        </p>
 
         {withIllustrations && (
           <div className="mt-10 grid items-center gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
