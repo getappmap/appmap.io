@@ -7,7 +7,7 @@ const copy = {
     eyebrow: "Independent runtime verification",
     headline: (
       <>
-        AI writes <span className="underline decoration-2 underline-offset-4">code</span> faster
+        AI writes <span className="underline decoration-2 underline-offset-4">code</span> faster{" "}
       </>
     ),
     secondLine: (
@@ -16,7 +16,7 @@ const copy = {
         it.
       </>
     ),
-    body: "AppMap traces your application independently of the AI that wrote the code. Your agent checks its work against Gold Traces, recordings of approved behavior from your last release. You get a visual report of security risks and unexpected changes before you merge.",
+    body: "AppMap independently records how your application behaves in your own environment. Save approved AppMaps in Git so your coding agent can check its work against previous releases. You get a visual report of unexpected changes, security risks and regressions before you merge.",
 } as const;
 
 export function HomeHero() {
