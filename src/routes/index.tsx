@@ -145,7 +145,7 @@ function Index() {
         </section>
         <EnterpriseStrip
           heading="Focus human review on the changes that matter."
-          body="You shouldn’t have to know which questions to ask. AppMap compares recorded application behavior against Gold Traces from previous releases. AI investigates the differences and uses diagrams to show developers what changed, why it matters and where human judgment is needed. AppMap runs locally or in your own CI workflows. AppMap does not host your traces."
+          body="A test can confirm that customers see only their own records and still miss that the total includes another account’s activity. AppMap traces the calls and SQL queries behind the request as the test runs. By comparing that trace with a saved Gold Trace, your agent can show you in a diagram where the account filter disappeared and which query to review before you merge."
         />
         <BeforeMerge />
         <Reviews />
