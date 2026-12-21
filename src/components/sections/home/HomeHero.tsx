@@ -17,7 +17,7 @@ const copy = {
         it.
       </>
     ),
-    body: "Know what to review before you merge. AppMap independently records how your code runs. Your agent uses that data to check its own work. You get a visual report showing what changed, what needs your attention and why.",
+    body: "AppMap independently records how your code runs. Your agent uses that data to check its own work. You get a visual report of unexpected behavior, security risks and breaking changes before you merge.",
 } as const;
 
 export function HomeHero() {
@@ -42,6 +42,9 @@ export function HomeHero() {
             )}
           </h1>
           <p className="mt-2.5 max-w-[560px] text-[14.5px] leading-[1.5] text-[#a99fc7] sm:mt-3.5 sm:text-[16.5px] sm:leading-[1.55]">
+            <strong className="mb-2 block font-bold text-[#f2effb]">
+              <span className="underline decoration-2 underline-offset-4">See</span> which changes need your attention and why.
+            </strong>
             {copy.body}
           </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-6">
