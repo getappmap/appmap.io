@@ -145,7 +145,7 @@ function Index() {
         </section>
         <EnterpriseStrip
           heading="Focus human review on the changes that matter."
-          body="Your integration test runs the workflow. AppMap records a runtime trace of the calls and queries behind it. Your agent compares that trace with a saved Gold Trace and uses diagrams to show you changes the test never checked. A customer might see only their own records, for example, while the query that calculates the total includes another account’s activity."
+          body="AppMap uses tracing to show how a code change affects your application. Your agent compares new traces with Gold Traces from previous releases and highlights risky changes in a diagram, like a query that now includes another customer’s data."
         />
         <BeforeMerge />
         <Reviews />
