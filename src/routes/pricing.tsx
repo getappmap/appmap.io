@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/layout/Header";
 
-const title = "AppMap Pricing: Community, Team, and Enterprise";
+const title = "AppMap Pricing: Community, Pro, and Enterprise";
 const description =
-  "Community is free for personal, noncommercial use only. Team covers professional use and priority support for $15 per developer per month. Enterprise is required for centrally managed deployment in your environment.";
+  "Community is free for personal, noncommercial use only. Pro covers professional use and priority support for $15 per developer per month. Enterprise is required for centrally managed deployment in your environment.";
 const url = "https://appmap.io/pricing";
 
 export const Route = createFileRoute("/pricing")({
@@ -111,11 +111,11 @@ const planFaqs = [
   },
   {
     q: "Does running a review in CI require Enterprise?",
-    a: "No. Community and Team include behavioral review on your own repositories, including CI. Enterprise covers centrally managed deployment and the organization-wide controls and services described on this page. Contact AppMap to confirm the deployment scope.",
+    a: "No. Community and Pro include behavioral review on your own repositories, including CI. Enterprise covers centrally managed deployment and the organization-wide controls and services described on this page. Contact AppMap to confirm the deployment scope.",
   },
   {
     q: "Which plan should I choose for work?",
-    a: "For new subscriptions, choose Team for professional or commercial use, even if you work alone. Centrally managed deployments require Enterprise. Existing agreements continue under their terms. The licenses of AppMap’s open-source components remain unchanged.",
+    a: "For new subscriptions, choose Pro for professional or commercial use, even if you work alone. Centrally managed deployments require Enterprise. Existing agreements continue under their terms. The licenses of AppMap’s open-source components remain unchanged.",
   },
   {
     q: "How is the developer count determined?",
@@ -138,7 +138,7 @@ function PricingPage() {
             </h1>
             <p className="mt-5 max-w-[820px] text-[17px] leading-[1.65] text-[#a99fc7]">
               Start with the AppMap CLI and skills. Community is free for personal, noncommercial use only.
-              Team covers professional use and priority support for $15 per developer per month. Enterprise supports
+              Pro covers professional use and priority support for $15 per developer per month. Enterprise supports
               centrally managed deployment in your environment.
             </p>
           </div>
@@ -163,9 +163,9 @@ function PricingPage() {
               </Link>
             </div>
 
-            {/* Team */}
+            {/* Pro */}
             <div className="flex flex-col rounded-2xl border border-[#2c2353] bg-[#1c1538] p-8">
-              <h2 className="text-[22px] font-bold text-[#f2effb]">Team</h2>
+              <h2 className="text-[22px] font-bold text-[#f2effb]">Pro</h2>
               <div className="mt-4 flex h-[40px] items-end text-[40px] font-extrabold leading-none text-[#f2effb]">
                 $15
                 <span className="ml-2 pb-[3px] text-[14px] font-semibold text-[#a99fc7]">
@@ -179,7 +179,7 @@ function PricingPage() {
               <Bullets items={team} />
               <div className="mt-8 flex-1" />
               <p className="mb-3 text-sm leading-relaxed text-[#c6bfdf]">
-                Stripe lists Team as AppMap Pro. Checkout starts at one seat. Add more if needed.
+                Checkout starts at one developer. Add more if needed.
               </p>
               <a href="https://buy.stripe.com/14k3dBewneFS4lW8ww" className={primaryBtn}>
                 Subscribe · $15/month/dev
