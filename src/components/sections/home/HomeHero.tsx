@@ -1,3 +1,4 @@
+import { BranchingWorkflow } from "@/components/sections/home/BranchingWorkflow";
 import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { AGENT_SETUP_PROMPT, SKILLS_REPO_URL } from "@/components/common/AgentSetupPrompt";
@@ -30,7 +31,7 @@ export function HomeHero() {
           "radial-gradient(900px 460px at 78% -8%, rgba(139,92,246,0.22), transparent), radial-gradient(820px 520px at 12% 115%, rgba(255,7,170,0.20), transparent)",
       }}
     >
-      <div className="mx-auto grid max-w-[1120px] items-center gap-4 sm:gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(440px,1.05fr)] lg:gap-x-10 lg:gap-y-5">
+      <div className="mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-8">
         <div className="order-1 lg:order-none">
           <div className="text-[12px] font-bold uppercase tracking-[1.5px] text-[#ff07aa] sm:text-[13px]">
             {copy.eyebrow}
@@ -41,7 +42,7 @@ export function HomeHero() {
               <span className="mt-[0.18em] block text-[#ff07aa]">{copy.secondLine}</span>
             )}
           </h1>
-          <p className="mt-2.5 max-w-[560px] text-[14.5px] leading-[1.5] text-[#a99fc7] sm:mt-3.5 sm:text-[16.5px] sm:leading-[1.55]">
+          <p className="mt-2.5 max-w-[820px] text-[14.5px] leading-[1.5] text-[#a99fc7] sm:mt-3.5 sm:text-[16.5px] sm:leading-[1.55]">
             <strong className="mb-2 block font-bold text-[#f2effb]">
               <span className="underline decoration-2 underline-offset-4">See</span> which changes need your attention and why.
             </strong>
@@ -72,7 +73,12 @@ export function HomeHero() {
             </div>
         </div>
 
-        <HeroBehaviorComparison />
+        <div className="order-2 min-w-0 lg:order-none">
+          <BranchingWorkflow />
+          <div className="mt-8">
+            <HeroBehaviorComparison />
+          </div>
+        </div>
 
         <InstallPanels />
       </div>
@@ -102,7 +108,7 @@ function InstallPanels() {
   }
 
   return (
-    <div id="developers" className="scroll-mt-20 order-3 grid gap-3.5 sm:gap-5 lg:order-none lg:col-span-2 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+    <div id="developers" className="scroll-mt-20 order-3 grid gap-3.5 sm:gap-5 lg:order-none lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
       <div className="flex flex-col rounded-2xl border border-[#ff07aa]/60 bg-[linear-gradient(135deg,rgba(255,7,170,0.16),rgba(162,28,175,0.10))] p-4 sm:p-5 shadow-[0_18px_60px_-20px_rgba(255,7,170,0.45)]">
         <h2 className="text-[12.5px] font-bold uppercase tracking-[1.4px] text-[#ff07aa] sm:text-[13px]">
           Agents &amp; skills

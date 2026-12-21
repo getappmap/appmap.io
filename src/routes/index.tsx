@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { Header } from "@/components/layout/Header";
 import { HomeHero } from "@/components/sections/home/HomeHero";
-import { BranchingWorkflow } from "@/components/sections/home/BranchingWorkflow";
 import { UseCaseLinks } from "@/components/sections/shared/BeforeMerge";
 
 import { Reviews } from "@/components/sections/home/Reviews";
@@ -133,9 +132,6 @@ function Index() {
                 <a className="hover:underline" href="/benchmarks">Explore the AppMap benchmark →</a>
                 <a className="hover:underline" href="/research/runtime-rca">Review the methodology →</a>
               </div>
-            </div>
-            <div className="mt-6">
-              <BranchingWorkflow />
             </div>
           </div>
         </section>
