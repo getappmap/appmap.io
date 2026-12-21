@@ -362,6 +362,10 @@ function HowItWorksPage() {
               If the baseline no longer matches the base revision, refresh it first.
               Update the Gold Traces when your team accepts a change in behavior.
             </p>
+            <p className="mt-3 max-w-[820px] text-[17px] leading-[1.6] text-[#a99fc7]">
+              In a 12-bug benchmark on a synthetic Java application, 7 of the 8 fastest
+              configurations and 6 of the 8 lowest-cost configurations used runtime traces.
+            </p>
             <LifecycleStrip />
             <div className="mt-5">
               {/* TODO: point to /gold-traces when that page ships */}

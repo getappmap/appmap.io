@@ -17,8 +17,12 @@ export function BenchmarkStrip() {
         <p className="mt-3 max-w-[720px] text-[16px] leading-relaxed text-[#a99fc7]">
           The accuracy test covered two problems across 256 runs.
         </p>
+        <p className="mt-3 max-w-[720px] text-[16px] leading-relaxed text-[#a99fc7]">
+          In a separate 12-bug benchmark on a synthetic Java application, 7 of the 8 fastest
+          configurations and 6 of the 8 lowest-cost configurations used traces.
+        </p>
         <p className="mt-3 max-w-[720px] text-[13px] text-[#7c8aa6]">
-          Internal study using Claude models. Costs reflect debugging with runtime evidence.
+          AppMap’s study used Claude models. The separate benchmark estimated costs at public API token prices. Costs reflect debugging with runtime evidence.
           Savings from reusing Gold Traces across pull requests were not measured separately.
         </p>
         <div className="mt-7 flex flex-wrap gap-3.5">

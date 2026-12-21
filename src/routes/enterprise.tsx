@@ -136,10 +136,18 @@ function EnterprisePageInner() {
             <p className="mt-4 max-w-[820px] text-[17px] leading-relaxed text-[#f2effb]">
               In AppMap’s internal benchmark on a private Java application, agents using runtime
               traces fixed the same bugs at about 71% lower cost than agents using source code alone.
-              This measures debugging costs. The study did not isolate savings from reusing a baseline.
+            </p>
+            <p className="mt-4 max-w-[820px] text-[17px] leading-relaxed text-[#f2effb]">
+              A separate benchmark tested 12 bugs in a synthetic Java application with 480,000
+              lines of code. Across solved bugs, the best approaches with traces took less than
+              half the time and cost less than one-third as much as those without traces,
+              using public API token prices.
+            </p>
+            <p className="mt-3 max-w-[820px] text-[14px] leading-relaxed text-[#a99fc7]">
+              Both studies measured debugging. Neither isolated savings from baseline reuse.
             </p>
             <a href="/benchmarks" className="mt-4 inline-block font-semibold text-[#ff07aa] hover:underline">
-              See the cost comparison and study limits →
+              See AppMap’s benchmark and study limits →
             </a>
           </div>
         </section>
