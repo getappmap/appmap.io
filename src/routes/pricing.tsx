@@ -106,7 +106,7 @@ const planFaqs = [
   },
   {
     q: "Does running a review in CI require Enterprise?",
-    a: "No. Running CI alone does not require Enterprise. Pro includes priority help with reviews in your own CI workflows. Enterprise covers centrally managed deployment and the organization-wide controls and services described on this page. Contact AppMap to confirm the deployment scope.",
+    a: "No. You can use CI or a hosted coding agent on any plan. Pro includes priority help with reviews in your own CI workflows. Enterprise covers centrally managed deployment and the organization-wide controls and services described on this page. Contact AppMap to confirm the deployment scope.",
   },
   {
     q: "Which plan should I choose for work?",
@@ -132,7 +132,7 @@ function PricingPage() {
               Choose how you’ll use AppMap.
             </h1>
             <p className="mt-5 max-w-[820px] text-[17px] leading-[1.65] text-[#a99fc7]">
-              Use Community for personal projects, Pro for individual work, or Teams for multiple Pro seats. Choose Enterprise for centrally managed deployments.
+              Use Community for personal projects, Pro for individual work, or Teams for multiple Pro seats. Choose Enterprise for centrally managed or air-gapped deployments.
             </p>
           </div>
         </section>
@@ -146,7 +146,7 @@ function PricingPage() {
                 Free
               </div>
               <p className="mt-3 text-[14px] text-[#a99fc7]">
-                For personal, noncommercial use only.
+                For personal projects and student coursework. Noncommercial use only.
               </p>
               <div className="mt-6 border-t border-[#2c2353]" />
               <Bullets items={community} />
@@ -207,7 +207,7 @@ function PricingPage() {
                 Contact us
               </div>
               <p className="mt-3 text-[14px] text-[#a99fc7]">
-                Required when an organization deploys AppMap centrally.
+                For organizations that need centrally managed or air-gapped deployments.
               </p>
               <div className="mt-6 border-t border-[#2c2353]" />
               <Bullets items={enterprise} />

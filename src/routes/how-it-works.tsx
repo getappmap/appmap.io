@@ -56,8 +56,8 @@ const faqs = [
     },
   },
   {
-    q: "What are AppMap Gold Traces?",
-    a: "Gold Traces are selected runtime behaviors a team has approved and committed to the repository in a gold_traces/ directory. Coding agents and developers can inspect the same recorded paths. The evidence describes the scenarios that were recorded; rerun those scenarios to refresh it for a later change.",
+    q: "Do I need Gold Traces to review a pull request?",
+    a: "No. Start with AppMap Analyze to see one workflow. Ask your agent to add or extend an integration test if coverage is missing. Record the same scenario before and after the change and compare the traces. For repeat reviews, save approved, sanitized recordings in Git as AppMap’s Gold Traces. They cover only the paths you recorded.",
     doc: { href: "/gold-traces", label: "AppMap Gold Traces" },
   },
   {

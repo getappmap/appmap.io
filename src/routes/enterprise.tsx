@@ -159,7 +159,7 @@ function EnterprisePageInner() {
                 Read the Security FAQ
               </Link>
               <ExternalLink href="https://appmap.io/docs/reference/appmap-airgapped-install.html">
-                Offline installation
+                Offline installation for air-gapped deployments
               </ExternalLink>
             </div>
             <p className="mt-4 max-w-[820px] text-[14px] leading-[1.6] text-[#a99fc7]">

@@ -90,9 +90,9 @@ function GoldTracesPage() {
               AppMap Gold Traces
             </h1>
             <p className="mt-5 max-w-[780px] text-[19px] leading-[1.6] text-[#a99fc7]">
-              Selected recordings of how covered scenarios behaved, versioned with the code. Query
-              them with the AppMap CLI and skills, inspect them as diagrams, and rerun the scenarios
-              to refresh the evidence.
+              For one review, compare fresh recordings of the same scenario before and after a change.
+              For repeat reviews, save approved, sanitized recordings in Git as Gold Traces.
+              Your agent can reuse that baseline on the next pull request instead of recording it again.
             </p>
 
             <div className="mt-10 rounded-xl border border-[#ff07aa] bg-[#1c1538] p-6">

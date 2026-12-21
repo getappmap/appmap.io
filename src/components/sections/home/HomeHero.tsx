@@ -18,8 +18,8 @@ const copy = {
     ),
     body: (
       <>
-        <strong className="font-bold text-[#f2effb]">AppMap recordings</strong> independently capture how your application behaves in your own environment.{" "}
-        <strong className="font-bold text-[#f2effb]">AppMap’s Gold Traces</strong> are approved, sanitized recordings saved in Git. Your coding agent checks its work against them. You get a visual report showing where to focus your review before you merge.
+        <strong className="font-bold text-[#f2effb]">AppMap recordings</strong> independently capture how your application behaves in your own environment. Review one change with fresh before-and-after recordings. No saved baseline required. For repeat reviews,{" "}
+        <strong className="font-bold text-[#f2effb]">AppMap’s Gold Traces</strong> let your team reuse approved, sanitized recordings in Git. Your agent compares behavior and shows you where to focus your review.
       </>
     ),
 } as const;

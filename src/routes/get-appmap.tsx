@@ -120,6 +120,11 @@ function GetAppMapPage() {
               </p>
             </div>
 
+            <p className="mt-8 max-w-[780px] text-[#a99fc7]">
+              After Analyze, try one pull request. Ask your agent to check integration coverage and add or extend a test if needed.
+              Record the same scenario before and after the change, then compare the recordings.
+              For repeat reviews, you can save approved, sanitized recordings in Git as Gold Traces.
+            </p>
             <AgentFirstTasks />
 
             <details className="mt-5 rounded-2xl border border-[#2c2353] bg-[#16112b] p-5">

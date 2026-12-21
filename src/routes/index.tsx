@@ -112,7 +112,7 @@ function Index() {
               Record once. Reuse across pull requests.
             </h2>
             <p className="mt-3 max-w-[760px] text-[15.5px] leading-[1.6] text-[#a99fc7] sm:text-[16.5px]">
-              Commit sanitized Gold Traces with your code. Every agent can reuse the same
+              Save approved, sanitized recordings in Git as Gold Traces. Every agent can reuse the same
               baseline without spending time and tokens recreating it for each pull request.
               AppMap Review compares fresh recordings with that baseline and flags changes
               for your team to review.
