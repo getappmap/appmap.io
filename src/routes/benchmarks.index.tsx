@@ -2,9 +2,9 @@ import { AnalyzeVideo } from "@/components/sections/shared/AnalyzeVideo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PaperRequest } from "@/components/sections/benchmarks/PaperRequest";
 
-const title = "AppMap Benchmark: Runtime Evidence on Ambiguous Enterprise Bugs";
+const title = "AppMap Benchmark | Can better data outperform a more expensive AI model?";
 const description =
-  "See how often coding agents found the root cause of a bug with AppMap traces versus source code alone, and watch AppMap Analyze uncover a hidden failure.";
+  "Compare Claude Haiku with AppMap traces and Claude Sonnet with source code alone. Explore debugging costs, diagnostic accuracy and verified fixes under tight tool budgets.";
 
 export const Route = createFileRoute("/benchmarks/")({
   head: () => ({
@@ -122,50 +122,45 @@ function BenchmarksIndexPage() {
       <section className="px-6 py-12 lg:py-16" style={{ background: "radial-gradient(900px 460px at 78% -8%, rgba(139,92,246,0.22), transparent), radial-gradient(820px 520px at 12% 115%, rgba(255,7,170,0.20), transparent)" }}>
         <div className="mx-auto grid max-w-[1120px] items-center gap-9 lg:grid-cols-2 lg:gap-12">
           <div>
-            <SectionLabel>Benchmarks</SectionLabel>
+            <SectionLabel>The economics of AI software engineering</SectionLabel>
             <h1 className="mt-4 text-[36px] font-extrabold leading-[1.08] tracking-[-1.3px] text-[#f2effb] sm:text-[46px]">
-              Can AI find the root cause of a complex defect in just three tool calls?
+              Can better data outperform a more expensive AI model?
             </h1>
-            <p className="mt-4 text-[18px] leading-relaxed text-[#c6bfde]">
-              We gave coding agents the same bug reports and source code. Some also got AppMap
-              traces showing what happened when the code ran.
+            <p className="mt-5 text-[18px] leading-relaxed text-[#c6bfde]">
+              We gave Claude Haiku access to AppMap traces and Claude Sonnet access to source
+              code alone. With the same limit of 10 tool calls for diagnosis, both models
+              fixed both bugs in every trial.
             </p>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#f2effb]">
-              We scored the diagnosis separately from the fix.
-            </p>
-            <figure className="mt-6">
-              <figcaption className="text-sm font-semibold text-[#f2effb]">
-                Root-cause accuracy with a three-call limit
-              </figcaption>
-              {accuracy.filter(row => row.label === "3 calls").map(row => (
-                <div key={row.label} className="mt-3 grid gap-2.5">
-                  {[
-                    { name: "With AppMap traces", value: row.appmap, color: "#ff58b4" },
-                    { name: "Source code alone", value: row.codeOnly, color: "#aaa0da" },
-                  ].map(bar => (
-                    <div key={bar.name}>
-                      <div className="flex items-baseline justify-between gap-2 text-sm text-[#ddd7f2]">
-                        {bar.name}
-                        <strong className="text-xl" style={{ color: bar.color }}>{bar.value}%</strong>
-                      </div>
-                      <div aria-hidden="true" className="mt-1 h-2 rounded-full bg-[#302747]">
-                        <div className="h-full rounded-full" style={{ width: bar.value + "%", backgroundColor: bar.color }} />
-                      </div>
-                    </div>
-                  ))}
+            <div className="mt-6 flex flex-wrap gap-5 text-sm font-semibold text-[#ff85ca]">
+              <a href="#results" onClick={scrollToResults} className="hover:underline">See the results →</a>
+              <a href="/research/runtime-rca" className="hover:underline">Read the research →</a>
+            </div>
+          </div>
+          <figure className="min-w-0 rounded-2xl border border-[#383054] bg-[#191431] p-6 sm:p-8">
+            <figcaption className="text-3xl font-extrabold tracking-tight text-[#ff78bf]">
+              70% lower cost
+              <span className="mt-1 block text-xl text-[#f2effb]">Same 100% verified fix rate</span>
+            </figcaption>
+            <div className="mt-6 grid gap-4">
+              {[
+                { name: "Haiku with AppMap traces", cost: 0.42, color: "#ff58b4" },
+                { name: "Sonnet with source code alone", cost: 1.42, color: "#aaa0da" },
+              ].map(bar => (
+                <div key={bar.name}>
+                  <div className="flex items-baseline justify-between gap-3 text-sm text-[#ddd7f2]">
+                    {bar.name}<strong className="text-xl">${bar.cost.toFixed(2)}</strong>
+                  </div>
+                  <div aria-hidden="true" className="mt-1 h-3 rounded-full bg-[#302747]">
+                    <div className="h-full rounded-full" style={{ width: (100 * bar.cost / 1.42) + "%", backgroundColor: bar.color }} />
+                  </div>
                 </div>
               ))}
-              <p className="mt-3 text-xs text-[#b6adcf]">Internal study · Two bugs · 256 runs across all tool-call limits</p>
-            </figure>
-            <a href="#results" onClick={scrollToResults}
-              className="mt-5 inline-block text-sm font-semibold text-[#ff85ca] hover:underline">
-              See the results →
-            </a>
-          </div>
-          <div className="min-w-0">
-            <div className="mb-3"><SectionLabel>Product demo · 1:44</SectionLabel></div>
-            <AnalyzeVideo />
-          </div>
+            </div>
+            <p className="mt-5 text-sm leading-relaxed text-[#b6adcf]">
+              AppMap’s two-defect study · Eight trials per defect for each configuration.
+              See page 15 of the paper for costs and the 11-defect study below for broader results.
+            </p>
+          </figure>
         </div>
       </section>
 
@@ -204,6 +199,11 @@ function BenchmarksIndexPage() {
             The wild issue starts before anyone has turned the bug into instructions.
           </p>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-[800px] px-6 py-12">
+        <div className="mb-3"><SectionLabel>Product demo · 1:44</SectionLabel></div>
+        <AnalyzeVideo />
       </section>
 
       {/* 3. Why SWE-bench could not isolate diagnosis */}
