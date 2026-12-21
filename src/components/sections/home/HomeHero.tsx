@@ -16,7 +16,7 @@ const copy = {
         it.
       </>
     ),
-    body: "AppMap independently records how your code runs. Your agent uses that data to check its own work. You get a visual report of unexpected behavior, security risks and breaking changes before you merge.",
+    body: "AppMap traces your application independently of the AI that wrote the code. Your agent checks its work against Gold Traces, recordings of approved behavior from your last release. You get a visual report of security risks and unexpected changes before you merge.",
 } as const;
 
 export function HomeHero() {
@@ -60,12 +60,16 @@ export function HomeHero() {
               >
                 Book a demo
               </Link>
-              <a href={SKILLS_REPO_URL} className={`text-sm font-semibold text-am-ink underline decoration-am-brand underline-offset-4 ${focusRing}`}>
-                Explore skills
-              </a>
             </div>
+        </div>
+
+        <div className="order-2 min-w-0 lg:order-none">
+          <BranchingWorkflow />
             <div className="mt-4 space-y-1.5 text-sm leading-relaxed text-[#bbb1d6]">
-              <p>Use AppMap with Claude, ChatGPT, Grok, Cursor, Devin or your preferred coding agent.</p>
+              <p>Use AppMap with Claude, ChatGPT, Grok, Cursor, Devin or your preferred coding agent.{" "}
+<a href={SKILLS_REPO_URL} className={`text-sm font-semibold text-am-ink underline decoration-am-brand underline-offset-4 ${focusRing}`}>
+                Explore skills
+              </a></p>
               <p>
                 View traces in{" "}
                 <a href={VSCODE_INSTALL_URL} target="_blank" rel="noopener noreferrer" className={`font-semibold text-am-ink underline underline-offset-4 ${focusRing}`}>VS Code</a>
@@ -74,10 +78,6 @@ export function HomeHero() {
                 {" "}The VS Code extension can also install the skills.
               </p>
             </div>
-        </div>
-
-        <div className="order-2 min-w-0 lg:order-none">
-          <BranchingWorkflow />
         </div>
       </div>
     </section>
