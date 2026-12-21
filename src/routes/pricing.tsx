@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/layout/Header";
 
-const title = "AppMap Pricing: Community, Pro, and Enterprise";
+const title = "AppMap Pricing: Community, Pro, Teams and Enterprise";
 const description =
   "Community is free for personal, noncommercial use only. Pro covers professional use and priority support for $15 per developer per month. Enterprise is required for centrally managed deployment in your environment.";
 const url = "https://appmap.io/pricing";
@@ -77,8 +77,8 @@ const community = [
   "Community support",
 ];
 
-const team = [
-  "Professional use for individual developers and teams",
+const pro = [
+  "Everything in Community for professional use",
   "Priority help setting up AppMap’s Gold Traces",
   "Reuse approved baselines across pull requests",
   "Support for integration test coverage and reviews in CI",
@@ -94,13 +94,12 @@ const enterprise = [
   "Training and an agreed SLA",
 ];
 
-const whenYouNeed = [
-  "You deploy AppMap to developers centrally, rather than developers choosing it themselves.",
-  "You need organizational rollout, internal distribution, offline installation, or organization-managed IDE telemetry to your Splunk endpoint.",
-  "You need supported CI enforcement, customization, training, or an agreed SLA.",
-];
 
 const planFaqs = [
+  {
+    q: "Do I need a paid plan to create an API key?",
+    a: "No. You can create a key for a personal project on Community. Each developer should use their own key. Creating a key does not start a subscription.",
+  },
   {
     q: "Can I use the CLI and skills on Community?",
     a: "Start with AppMap Analyze for personal, noncommercial use. Pro adds professional use and priority help with Gold Traces and recurring reviews. Separately licensed open-source skills retain their existing permissions.",
@@ -115,7 +114,7 @@ const planFaqs = [
   },
   {
     q: "How is the developer count determined?",
-    a: "Contact AppMap to agree the covered developer count and scope before purchase.",
+    a: "Choose one Pro seat per developer. For Teams, adjust the quantity before paying and contact support for help assigning seats. For centrally managed deployments, contact us about Enterprise.",
   },
 ];
 
@@ -130,20 +129,18 @@ function PricingPage() {
               Pricing
             </div>
             <h1 className="mt-4 max-w-[900px] text-[40px] font-extrabold leading-[1.05] tracking-[-1.5px] text-[#f2effb] sm:text-[54px]">
-              Runtime evidence for your agent. Support for your team.
+              Choose how you’ll use AppMap.
             </h1>
             <p className="mt-5 max-w-[820px] text-[17px] leading-[1.65] text-[#a99fc7]">
-              Start with the AppMap CLI and skills. Community is free for personal, noncommercial use only.
-              Pro covers professional use and priority support for $15 per developer per month. Enterprise supports
-              centrally managed deployment in your environment.
+              Use Community for personal projects, Pro for individual work, or Teams for multiple Pro seats. Choose Enterprise for centrally managed deployments.
             </p>
           </div>
         </section>
 
         <section className="px-6 pb-14">
-          <div className="mx-auto grid max-w-[1120px] gap-6 md:grid-cols-3">
+          <div className="mx-auto grid max-w-[1320px] gap-5 md:grid-cols-2 xl:grid-cols-4">
             {/* Community */}
-            <div className="flex flex-col rounded-2xl border border-[#2c2353] bg-[#1c1538] p-8">
+            <div className="flex flex-col rounded-2xl border border-[#2c2353] bg-[#1c1538] p-6">
               <h2 className="text-[22px] font-bold text-[#f2effb]">Community</h2>
               <div className="mt-4 text-[40px] font-extrabold leading-none text-[#f2effb]">
                 Free
@@ -155,12 +152,12 @@ function PricingPage() {
               <Bullets items={community} />
               <div className="mt-8 flex-1" />
               <Link to="/get-appmap" className={primaryBtn}>
-                Try with your agent
+                Try AppMap Analyze
               </Link>
             </div>
 
             {/* Pro */}
-            <div id="pro" className="scroll-mt-24 flex flex-col rounded-2xl border border-[#2c2353] bg-[#1c1538] p-8">
+            <div id="pro" className="scroll-mt-24 flex flex-col rounded-2xl border border-[#ff48b8] bg-[#1c1538] p-6">
               <h2 className="text-[22px] font-bold text-[#f2effb]">Pro</h2>
               <div className="mt-4 flex h-[40px] items-end text-[40px] font-extrabold leading-none text-[#f2effb]">
                 $15
@@ -169,25 +166,42 @@ function PricingPage() {
                 </span>
               </div>
               <p className="mt-3 text-[14px] text-[#a99fc7]">
-                For professional and commercial use, including solo developers, consultants and teams.
+                For individual developers and consultants using AppMap professionally.
               </p>
               <div className="mt-6 border-t border-[#2c2353]" />
-              <Bullets items={team} />
+              <Bullets items={pro} />
               <div className="mt-8 flex-1" />
               <p className="mb-3 text-sm leading-relaxed text-[#c6bfdf]">
-                Checkout starts at one developer. Add more if needed.
+                One developer by default.
               </p>
               <a href="https://buy.stripe.com/14k3dBewneFS4lW8ww" className={primaryBtn}>
-                Subscribe · $15/month/dev
+                Get Pro · $15/month/dev
               </a>
               <a href="https://buy.stripe.com/00g5lJ5ZRbtGdWw6op" className="mt-3 block rounded-lg border border-[#a99fc7] px-3 py-2.5 text-center text-sm font-semibold text-white hover:border-white">
-                Subscribe · $144/year/dev
+                Get Pro · $144/year/dev
               </a>
-              <p className="mt-2 text-center text-sm text-[#c6bfdf]">Save 20% with annual billing.</p>
+              <p className="mt-2 text-center text-sm text-[#c6bfdf]">$12/month/dev billed annually. Save 20%.</p>
+            </div>
+
+            <div id="teams" className="scroll-mt-24 flex flex-col rounded-2xl border border-[#2c2353] bg-[#1c1538] p-6">
+              <h2 className="text-[22px] font-bold text-[#f2effb]">Teams</h2>
+              <div className="mt-4 flex h-[40px] items-end text-[40px] font-extrabold leading-none text-[#f2effb]">
+                $15<span className="ml-2 pb-[3px] text-[14px] font-semibold text-[#a99fc7]">/month/dev</span>
+              </div>
+              <p className="mt-3 text-[14px] text-[#a99fc7]">For teams buying multiple Pro seats together.</p>
+              <div className="mt-6 border-t border-[#2c2353]" />
+              <Bullets items={["Pro for each developer", "One subscription for multiple seats", "Individual API keys", "Help setting up shared Gold Traces"]} />
+              <div className="mt-8 flex-1" />
+              <p className="mb-3 text-sm leading-relaxed text-[#c6bfdf]">Select your seat count in Stripe. Checkout starts at one.</p>
+              <a href="https://buy.stripe.com/14k3dBewneFS4lW8ww" className={primaryBtn}>Buy seats · $15/month/dev</a>
+              <a href="https://buy.stripe.com/00g5lJ5ZRbtGdWw6op" className="mt-3 block rounded-lg border border-[#a99fc7] px-3 py-2.5 text-center text-sm font-semibold text-white hover:border-white">
+                Buy seats · $144/year/dev
+              </a>
+              <p className="mt-2 text-center text-sm text-[#c6bfdf]">$12/month/dev billed annually. Save 20%.</p>
             </div>
 
             {/* Enterprise */}
-            <div className="flex flex-col rounded-2xl border border-[#2c2353] bg-[#1c1538] p-8">
+            <div className="flex flex-col rounded-2xl border border-[#2c2353] bg-[#1c1538] p-6">
               <h2 className="text-[22px] font-bold text-[#f2effb]">Enterprise</h2>
               <div className="mt-4 flex h-[40px] items-center text-[28px] font-extrabold leading-none text-[#f2effb]">
                 Contact us
@@ -214,64 +228,29 @@ function PricingPage() {
         <section aria-labelledby="account-subscriptions" className="px-6 pb-14">
           <div className="mx-auto max-w-[1120px] rounded-2xl border border-am-line bg-am-bg2 p-6 sm:p-8">
             <h2 id="account-subscriptions" className="text-[22px] font-bold text-am-ink">
-              Account and subscriptions
+              Already have an account?
             </h2>
             <p className="mt-3 max-w-[760px] text-[15px] leading-relaxed text-am-muted">
-              Sign in to your AppMap account to view subscription options or manage existing billing.
-              See the subscription guide for the steps to subscribe or manage your payment details.
+              Sign in to create your API key or manage billing. If your organization already pays for AppMap, check with your administrator before buying another seat.
             </p>
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
-              <a href="https://getappmap.com" className="font-semibold text-am-ink underline underline-offset-4">
-                Sign in to manage subscriptions
+              <a href="https://getappmap.com/api_keys/new" className="font-semibold text-am-ink underline underline-offset-4">
+                Create an API key
               </a>
-              <a href="/docs/reference/subscriptions.html" className="font-semibold text-am-ink underline underline-offset-4">
-                Subscription and billing guide
+              <a href="https://getappmap.com/" className="font-semibold text-am-ink underline underline-offset-4">Manage billing</a>
+              <a href="mailto:support@appmap.io?subject=AppMap%20team%20setup" className="font-semibold text-am-ink underline underline-offset-4">
+                Get help setting up Teams
               </a>
             </div>
           </div>
         </section>
 
 
-
-        <section className="px-6 pb-20">
-          <div className="mx-auto max-w-[1040px]">
-            <h2 className="text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-              When you need Enterprise
-            </h2>
-            <div className="mt-6 rounded-2xl border border-[#2c2353] bg-[#1c1538] p-6">
-              <ul className="space-y-3">
-                {whenYouNeed.map((item) => (
-                  <li key={item} className="flex gap-3 text-[15px] leading-[1.55] text-[#a99fc7]">
-                    <Check />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <p className="mt-5 max-w-[820px] text-[14px] leading-[1.6] text-[#a99fc7]">
-              Using a hosted coding agent is an execution-location choice, not an Enterprise
-              trigger. Basic telemetry controls do not require Enterprise.
-            </p>
-            <p className="mt-6 max-w-[820px] text-[16px] font-semibold leading-[1.6] text-[#f2effb]">
-              The{" "}
-              <a
-                href="https://github.com/getappmap/skills/blob/main/LICENSE"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={accent}
-              >
-                AppMap skills are free and open source
-              </a>
-              . Enterprise adds centrally managed deployment, organizational controls, and support
-              for your environment.
-            </p>
-          </div>
-        </section>
 
         <section className="border-t border-[#2c2353] bg-[#16112b] px-6 py-20">
           <div className="mx-auto max-w-[1040px]">
             <h2 className="text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-              Choose the right plan
+              Pricing questions
             </h2>
             <div className="mt-7 divide-y divide-[#2c2353] rounded-2xl border border-[#2c2353] bg-[#1c1538]">
               {planFaqs.map((faq) => (
@@ -300,7 +279,7 @@ function PricingPage() {
               Plan your rollout
             </div>
             <h2 className="mt-3 text-[26px] font-extrabold tracking-[-0.7px] text-[#f2effb] sm:text-[32px]">
-              Review the deployment, then talk to us.
+              Planning an Enterprise deployment?
             </h2>
             <p className="mt-3 max-w-[780px] text-[15.5px] leading-[1.65] text-[#a99fc7]">
               Start with the architecture and security details, then contact AppMap to confirm the
