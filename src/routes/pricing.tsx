@@ -3,7 +3,7 @@ import { Header } from "@/components/layout/Header";
 
 const title = "AppMap Pricing: Community, Team, and Enterprise";
 const description =
-  "Community is free for eligible users. Team adds priority support at $15 per developer per month. Enterprise is required for centrally managed deployment in your environment.";
+  "Community is free for personal, noncommercial use only. Team covers professional use and priority support for $15 per developer per month. Enterprise is required for centrally managed deployment in your environment.";
 const url = "https://appmap.io/pricing";
 
 export const Route = createFileRoute("/pricing")({
@@ -107,15 +107,15 @@ const whenYouNeed = [
 const planFaqs = [
   {
     q: "Can I use the CLI and skills on Community?",
-    a: "Yes. Community includes the AppMap CLI and skills for eligible users: individuals and organizations with up to 25 developers. An editor extension is not required.",
+    a: "Yes. Community includes the AppMap CLI and skills for personal, noncommercial use. An editor extension is not required.",
   },
   {
     q: "Does running a review in CI require Enterprise?",
     a: "No. Community and Team include behavioral review on your own repositories, including CI. Enterprise covers centrally managed deployment and the organization-wide controls and services described on this page. Contact AppMap to confirm the deployment scope.",
   },
   {
-    q: "When is a paid subscription required?",
-    a: "A paid subscription is required above 25 developers. The licenses of AppMap’s open-source components remain unchanged.",
+    q: "Which plan should I choose for work?",
+    a: "For new subscriptions, choose Team for professional or commercial use, even if you work alone. Centrally managed deployments require Enterprise. Existing agreements continue under their terms. The licenses of AppMap’s open-source components remain unchanged.",
   },
   {
     q: "How is the developer count determined?",
@@ -137,8 +137,8 @@ function PricingPage() {
               Runtime evidence for your agent. Support for your team.
             </h1>
             <p className="mt-5 max-w-[820px] text-[17px] leading-[1.65] text-[#a99fc7]">
-              Start with the AppMap CLI and skills. Community is free for eligible users.
-              Team adds priority support at $15 per developer per month. Enterprise supports
+              Start with the AppMap CLI and skills. Community is free for personal, noncommercial use only.
+              Team covers professional use and priority support for $15 per developer per month. Enterprise supports
               centrally managed deployment in your environment.
             </p>
           </div>
@@ -153,7 +153,7 @@ function PricingPage() {
                 Free
               </div>
               <p className="mt-3 text-[14px] text-[#a99fc7]">
-                For individuals and organizations with up to 25 developers.
+                For personal, noncommercial use only.
               </p>
               <div className="mt-6 border-t border-[#2c2353]" />
               <Bullets items={community} />
@@ -173,14 +173,13 @@ function PricingPage() {
                 </span>
               </div>
               <p className="mt-3 text-[14px] text-[#a99fc7]">
-                For organizations that want priority support with AppMap. A paid subscription is
-                required above 25 developers.
+                For professional and commercial use, including solo developers, consultants and teams.
               </p>
               <div className="mt-6 border-t border-[#2c2353]" />
               <Bullets items={team} />
               <div className="mt-8 flex-1" />
               <p className="mb-3 text-sm leading-relaxed text-[#c6bfdf]">
-                Stripe lists Team as AppMap Pro. Checkout starts at 1 seat. You can add more seats at checkout.
+                Stripe lists Team as AppMap Pro. Checkout starts at one seat. Add more if needed.
               </p>
               <a href="https://buy.stripe.com/14k3dBewneFS4lW8ww" className={primaryBtn}>
                 Subscribe monthly · $15 per seat
