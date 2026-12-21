@@ -17,7 +17,7 @@ const copy = {
         it.
       </>
     ),
-    body: "Know what to review before you merge. AppMap independently records how AI-generated code behaves when it runs. Clear visual reports show developers what changed, what could go wrong and where human judgment is needed.",
+    body: "Know what to review before you merge. Your coding agent uses AppMap trace data to review its own work. You get a visual report based on independently recorded behavior, showing which changes need your attention and why.",
 } as const;
 
 export function HomeHero() {
