@@ -197,12 +197,7 @@ function HowItWorksPage() {
               </div>
             </div>
             <div className="min-w-0">
-              <a href="/enterprise#runtime-behavior-analysis" className="block rounded-2xl focus-visible:ring-2 focus-visible:ring-am-brand">
-                <InteractionWebPanel />
-                <span className="mt-3 block text-center text-sm font-semibold text-am-brand hover:underline">
-                  Explore the full runtime behavior analysis and standards →
-                </span>
-              </a>
+              <InteractionWebPanel />
             </div>
           </div>
         </section>

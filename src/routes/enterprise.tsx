@@ -119,6 +119,9 @@ function EnterprisePageInner() {
                 Discuss a platform integration
               </a>
             </div>
+            <a href="#standards" className="mt-6 inline-block text-[15px] font-semibold text-am-brand hover:underline">
+              See how runtime behavior analysis maps to security standards →
+            </a>
           </div>
         </section>
 

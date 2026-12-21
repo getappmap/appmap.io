@@ -591,8 +591,8 @@ export function RuntimeBehaviorAnalysis() {
         </div>
 
         {/* standards table */}
-        <h3 className="mt-16 text-[21px] font-bold tracking-[-0.4px] text-[#f2effb]">
-          Answers to the questions you are already asking
+        <h3 id="standards" className="scroll-mt-24 mt-16 text-[21px] font-bold tracking-[-0.4px] text-[#f2effb]">
+          How runtime behavior analysis maps to security standards
         </h3>
         <p className="mt-3 max-w-[820px] text-[15px] leading-[1.65] text-[#a99fc7]">
           Every review below asks what changed and what was tested. AppMap answers with a record of
