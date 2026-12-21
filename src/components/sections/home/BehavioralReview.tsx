@@ -1,23 +1,9 @@
 import { MotionOrPoster } from "@/components/common/MotionOrPoster";
 
 const panels = [
-  {
-    label: "PERFORMANCE",
-    items: ["Slow requests", "N+1 queries", "Repeated SQL", "Expensive execution paths"],
-  },
-  {
-    label: "SECURITY + CORRECTNESS",
-    items: ["Auth gaps", "Exceptions", "Unsafe calls", "Unexpected side effects"],
-  },
-  {
-    label: "BEHAVIORAL CHANGE",
-    items: [
-      "API changes",
-      "Query changes",
-      "New dependencies",
-      "Unexpected drift in application behavior.",
-    ],
-  },
+  { label: "Security", example: "A permission check that previously executed is now missing." },
+  { label: "Performance", example: "A single database query has become hundreds." },
+  { label: "Correctness", example: "A successful transaction now triggers an unintended deletion." },
 ];
 
 export function BehavioralReview() {
@@ -25,18 +11,13 @@ export function BehavioralReview() {
     <section id="behavioral-review" className="scroll-mt-20 border-b border-[#2c2353] px-6 py-20">
       <div className="mx-auto max-w-[1120px]">
         <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.8px] text-[color:var(--color-am-ink)] sm:text-[34px]">
-          What to look for in a trace
+          Your coding agent can review its own work. You can verify it independently.
         </h2>
         <p className="mt-3 max-w-[700px] text-[16px] text-[color:var(--color-am-muted)]">
-          Follow a request from the API to the database. Look for missing permission checks,
-          repeated queries and unexpected writes.
+          AppMap records what your application actually does, independently of the AI that wrote
+          the code. Compare execution against previously approved Gold Traces to uncover changes
+          your coding agent may have overlooked.
         </p>
-        <p className="mt-3 max-w-[700px] text-[16px] text-[color:var(--color-am-muted)]">
-          Teams can start in their own repositories. Community is free for eligible users; see the{" "}
-          <a href="/pricing" className="underline underline-offset-4">pricing page</a>{" "}
-          for details. AppMap Enterprise supports centrally managed and offline deployments.
-        </p>
-
 
         <div className="mt-8">
           <MotionOrPoster
@@ -53,7 +34,8 @@ export function BehavioralReview() {
           </div>
         </div>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <h3 className="mt-8 text-xl font-bold text-am-ink">See what changed beyond the code diff.</h3>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {panels.map((p) => (
             <div
               key={p.label}
@@ -62,19 +44,13 @@ export function BehavioralReview() {
               <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#ff07aa]">
                 {p.label}
               </div>
-              <ul className="mt-2.5 space-y-1">
-                {p.items.map((item) => (
-                  <li
-                    key={item}
-                    className="border-t border-[color:var(--color-am-line)]/60 pt-1 text-[14px] leading-[1.45] text-[color:var(--color-am-ink)] first:border-t-0 first:pt-0"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-2 text-[15px] leading-relaxed text-am-ink">{p.example}</p>
             </div>
           ))}
         </div>
+        <p className="mt-6 text-[17px] font-semibold text-am-ink">
+          Different coding agents. Different models. One independent record of application behavior.
+        </p>
       </div>
     </section>
   );
