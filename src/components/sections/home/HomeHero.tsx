@@ -16,7 +16,7 @@ const copy = {
         it.
       </>
     ),
-    body: "AppMap independently records how your application behaves in your own environment. Save approved AppMaps in Git so your coding agent can check its work against previous releases. You get a visual report of unexpected changes, security risks and regressions before you merge.",
+    body: "AppMap independently records how your application behaves in your own environment. Sanitize approved AppMap recordings and save them in Git as Gold Traces. Your coding agent checks its work against them. You get a visual report of unexpected changes, security risks and regressions before you merge.",
 } as const;
 
 export function HomeHero() {
