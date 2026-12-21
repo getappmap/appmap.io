@@ -2,7 +2,22 @@ import { Link } from "@tanstack/react-router";
 import { AnalyzeVideo } from "@/components/sections/shared/AnalyzeVideo";
 import { cases } from "./useCases";
 
-export function UseCaseLinks() {
+const riskCopy = {
+  "/use-cases/security": {
+    category: "Security",
+    headline: "Detect data leakage and missing access controls.",
+  },
+  "/use-cases/regression-testing": {
+    category: "Regression analysis",
+    headline: "Identify behavioral drift across releases.",
+  },
+  "/use-cases/financial-services": {
+    category: "Transaction integrity",
+    headline: "Catch incorrect calculations and unintended data changes.",
+  },
+};
+
+export function UseCaseLinks({ showExamples = false }: { showExamples?: boolean }) {
   return (
     <nav aria-label="Runtime review examples" className="mx-auto max-w-[1120px] scroll-mt-20">
       <h2 className="text-2xl font-bold text-am-ink">See what AI code reviews can miss.</h2>
@@ -10,8 +25,8 @@ export function UseCaseLinks() {
         {cases.map((item) => (
           <a key={item.path} href={item.path} id={"anchor" in item ? item.anchor : undefined}
             className="scroll-mt-24 border-t border-am-line py-4 text-am-ink hover:text-am-brand">
-            <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-am-brand">{item.category} →</span>
-            <span className="text-lg font-semibold">{item.headline}</span>
+            <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-am-brand">{showExamples ? item.category : riskCopy[item.path].category} →</span>
+            <span className="text-lg font-semibold">{showExamples ? item.headline : riskCopy[item.path].headline}</span>
           </a>
         ))}
       </div>
@@ -68,7 +83,7 @@ export function BeforeMerge({ withIllustrations = false }: { withIllustrations?:
           </div>
         )}
 
-        <div className="mt-10"><UseCaseLinks /></div>
+        <div className="mt-10"><UseCaseLinks showExamples /></div>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             to="/get-appmap"
