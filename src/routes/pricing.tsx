@@ -169,7 +169,7 @@ function PricingPage() {
               <div className="mt-4 flex h-[40px] items-end text-[40px] font-extrabold leading-none text-[#f2effb]">
                 $15
                 <span className="ml-2 pb-[3px] text-[14px] font-semibold text-[#a99fc7]">
-                  per developer per month
+                  /month/dev
                 </span>
               </div>
               <p className="mt-3 text-[14px] text-[#a99fc7]">
@@ -182,10 +182,10 @@ function PricingPage() {
                 Stripe lists Team as AppMap Pro. Checkout starts at one seat. Add more if needed.
               </p>
               <a href="https://buy.stripe.com/14k3dBewneFS4lW8ww" className={primaryBtn}>
-                Subscribe monthly · $15 per seat
+                Subscribe · $15/month/dev
               </a>
               <a href="https://buy.stripe.com/00g5lJ5ZRbtGdWw6op" className="mt-3 block rounded-lg border border-[#a99fc7] px-3 py-2.5 text-center text-sm font-semibold text-white hover:border-white">
-                Subscribe annually · $144 per seat
+                Subscribe · $144/year/dev
               </a>
               <p className="mt-2 text-center text-sm text-[#c6bfdf]">Save 20% with annual billing.</p>
             </div>
