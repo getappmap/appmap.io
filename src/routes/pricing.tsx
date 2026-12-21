@@ -179,9 +179,17 @@ function PricingPage() {
               <div className="mt-6 border-t border-[#2c2353]" />
               <Bullets items={team} />
               <div className="mt-8 flex-1" />
-              <a href="mailto:info@appmap.io" className={primaryBtn}>
-                Get Team
+              <p className="mb-3 text-sm leading-relaxed text-[#c6bfdf]">
+                Stripe lists Team as AppMap Pro. Checkout starts at 5 seats. Adjust the quantity
+                before paying, or select 1 for yourself.
+              </p>
+              <a href="https://buy.stripe.com/14k3dBewneFS4lW8ww" className={primaryBtn}>
+                Subscribe monthly · $15 per seat
               </a>
+              <a href="https://buy.stripe.com/00g5lJ5ZRbtGdWw6op" className="mt-3 block rounded-lg border border-[#a99fc7] px-3 py-2.5 text-center text-sm font-semibold text-white hover:border-white">
+                Subscribe annually · $144 per seat
+              </a>
+              <p className="mt-2 text-center text-sm text-[#c6bfdf]">Save 20% with annual billing.</p>
             </div>
 
             {/* Enterprise */}
