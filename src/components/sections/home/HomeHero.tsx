@@ -7,7 +7,7 @@ const copy = {
     eyebrow: "Independent runtime verification",
     headline: (
       <>
-        AI writes <span className="underline decoration-2 underline-offset-4">code</span> faster{" "}
+        AI writes <span className="underline decoration-2 underline-offset-4">code</span> faster
       </>
     ),
     secondLine: (
@@ -35,7 +35,7 @@ export function HomeHero() {
             {copy.eyebrow}
           </div>
           <h1 className="mt-2.5 text-[28px] font-extrabold leading-[1.08] tracking-[-0.9px] sm:mt-3.5 sm:text-[44px] sm:tracking-[-1.5px] lg:text-[42px]">
-            <span className="block text-[#f2effb]">{copy.headline}</span>
+            <span className="block text-[#f2effb]">{copy.headline}</span>{" "}
             {"secondLine" in copy && (
               <span className="mt-[0.18em] block text-[#ff07aa]">{copy.secondLine}</span>
             )}
