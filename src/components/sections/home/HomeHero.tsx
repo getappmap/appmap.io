@@ -46,9 +46,7 @@ export function HomeHero() {
           </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-6">
               <Link
-                to="/"
-                search={{ hero: "B" }}
-                hash="tenant-isolation"
+                to="/use-cases/security"
                 className={`rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110 ${focusRing}`}
               >
                 See the security example

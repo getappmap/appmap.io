@@ -126,6 +126,7 @@ function legacyRedirectLocation(pathname: string): string | undefined {
   if (path === "/product" || path.startsWith("/product/")) return "/how-it-works";
   // Old home-page aliases and retired sections.
   if (path === "/products" || path.startsWith("/products/")) return "/";
+  if (["/use-cases/security","/use-cases/regression-testing","/use-cases/financial-services"].includes(path)) return undefined;
   if (path === "/use-cases" || path.startsWith("/use-cases/")) return "/how-it-works";
   if (path === "/resources" || path.startsWith("/resources/")) return "/";
   return undefined;

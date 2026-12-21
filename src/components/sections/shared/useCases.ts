@@ -1,0 +1,48 @@
+export const cases = [
+  {
+    anchor: "tenant-isolation",
+    path: "/use-cases/security",
+    category: "Security",
+    headline: "The records are private. The count leaks another customer’s activity.",
+    description: "Check whether a list and its total enforce the same account boundary.",
+    problem: "The list query filters by account and task. The count query filters only by task. One customer sees five records and a total of six. The extra record belongs to another customer.",
+    review: "Compare the filters on both queries. The corrected count applies the same account boundary as the list and returns five.",
+    task: "Use two synthetic accounts with a shared task. Compare the account filters on the list and count queries. Check whether adding a record to one account changes the total shown to the other.",
+    body: "Keep one customer's information out of another customer's results.",
+    img: "/assets/examples/workflow-tenant-count-before-after.svg",
+    alt: "Customer count isolation: before, the total includes another customer's activity; after, records and total match the right customer.",
+    before:
+      "The list shows one customer's records, but the total includes another customer's activity.",
+    after: "Both the records and the total are limited to the right customer.",
+  },
+  {
+    path: "/use-cases/regression-testing",
+    category: "Regression testing",
+    headline: "An account update breaks a confirmation link already in the customer’s inbox.",
+    description: "Trace a token across two requests to find out why an emailed confirmation link stops working.",
+    problem: "An administrator saves the same pending email address. The save succeeds, but it generates a new token. When the customer clicks the original link, the application cannot find the old token.",
+    review: "Follow the token from the admin save to the confirmation request. With the fix, saving an unchanged address leaves the token intact and the original link works.",
+    task: "Use a synthetic account with a pending email change. Save the same address again as an administrator, then follow the original confirmation link locally. Compare token generation, storage and lookup without displaying token values or sending real emails.",
+    body: "Catch side effects that break the next step for your customer.",
+    img: "/assets/examples/commerce-confirmation-before-after.svg",
+    alt: "Account confirmation: before, an admin save invalidates the emailed link; after, the token and link are preserved.",
+    before:
+      "An admin saves an account. The confirmation link already emailed to the customer stops working.",
+    after: "The save preserves the confirmation token. The customer's link still works.",
+  },
+  {
+    path: "/use-cases/financial-services",
+    category: "Financial services",
+    headline: "One missing installment creates a €50 overpayment that never happened.",
+    description: "See how a loan charge-off can produce a false balance when the repayment schedule drops a same-day installment.",
+    problem: "The charge-off processor reads three eligible installments. A fourth installment due that day never reaches the schedule update. The resulting balance shows a €50 overpayment.",
+    review: "Compare the installments passed to the schedule updater. With all four included, the false overpayment disappears.",
+    task: "Use a synthetic loan with an installment due on the charge-off date. Compare the eligible installments, the schedule update and the resulting balance. Identify any omitted installment and quantify its effect.",
+    body: "Find broken financial logic while you're reviewing the change.",
+    img: "/assets/examples/lending-chargeoff-before-after.svg",
+    alt: "Loan calculation: before, a missing installment creates €50 in false overpayment; after, all installments are counted and overpayment is zero.",
+    before: "A missing installment makes a loan show €50 in false overpayment.",
+    after: "All installments are counted. The false overpayment disappears.",
+  },
+] as const;
+

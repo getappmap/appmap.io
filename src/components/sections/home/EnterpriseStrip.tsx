@@ -1,5 +1,3 @@
-import { InteractionWebPanel } from "@/components/sections/enterprise/RuntimeBehaviorAnalysis";
-
 const DEFAULT_HEADING = "Accelerate review and acceptance of AI code changes";
 const DEFAULT_BODY =
   "AppMap runs locally in development and in your own pull request workflows and CI, across large codebases and many teams. AppMap does not host your traces. Reviewers, coding agents, and compliance teams see the same record of what each change did, so organizations can accept changes faster.";
@@ -18,23 +16,6 @@ export function EnterpriseStrip({
           {heading}
         </h2>
         <p className="mt-4 max-w-[760px] text-[16px] leading-relaxed text-[#a99fc7]">{body}</p>
-        <a
-          href="/enterprise#runtime-behavior-analysis"
-          // Duplicate of the text link below: a mouse shortcut only, so keyboard
-          // and screen-reader users meet one link instead of two.
-          aria-hidden="true"
-          tabIndex={-1}
-          className="mt-8 block cursor-pointer"
-        >
-          <InteractionWebPanel />
-        </a>
-
-        <p className="mt-6 text-[15px] text-[#a99fc7]">
-          <a href="/enterprise" className="text-[#ff07aa] hover:underline">
-            See the full runtime behavior analysis, with the standards it maps to &rarr;
-          </a>
-        </p>
-
         <div className="mt-8 flex flex-wrap gap-3.5">
           <a
             href="/enterprise"

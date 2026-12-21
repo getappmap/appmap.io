@@ -1,43 +1,23 @@
 import { Link } from "@tanstack/react-router";
 import { AnalyzeVideo } from "@/components/sections/shared/AnalyzeVideo";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { cases } from "./useCases";
 
-const BENEFITS = [
-  {
-    anchor: "tenant-isolation",
-    title: "Protect customer data",
-    body: "Keep one customer's information out of another customer's results.",
-    img: "/assets/examples/workflow-tenant-count-before-after.svg",
-    alt: "Customer count isolation: before, the total includes another customer's activity; after, records and total match the right customer.",
-    before:
-      "The list shows one customer's records, but the total includes another customer's activity.",
-    after: "Both the records and the total are limited to the right customer.",
-  },
-  {
-    title: "Keep workflows working",
-    body: "Catch side effects that break the next step for your customer.",
-    img: "/assets/examples/commerce-confirmation-before-after.svg",
-    alt: "Account confirmation: before, an admin save invalidates the emailed link; after, the token and link are preserved.",
-    before:
-      "An admin saves an account. The confirmation link already emailed to the customer stops working.",
-    after: "The save preserves the confirmation token. The customer's link still works.",
-  },
-  {
-    title: "Stop testing in production on your customers",
-    body: "Find broken financial logic while you're reviewing the change.",
-    img: "/assets/examples/lending-chargeoff-before-after.svg",
-    alt: "Loan calculation: before, a missing installment creates €50 in false overpayment; after, all installments are counted and overpayment is zero.",
-    before: "A missing installment makes a loan show €50 in false overpayment.",
-    after: "All installments are counted. The false overpayment disappears.",
-  },
-];
+export function UseCaseLinks() {
+  return (
+    <nav aria-label="Runtime review examples" className="mx-auto max-w-[1120px] scroll-mt-20">
+      <h2 className="text-2xl font-bold text-am-ink">See what AI code reviews can miss.</h2>
+      <div className="mt-5 grid gap-4 md:grid-cols-3">
+        {cases.map((item) => (
+          <a key={item.path} href={item.path} id={"anchor" in item ? item.anchor : undefined}
+            className="scroll-mt-24 border-t border-am-line py-4 text-am-ink hover:text-am-brand">
+            <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-am-brand">{item.category} →</span>
+            <span className="text-lg font-semibold">{item.headline}</span>
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
+}
 
 const ADDS = [
   "Your agent sees what actually ran: the requests, internal calls, and database queries behind a change.",
@@ -88,71 +68,7 @@ export function BeforeMerge({ withIllustrations = false }: { withIllustrations?:
           </div>
         )}
 
-        <div className="mt-10 grid gap-6">
-          {BENEFITS.map((b) => (
-            <article
-              key={b.title}
-              id={b.anchor}
-              className="scroll-mt-20 grid min-w-0 items-center gap-6 rounded-lg border border-am-line bg-am-card p-5 sm:p-6 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)]"
-            >
-              <div>
-                <h3 className="text-[21px] font-bold leading-snug text-am-ink">{b.title}</h3>
-                <p className="mt-3 text-[15px] leading-[1.6] text-am-muted">{b.body}</p>
-                <dl className="mt-5 space-y-4 text-[14px] leading-[1.6]">
-                  <div>
-                    <dt className="font-bold text-am-ink">Before</dt>
-                    <dd className="mt-1 text-am-muted">{b.before}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-bold text-am-brand">After</dt>
-                    <dd className="mt-1 text-am-muted">{b.after}</dd>
-                  </div>
-                </dl>
-              </div>
-              <figure className="min-w-0">
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      aria-label={`Enlarge full diagram: ${b.title}`}
-                      className="group block h-auto w-full overflow-hidden whitespace-normal rounded-lg border border-am-line bg-am-bg p-0 text-am-ink hover:bg-am-bg hover:text-am-ink focus-visible:ring-am-brand"
-                    >
-                      <img
-                        src={b.img}
-                        alt={b.alt}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-auto w-full object-contain"
-                      />
-                      <span className="flex items-center justify-between border-t border-am-line px-4 py-2 text-[13px] group-hover:text-am-brand">
-                        <span>Enlarge full diagram</span>
-                        <span aria-hidden="true">&#8599;</span>
-                      </span>
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent className="flex max-h-[92vh] w-[calc(100vw-2rem)] max-w-[1220px] flex-col gap-0 overflow-hidden rounded-lg border-am-line bg-am-bg2 p-0 text-am-ink [&>button]:text-am-ink [&>button]:focus:ring-am-brand">
-                    <div className="border-b border-am-line py-4 pl-5 pr-14">
-                      <DialogTitle className="text-[17px] font-bold leading-snug">
-                        {b.title}
-                      </DialogTitle>
-                      <DialogDescription className="sr-only">
-                        {b.before} {b.after}
-                      </DialogDescription>
-                    </div>
-                    <div className="max-h-[75vh] overflow-auto p-3 sm:p-5">
-                      <img
-                        src={b.img}
-                        alt={b.alt}
-                        className="mx-auto h-auto w-full min-w-[900px] object-contain"
-                      />
-                    </div>
-                  </DialogContent>
-                </Dialog>
-              </figure>
-            </article>
-          ))}
-        </div>
-
+        <div className="mt-10"><UseCaseLinks /></div>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             to="/get-appmap"

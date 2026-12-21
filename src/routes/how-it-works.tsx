@@ -1,3 +1,4 @@
+import { InteractionWebPanel } from "@/components/sections/enterprise/RuntimeBehaviorAnalysis";
 import { HowItWorksReveal } from "@/components/sections/home/HowItWorksReveal";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LanguageCoverage } from "@/components/common/LanguageCoverage";
@@ -292,6 +293,36 @@ function HowItWorksPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="px-6 py-16">
+          <div className="mx-auto max-w-[1120px]">
+            <h2 className="max-w-4xl text-[28px] font-extrabold leading-tight text-am-ink sm:text-[34px]">
+              The risk in AI-generated code is in the interactions.
+            </h2>
+            <p className="mt-4 max-w-[820px] text-[17px] leading-relaxed text-am-muted">
+              <strong className="text-am-ink">AI can change a few lines of code and alter the behavior of an entire application.</strong>{" "}
+              AppMap traces those interactions so your team can see what changed across components,
+              services and databases before approving the code.
+            </p>
+        <a
+          href="/enterprise#runtime-behavior-analysis"
+          // Duplicate of the text link below: a mouse shortcut only, so keyboard
+          // and screen-reader users meet one link instead of two.
+          aria-hidden="true"
+          tabIndex={-1}
+          className="mt-8 block cursor-pointer"
+        >
+          <InteractionWebPanel />
+        </a>
+
+        <p className="mt-6 text-[15px] text-[#a99fc7]">
+          <a href="/enterprise#runtime-behavior-analysis" className="text-[#ff07aa] hover:underline">
+            See the full runtime behavior analysis, with the standards it maps to &rarr;
+          </a>
+        </p>
+
           </div>
         </section>
 

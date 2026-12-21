@@ -4,7 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { HomeHero } from "@/components/sections/home/HomeHero";
 import { BranchingWorkflow } from "@/components/sections/home/BranchingWorkflow";
 import { ReviewLoop } from "@/components/sections/home/ReviewLoop";
-import { BeforeMerge } from "@/components/sections/shared/BeforeMerge";
+import { UseCaseLinks } from "@/components/sections/shared/BeforeMerge";
 
 import { ReviewWhatAIDid } from "@/components/sections/home/ReviewWhatAIDid";
 import { BehavioralReview } from "@/components/sections/home/BehavioralReview";
@@ -147,7 +147,7 @@ function Index() {
           heading="Focus human review on the changes that matter."
           body="Your team decides what ships. AppMap uses tracing to show what changed since the last release. Your agent can point you to the exact query that now includes another customer’s data, even when the list on screen looks right."
         />
-        <BeforeMerge />
+        <div id="before-merge" className="px-6 py-10"><UseCaseLinks /></div>
         <Reviews />
         <ReviewLoop />
         <ReviewWhatAIDid />

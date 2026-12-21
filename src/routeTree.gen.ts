@@ -20,6 +20,9 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as UseCasesSecurityRouteImport } from './routes/use-cases.security'
+import { Route as UseCasesRegressionTestingRouteImport } from './routes/use-cases.regression-testing'
+import { Route as UseCasesFinancialServicesRouteImport } from './routes/use-cases.financial-services'
 import { Route as GoldTracesRouteImport } from './routes/gold-traces'
 import { Route as GetAppmapRouteImport } from './routes/get-appmap'
 import { Route as ExamplesRouteImport } from './routes/examples'
@@ -98,6 +101,21 @@ const PlatformRoute = PlatformRouteImport.update({
 const HowItWorksRoute = HowItWorksRouteImport.update({
   id: '/how-it-works',
   path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UseCasesSecurityRoute = UseCasesSecurityRouteImport.update({
+  id: '/use-cases/security',
+  path: '/use-cases/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UseCasesRegressionTestingRoute = UseCasesRegressionTestingRouteImport.update({
+  id: '/use-cases/regression-testing',
+  path: '/use-cases/regression-testing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UseCasesFinancialServicesRoute = UseCasesFinancialServicesRouteImport.update({
+  id: '/use-cases/financial-services',
+  path: '/use-cases/financial-services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GoldTracesRoute = GoldTracesRouteImport.update({
@@ -240,6 +258,9 @@ export interface FileRoutesByFullPath {
   '/get-appmap': typeof GetAppmapRoute
   '/gold-traces': typeof GoldTracesRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/use-cases/security': typeof UseCasesSecurityRoute
+  '/use-cases/regression-testing': typeof UseCasesRegressionTestingRoute
+  '/use-cases/financial-services': typeof UseCasesFinancialServicesRoute
   '/platform': typeof PlatformRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -276,6 +297,9 @@ export interface FileRoutesByTo {
   '/get-appmap': typeof GetAppmapRoute
   '/gold-traces': typeof GoldTracesRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/use-cases/security': typeof UseCasesSecurityRoute
+  '/use-cases/regression-testing': typeof UseCasesRegressionTestingRoute
+  '/use-cases/financial-services': typeof UseCasesFinancialServicesRoute
   '/platform': typeof PlatformRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -314,6 +338,9 @@ export interface FileRoutesById {
   '/get-appmap': typeof GetAppmapRoute
   '/gold-traces': typeof GoldTracesRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/use-cases/security': typeof UseCasesSecurityRoute
+  '/use-cases/regression-testing': typeof UseCasesRegressionTestingRoute
+  '/use-cases/financial-services': typeof UseCasesFinancialServicesRoute
   '/platform': typeof PlatformRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -353,6 +380,9 @@ export interface FileRouteTypes {
     | '/get-appmap'
     | '/gold-traces'
     | '/how-it-works'
+    | '/use-cases/security'
+    | '/use-cases/regression-testing'
+    | '/use-cases/financial-services'
     | '/platform'
     | '/pricing'
     | '/privacy'
@@ -389,6 +419,9 @@ export interface FileRouteTypes {
     | '/get-appmap'
     | '/gold-traces'
     | '/how-it-works'
+    | '/use-cases/security'
+    | '/use-cases/regression-testing'
+    | '/use-cases/financial-services'
     | '/platform'
     | '/pricing'
     | '/privacy'
@@ -426,6 +459,9 @@ export interface FileRouteTypes {
     | '/get-appmap'
     | '/gold-traces'
     | '/how-it-works'
+    | '/use-cases/security'
+    | '/use-cases/regression-testing'
+    | '/use-cases/financial-services'
     | '/platform'
     | '/pricing'
     | '/privacy'
@@ -464,6 +500,9 @@ export interface RootRouteChildren {
   GetAppmapRoute: typeof GetAppmapRoute
   GoldTracesRoute: typeof GoldTracesRoute
   HowItWorksRoute: typeof HowItWorksRoute
+  UseCasesSecurityRoute: typeof UseCasesSecurityRoute
+  UseCasesRegressionTestingRoute: typeof UseCasesRegressionTestingRoute
+  UseCasesFinancialServicesRoute: typeof UseCasesFinancialServicesRoute
   PlatformRoute: typeof PlatformRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -563,6 +602,27 @@ declare module '@tanstack/react-router' {
       path: '/how-it-works'
       fullPath: '/how-it-works'
       preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/use-cases/security': {
+      id: '/use-cases/security'
+      path: '/use-cases/security'
+      fullPath: '/use-cases/security'
+      preLoaderRoute: typeof UseCasesSecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/use-cases/regression-testing': {
+      id: '/use-cases/regression-testing'
+      path: '/use-cases/regression-testing'
+      fullPath: '/use-cases/regression-testing'
+      preLoaderRoute: typeof UseCasesRegressionTestingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/use-cases/financial-services': {
+      id: '/use-cases/financial-services'
+      path: '/use-cases/financial-services'
+      fullPath: '/use-cases/financial-services'
+      preLoaderRoute: typeof UseCasesFinancialServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gold-traces': {
@@ -764,6 +824,9 @@ const rootRouteChildren: RootRouteChildren = {
   GetAppmapRoute: GetAppmapRoute,
   GoldTracesRoute: GoldTracesRoute,
   HowItWorksRoute: HowItWorksRoute,
+  UseCasesSecurityRoute: UseCasesSecurityRoute,
+  UseCasesRegressionTestingRoute: UseCasesRegressionTestingRoute,
+  UseCasesFinancialServicesRoute: UseCasesFinancialServicesRoute,
   PlatformRoute: PlatformRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
