@@ -1,3 +1,5 @@
+import { HeroBehaviorComparison } from "./HeroBehaviorComparison";
+
 const DEFAULT_HEADING = "Accelerate review and acceptance of AI code changes";
 const DEFAULT_BODY =
   "AppMap runs locally in development and in your own pull request workflows and CI, across large codebases and many teams. AppMap does not host your traces. Reviewers, coding agents, and compliance teams see the same record of what each change did, so organizations can accept changes faster.";
@@ -16,6 +18,9 @@ export function EnterpriseStrip({
           {heading}
         </h2>
         <p className="mt-4 max-w-[760px] text-[16px] leading-relaxed text-[#a99fc7]">{body}</p>
+        <div className="mt-8">
+          <HeroBehaviorComparison />
+        </div>
         <div className="mt-8 flex flex-wrap gap-3.5">
           <a
             href="/enterprise"

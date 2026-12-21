@@ -2,7 +2,6 @@ import { BranchingWorkflow } from "@/components/sections/home/BranchingWorkflow"
 import { Link } from "@tanstack/react-router";
 import { SKILLS_REPO_URL } from "@/components/common/AgentSetupPrompt";
 import { JETBRAINS_INSTALL_URL, VSCODE_INSTALL_URL } from "@/components/layout/Header";
-import { HeroBehaviorComparison } from "./HeroBehaviorComparison";
 
 const copy = {
     eyebrow: "Independent runtime verification",
@@ -79,9 +78,6 @@ export function HomeHero() {
 
         <div className="order-2 min-w-0 lg:order-none">
           <BranchingWorkflow />
-          <div className="mt-8">
-            <HeroBehaviorComparison />
-          </div>
         </div>
       </div>
     </section>

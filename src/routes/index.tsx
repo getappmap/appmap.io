@@ -137,7 +137,7 @@ function Index() {
         </section>
         <EnterpriseStrip
           heading="Focus human review on the changes that matter."
-          body="Your team decides what ships. AppMap uses tracing to show what changed since the last release. Your agent can point you to the exact query that now includes another customer’s data, even when the list on screen looks right."
+          body="The save reported success, but it deleted two existing sections. AppMap traces show which database calls caused the loss. After the fix, the application rejects the invalid request and preserves both sections."
         />
         <div id="before-merge" className="px-6 py-10"><UseCaseLinks /></div>
         <Reviews />
