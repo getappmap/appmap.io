@@ -17,7 +17,7 @@ const pilotSteps = [
 
 const title = "AppMap Enterprise | Independent verification for AI-generated code";
 const description =
-  "Give developers an independent record of application behavior and a consistent way to verify changes across coding agents before merge.";
+  "Verify reported bugs and AI-generated fixes with runtime recordings across teams and coding agents, including in air-gapped environments.";
 
 export const Route = createFileRoute("/enterprise")({
   head: () => ({
@@ -73,20 +73,19 @@ function EnterprisePageInner() {
                   Enterprise
                 </div>
                 <h1 className="mt-4 max-w-4xl text-[32px] font-extrabold leading-[1.1] tracking-[-1px] text-[#f2effb] sm:text-[40px]">
-                  AI finds bugs and writes fixes faster than your developers can review them.
+                  AI finds more bugs. AI writes more fixes. Who verifies them all?
                 </h1>
                 <p className="mt-5 max-w-[760px] text-[19px] leading-[1.6] text-[#a99fc7]">
-                  Human review has become the bottleneck.
+                  Human review is now the bottleneck. Your developers face more findings, fixes and pull requests than they can check.
                 </p>
                 <p className="mt-4 max-w-[820px] text-[17px] leading-relaxed text-am-muted">
-                  <strong className="text-am-ink">AppMap focuses developer attention on the changes that matter most.</strong>{" "}
-                  Independent runtime tracing reveals how AI-generated fixes affect application behavior across components, services and databases.
+                  <strong className="text-am-ink">AppMap independently records how your application behaves</strong> across components, services and databases. Your coding agents use that record to check whether a reported bug occurs in the scenario they run and whether the fix works.
                 </p>
                 <p className="mt-4 max-w-[820px] text-[17px] leading-relaxed text-am-muted">
-                  Your coding agents investigate the differences. Your developers get a visual report showing what needs their attention and why.
+                  Your developers get a visual report of what needs their attention and why.
                 </p>
                 <p className="mt-4 font-bold text-am-ink">
-                  One standard of verification across every coding agent, repository and development team.
+                  One standard of verification across every coding agent, repository and team. AppMap runs in your environment, including air-gapped networks.
                 </p>
               </div>
             </div>
@@ -120,8 +119,7 @@ function EnterprisePageInner() {
               what changed instead of reconstructing how the last release worked.
             </p>
             <p className="mt-4 max-w-[820px] text-[17px] leading-relaxed text-[#f2effb]">
-              In AppMap’s internal benchmark on a private Java application, agents using runtime
-              traces fixed the same bugs at about 71% lower cost than agents using source code alone.
+              In AppMap’s two-defect study, Haiku with runtime traces cost about 70% less than Sonnet with source code alone. Both achieved a 100% verified fix rate.
             </p>
             <p className="mt-4 max-w-[820px] text-[17px] leading-relaxed text-[#f2effb]">
               A separate benchmark tested 12 bugs in a synthetic Java application with 480,000

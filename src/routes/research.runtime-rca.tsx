@@ -71,6 +71,13 @@ function PaperViewer() {
           .
         </p>
 
+        <section className="mt-6 max-w-[720px] space-y-3 text-[#ddd7f2]">
+          <h2 className="text-xl font-semibold">Study summary</h2>
+          <p>How much can a coding agent learn in three tool calls? The study compares agents working from source code alone with agents that can also inspect a recording of the failing workflow.</p>
+          <p>In the two-defect experiment, agents identified the root cause in 100% of runs with traces and 28% with source alone under the three-call limit. A separate comparison of fixes found that Haiku with traces cost about 70% less than Sonnet with source alone. Both configurations achieved a 100% verified fix rate on those two defects.</p>
+          <a className="inline-block text-[#ff78bf] underline" href="/benchmarks">Read the methodology and results for the broader 11-defect study →</a>
+        </section>
+
         <div
           className="mt-10 select-none space-y-6"
           onContextMenu={(e) => e.preventDefault()}

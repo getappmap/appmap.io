@@ -3,7 +3,7 @@ export function BenchmarkStrip() {
     <section className="border-b border-[#2c2353] bg-[#0d0a1a] px-6 py-20">
       <div className="mx-auto max-w-[1120px]">
         <h2 className="max-w-[820px] text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-          About 71% lower bug-fixing cost in AppMap’s benchmark
+          About 70% lower bug-fixing cost in AppMap’s benchmark
         </h2>
         <p className="mt-4 max-w-[720px] text-[16px] leading-relaxed text-[#a99fc7]">
           Agents with access to recorded traces and agents using source code alone both

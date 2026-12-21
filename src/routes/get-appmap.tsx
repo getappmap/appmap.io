@@ -68,6 +68,7 @@ function GetAppMapPage() {
             <h1 className="mt-4 text-[40px] font-extrabold leading-[1.05] tracking-[-1.5px] text-[#f2effb] sm:text-[54px]">
               Start with AppMap Analyze.
             </h1>
+            <p className="mt-3 text-sm text-[#c6bfdf]">Community is free for personal, noncommercial use. <a href="/pricing#pro" className="underline underline-offset-4">Pro for work is $15 per developer per month.</a></p>
             <p className="mt-5 max-w-[780px] text-[18px] leading-[1.7] text-[#a99fc7]">
               Open your project in your coding agent. Paste the prompt below to trace one workflow and see what needs attention. No saved baseline required.
             </p>

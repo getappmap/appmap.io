@@ -18,8 +18,7 @@ const copy = {
     ),
     body: (
       <>
-        <strong className="font-bold text-[#f2effb]">AppMap recordings</strong> independently capture how your application behaves in your own environment. Review one change with fresh before-and-after recordings. No saved baseline required. For repeat reviews,{" "}
-        <strong className="font-bold text-[#f2effb]">AppMap’s Gold Traces</strong> let your team reuse approved, sanitized recordings in Git. Your agent compares behavior and shows you where to focus your review.
+        <strong className="font-bold text-[#f2effb]">AppMap recordings</strong> independently capture how your application behaves before and after a change. Your agent compares the recordings and shows you security risks and unexpected behavior in a visual report. No saved baseline required.
       </>
     ),
 } as const;
@@ -66,6 +65,7 @@ export function HomeHero() {
                 Book a demo
               </Link>
             </div>
+            <p className="mt-3 text-sm text-[#c6bfdf]">Community is free for personal, noncommercial use. <a href="/pricing#pro" className="underline underline-offset-4">Pro for work is $15 per developer per month.</a></p>
         </div>
 
         <div className="order-2 min-w-0 lg:order-none">

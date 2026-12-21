@@ -26,9 +26,9 @@ export function caseHead(index: number) {
 export function UseCasePage({ index }: { index: number }) {
   const b = cases[index];
   const prompt = [
-    "Use AppMap to review this change against the approved Gold Traces. Start at https://appmap.io/docs/reference/gold-traces#installing-the-skills.",
+    "Use AppMap to review this change using fresh before-and-after recordings. Start at https://appmap.io/docs/reference/gold-traces#installing-the-skills.",
     b.task,
-    "Work locally with synthetic data. Use appmap-gold-traces to identify the baseline and appmap-review to compare the same scenario on both revisions. If no baseline exists, record the base revision separately. Preserve my work and do not commit changes.",
+    "Work locally with synthetic data. Check integration coverage and add or extend a test if needed. Record the same scenario on the base and proposed revisions. Compare both recordings with appmap-review. Preserve my work and do not commit changes.",
     "Use appmap-diagram to show the call or query that changed and explain its impact. State what the traces do not cover. If you cannot run the scenario, tell me what is missing."
   ].join(" ");
   return (
@@ -88,7 +88,7 @@ export function UseCasePage({ index }: { index: number }) {
         </div>
         <section id="try" className="mt-14 scroll-mt-24 border-t border-am-line pt-10">
           <h2 className="text-2xl font-bold">Check your own application</h2>
-          <p className="my-4 max-w-3xl text-am-muted">Ask your agent to compare a fresh trace with a Gold Trace of the same workflow. {b.task}</p>
+          <p className="my-4 max-w-3xl text-am-muted">Ask your agent to record the same workflow before and after the change and compare the two recordings. {b.task}</p>
           <CopyablePrompt label="Paste this into your coding agent" buttonLabel="Copy review prompt" prompt={prompt} rows={6} />
           <div className="mt-6 flex flex-wrap gap-6 font-semibold text-am-brand">
             <a href="/get-appmap">Set up AppMap →</a>

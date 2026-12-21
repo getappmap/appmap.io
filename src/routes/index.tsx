@@ -4,12 +4,12 @@ import { Header } from "@/components/layout/Header";
 import { HomeHero } from "@/components/sections/home/HomeHero";
 import { UseCaseLinks } from "@/components/sections/shared/BeforeMerge";
 
-import { Reviews } from "@/components/sections/home/Reviews";
+
 import { EnterpriseStrip } from "@/components/sections/home/EnterpriseStrip";
 
 const title = "AppMap | Independent Runtime Verification for AI-Generated Code";
 const description =
-  "Compare recorded behavior across releases. See which changes need human review with AppMap diagrams of the calls and queries behind each finding.";
+  "Review AI-generated code with before-and-after runtime recordings. See security risks and unexpected behavior in a visual report before you merge.";
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { hero?: "A" | "B" } =>
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:image:alt",
         content:
-          "Code changes outrun our understanding. See how every change behaves before it merges.",
+          "AppMap runtime verification for AI-generated code",
       },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/")({
       {
         name: "twitter:image:alt",
         content:
-          "Code changes outrun our understanding. See how every change behaves before it merges.",
+          "AppMap runtime verification for AI-generated code",
       },
     ],
     links: [{ rel: "canonical", href: "https://appmap.io/" }],
@@ -59,15 +59,15 @@ export const Route = createFileRoute("/")({
               name: "Community",
               price: "0",
               priceCurrency: "USD",
-              description: "Free for eligible users. See the pricing page for eligibility.",
+              description: "Free for personal, noncommercial use, including student coursework.",
             },
             {
               "@type": "Offer",
-              name: "Team",
+              name: "Pro",
               price: "15",
               priceCurrency: "USD",
               description:
-                "Priority support at $15 per developer per month. See the pricing page for eligibility. Same core product as Community, with no feature gates.",
+                "Professional use and priority support for $15 per developer per month. Buy one seat or many.",
             },
             {
               "@type": "Offer",
@@ -103,7 +103,7 @@ function Index() {
         <HomeHero />
         <EnterpriseStrip
           heading="Focus human review on the changes that matter."
-          body="AppMap uses tracing to show how behavior has changed since the last release. Here, a save reported success even though it deleted two existing sections. After the fix, the same request is rejected and both sections stay intact."
+          body="AppMap traces the same request before and after a fix. Here, a save reported success even though it deleted two existing sections. After the fix, the same request is rejected and both sections stay intact."
         />
         <div id="before-merge" className="px-6 py-10"><UseCaseLinks /></div>
         <section className="border-t border-b border-[#2c2353] bg-[#0d0a1a] px-4 py-12 sm:px-6 sm:py-16">
@@ -112,7 +112,7 @@ function Index() {
               Record once. Reuse across pull requests.
             </h2>
             <p className="mt-3 max-w-[760px] text-[15.5px] leading-[1.6] text-[#a99fc7] sm:text-[16.5px]">
-              Save approved, sanitized recordings in Git as Gold Traces. Every agent can reuse the same
+              Save approved, sanitized recordings in Git as AppMap’s Gold Traces. Every agent can reuse the same
               baseline without spending time and tokens recreating it for each pull request.
               AppMap Review compares fresh recordings with that baseline and flags changes
               for your team to review.
@@ -121,8 +121,8 @@ function Index() {
               <h3 className="text-xl font-bold text-[#f2effb]">Better context. Lower AI costs.</h3>
               <dl className="mt-4 grid gap-5 sm:grid-cols-2">
                 <div>
-                  <dt className="text-3xl font-extrabold text-[#ff78bf]">≈71% lower cost</dt>
-                  <dd className="mt-2 text-[#e2def2]">Agents using runtime traces fixed the same bugs at lower cost than agents using source code alone.</dd>
+                  <dt className="text-3xl font-extrabold text-[#ff78bf]">≈70% lower cost</dt>
+                  <dd className="mt-2 text-[#e2def2]">In our two-defect study, Haiku with AppMap traces cost about 70% less than Sonnet with source alone. Both achieved a 100% verified fix rate.</dd>
                 </div>
                 <div>
                   <dt className="text-3xl font-extrabold text-[#ff78bf]">100% vs. 28%</dt>
@@ -140,7 +140,6 @@ function Index() {
             </div>
           </div>
         </section>
-        <Reviews />
         <div className="px-6 py-10 text-center">
           <a href="/how-it-works#features" className="inline-block rounded-lg border border-am-line px-5 py-3 font-semibold text-am-ink hover:border-am-brand">
             Explore AppMap features →
