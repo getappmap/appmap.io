@@ -4,14 +4,12 @@ import { Header } from "@/components/layout/Header";
 import { HomeHero } from "@/components/sections/home/HomeHero";
 import { BranchingWorkflow } from "@/components/sections/home/BranchingWorkflow";
 import { ReviewLoop } from "@/components/sections/home/ReviewLoop";
-import { PainStats } from "@/components/sections/home/PainStats";
 import { BeforeMerge } from "@/components/sections/shared/BeforeMerge";
 
 import { ReviewWhatAIDid } from "@/components/sections/home/ReviewWhatAIDid";
 import { BehavioralReview } from "@/components/sections/home/BehavioralReview";
 import { Reviews } from "@/components/sections/home/Reviews";
 import { ClosingCTA } from "@/components/sections/home/ClosingCTA";
-import { BenchmarkStrip } from "@/components/sections/home/BenchmarkStrip";
 import { EnterpriseStrip } from "@/components/sections/home/EnterpriseStrip";
 
 const title = "AppMap | Independent Runtime Verification for AI-Generated Code";
@@ -119,21 +117,40 @@ function Index() {
               AppMap Review compares fresh recordings with that baseline and flags changes
               for your team to review.
             </p>
+            <div className="mt-6 rounded-2xl border border-[#383054] bg-[#191431] p-5 sm:p-6">
+              <h3 className="text-xl font-bold text-[#f2effb]">Better context. Lower AI costs.</h3>
+              <dl className="mt-4 grid gap-5 sm:grid-cols-2">
+                <div>
+                  <dt className="text-3xl font-extrabold text-[#ff78bf]">≈71% lower cost</dt>
+                  <dd className="mt-2 text-[#e2def2]">Agents using runtime traces fixed the same bugs at lower cost than agents using source code alone.</dd>
+                </div>
+                <div>
+                  <dt className="text-3xl font-extrabold text-[#ff78bf]">100% vs. 28%</dt>
+                  <dd className="mt-2 text-[#e2def2]">Root-cause accuracy with traces versus source alone under a three-tool-call limit.</dd>
+                </div>
+              </dl>
+              <p className="mt-4 text-sm leading-relaxed text-[#bbb2d4]">
+                AppMap’s internal benchmark measured debugging costs. Savings from baseline reuse were not measured separately.
+                The accuracy test covered two problems across 256 runs.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-[#ff93ce]">
+                <a className="hover:underline" href="/benchmarks">Explore the AppMap benchmark →</a>
+                <a className="hover:underline" href="/research/runtime-rca">Review the methodology →</a>
+              </div>
+            </div>
             <div className="mt-6">
               <BranchingWorkflow />
             </div>
           </div>
         </section>
-        <PainStats />
         <EnterpriseStrip
           heading="Focus human review on the changes that matter."
-          body="AppMap compares recorded application behavior against Gold Traces from previous releases. AI investigates the differences and uses diagrams to show developers what changed, why it matters and where human judgment is needed. AppMap runs locally or in your own CI workflows. AppMap does not host your traces."
+          body="You shouldn’t have to know which questions to ask. AppMap compares recorded application behavior against Gold Traces from previous releases. AI investigates the differences and uses diagrams to show developers what changed, why it matters and where human judgment is needed. AppMap runs locally or in your own CI workflows. AppMap does not host your traces."
         />
         <BeforeMerge />
         <Reviews />
         <ReviewLoop />
         <ReviewWhatAIDid />
-        <BenchmarkStrip />
         <BehavioralReview />
         <ClosingCTA hero="B" />
       </main>
