@@ -30,13 +30,13 @@ AppMap operates no cloud data plane for traces. Working recordings normally stay
 
 ## Plans and buying
 
-- Community is free for eligible users; see https://appmap.io/pricing for eligibility. It includes the free and open-source AppMap skills, CLI-based recording and review, diagrams, Gold Traces, and local or own-repository CI. An editor extension is optional.
-- Team adds priority support at $15 per developer per month; see https://appmap.io/pricing for eligibility. Community and Team have the same core product with no feature gates.
+- Community is free for personal, noncommercial use only; see https://appmap.io/pricing for eligibility. It includes the free and open-source AppMap skills, CLI-based recording and review, diagrams, Gold Traces, and local or own-repository CI. An editor extension is optional.
+- Pro covers professional and commercial use at $15/month/dev or $144/year/dev and includes priority support.
 - Enterprise is required for centrally managed deployment in your environment. It supports organizational rollout and configuration, internal distribution, offline installation and activation support, organization-managed IDE usage telemetry to a configured Splunk endpoint, supported CI enforcement, customization, training, and an agreed SLA.
 - Basic telemetry controls are not paid-only. Using a hosted coding agent is an execution-location choice and does not by itself require Enterprise.
 - Contact AppMap to agree the covered developer count and deployment scope before purchase. Model and execution costs depend on the customer's chosen agent and environment; benchmark results are not a guaranteed bill.
 - [Skills license (MIT)](https://github.com/getappmap/skills/blob/main/LICENSE)
-- [Pricing](https://appmap.io/pricing): Compare Community, Team, and Enterprise.
+- [Pricing](https://appmap.io/pricing): Compare Community, Pro, and Enterprise.
 - [Account and subscriptions](https://getappmap.com/): Sign in to access existing account and subscription settings.
 - [Subscription guide](https://appmap.io/docs/reference/subscriptions.html): Official instructions for subscribing and managing billing.
 - [Security FAQ](https://appmap.io/security-faq) and [Architecture](https://appmap.io/architecture): Review data handling and deployment before contacting AppMap.
@@ -50,7 +50,7 @@ AppMap operates no cloud data plane for traces. Working recordings normally stay
 - [Gold Traces](https://appmap.io/gold-traces): Versioned runtime baselines in git.
 - [Architecture](https://appmap.io/architecture): How runtime context flows across execution environments, agents, and repositories.
 - [Benchmarks](https://appmap.io/benchmarks): Root-cause analysis benchmark evidence. Model and execution costs depend on the chosen agent and environment.
-- [Pricing](https://appmap.io/pricing): Community eligibility, Team pricing and support, and Enterprise deployment requirements.
+- [Pricing](https://appmap.io/pricing): Community eligibility, Pro pricing and support, and Enterprise deployment requirements.
 - [Enterprise](https://appmap.io/enterprise): Make code acceptance a shared, repeatable practice, with organizational rollout in your environment and no AppMap cloud for traces.
 - [Security FAQ](https://appmap.io/security-faq): Data handling, storage, and telemetry controls.
 - [Research paper](https://appmap.io/research/runtime-rca): Read the runtime root-cause analysis paper online.
