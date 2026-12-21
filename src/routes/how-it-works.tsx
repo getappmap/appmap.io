@@ -1,3 +1,7 @@
+import { ReviewLoop } from "@/components/sections/home/ReviewLoop";
+import { ReviewWhatAIDid } from "@/components/sections/home/ReviewWhatAIDid";
+import { BehavioralReview } from "@/components/sections/home/BehavioralReview";
+import { ClosingCTA } from "@/components/sections/home/ClosingCTA";
 import { InteractionWebPanel } from "@/components/sections/enterprise/RuntimeBehaviorAnalysis";
 import { HowItWorksReveal } from "@/components/sections/home/HowItWorksReveal";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -543,6 +547,15 @@ function HowItWorksPage() {
           </div>
         </section>
 
+        <section id="features" aria-labelledby="features-title" className="scroll-mt-20 bg-am-bg2">
+          <div className="mx-auto max-w-[1168px] px-6 pt-12">
+            <h2 id="features-title" className="text-4xl font-extrabold tracking-tight text-am-ink sm:text-5xl">Features</h2>
+          </div>
+          <ReviewLoop />
+          <ReviewWhatAIDid />
+          <BehavioralReview />
+        </section>
+
         <BeforeMerge withIllustrations />
 
         <section className="px-6 py-20">
@@ -600,6 +613,7 @@ function HowItWorksPage() {
             </div>
           </div>
         </section>
+        <ClosingCTA />
       </main>
     </div>
   );

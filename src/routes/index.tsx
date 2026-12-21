@@ -3,13 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/layout/Header";
 import { HomeHero } from "@/components/sections/home/HomeHero";
 import { BranchingWorkflow } from "@/components/sections/home/BranchingWorkflow";
-import { ReviewLoop } from "@/components/sections/home/ReviewLoop";
 import { UseCaseLinks } from "@/components/sections/shared/BeforeMerge";
 
-import { ReviewWhatAIDid } from "@/components/sections/home/ReviewWhatAIDid";
-import { BehavioralReview } from "@/components/sections/home/BehavioralReview";
 import { Reviews } from "@/components/sections/home/Reviews";
-import { ClosingCTA } from "@/components/sections/home/ClosingCTA";
 import { EnterpriseStrip } from "@/components/sections/home/EnterpriseStrip";
 
 const title = "AppMap | Independent Runtime Verification for AI-Generated Code";
@@ -149,10 +145,11 @@ function Index() {
         />
         <div id="before-merge" className="px-6 py-10"><UseCaseLinks /></div>
         <Reviews />
-        <ReviewLoop />
-        <ReviewWhatAIDid />
-        <BehavioralReview />
-        <ClosingCTA hero="B" />
+        <div className="px-6 py-10 text-center">
+          <a href="/how-it-works#features" className="inline-block rounded-lg border border-am-line px-5 py-3 font-semibold text-am-ink hover:border-am-brand">
+            Explore AppMap features →
+          </a>
+        </div>
       </main>
     </div>
   );
