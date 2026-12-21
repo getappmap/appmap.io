@@ -1,9 +1,10 @@
+import { AnalyzeVideo } from "@/components/sections/shared/AnalyzeVideo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PaperRequest } from "@/components/sections/benchmarks/PaperRequest";
 
 const title = "AppMap Benchmark: Runtime Evidence on Ambiguous Enterprise Bugs";
 const description =
-  "Real-world issues arrive as symptoms, not pre-solved bugs. In a private multi-module Java testbed with no solution leakage, runtime evidence preserved root-cause accuracy under tight tool-call budgets.";
+  "See how often coding agents found the root cause of a bug with AppMap traces versus source code alone, and watch AppMap Analyze uncover a hidden failure.";
 
 export const Route = createFileRoute("/benchmarks/")({
   head: () => ({
@@ -118,28 +119,53 @@ function BenchmarksIndexPage() {
   return (
     <>
       {/* 1. Hero */}
-      <section className="px-6 pt-20 pb-14" style={{ background: "radial-gradient(900px 460px at 78% -8%, rgba(139,92,246,0.22), transparent), radial-gradient(820px 520px at 12% 115%, rgba(255,7,170,0.20), transparent)" }}>
-        <div className="mx-auto max-w-[1120px]">
-          <SectionLabel>Benchmarks</SectionLabel>
-          <h1 className="mt-4 max-w-4xl text-[40px] font-extrabold leading-[1.05] tracking-[-1.5px] text-[#f2effb] sm:text-[54px]">
-            Real-world issues are not well-defined bugs.
-          </h1>
-          <p className="mt-5 max-w-[760px] text-[19px] leading-[1.6] text-[#a99fc7]">
-            Bug reports arrive as symptoms. Pull requests arrive as diffs. Neither tells you what the running system actually did.
-          </p>
-          <p className="mt-10 max-w-[760px] text-[17px] leading-[1.6] text-[#a99fc7]">
-            Developers and coding agents still have to discover the execution path, affected code, queries, dependencies, and behavioral consequences. So we measured the difference runtime context makes.
-          </p>
-          <p className="mt-4 text-[17px] font-semibold text-[#f2effb]">
-            This study measures the reactive case, root-cause analysis, so the value of runtime evidence can be isolated from patch generation.
-          </p>
-          <a
-            href="#results"
-            onClick={scrollToResults}
-            className="mt-5 inline-block text-[13.5px] text-[#a99fc7] underline underline-offset-4 transition-colors hover:text-[#f2effb]"
-          >
-            See the results
-          </a>
+      <section className="px-6 py-12 lg:py-16" style={{ background: "radial-gradient(900px 460px at 78% -8%, rgba(139,92,246,0.22), transparent), radial-gradient(820px 520px at 12% 115%, rgba(255,7,170,0.20), transparent)" }}>
+        <div className="mx-auto grid max-w-[1120px] items-center gap-9 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <SectionLabel>Benchmarks</SectionLabel>
+            <h1 className="mt-4 text-[36px] font-extrabold leading-[1.08] tracking-[-1.3px] text-[#f2effb] sm:text-[46px]">
+              Can AI find the root cause in three tool calls?
+            </h1>
+            <p className="mt-4 text-[18px] leading-relaxed text-[#c6bfde]">
+              We gave coding agents the same bug reports and source code. Some also got AppMap
+              traces showing what happened when the code ran.
+            </p>
+            <p className="mt-3 text-[16px] leading-relaxed text-[#f2effb]">
+              We scored the diagnosis separately from the fix.
+            </p>
+            <figure className="mt-6">
+              <figcaption className="text-sm font-semibold text-[#f2effb]">
+                Root-cause accuracy with a three-call limit
+              </figcaption>
+              {accuracy.filter(row => row.label === "3 calls").map(row => (
+                <div key={row.label} className="mt-3 grid gap-2.5">
+                  {[
+                    { name: "With AppMap traces", value: row.appmap, color: "#ff58b4" },
+                    { name: "Source code alone", value: row.codeOnly, color: "#aaa0da" },
+                  ].map(bar => (
+                    <div key={bar.name}>
+                      <div className="flex items-baseline justify-between gap-2 text-sm text-[#ddd7f2]">
+                        {bar.name}
+                        <strong className="text-xl" style={{ color: bar.color }}>{bar.value}%</strong>
+                      </div>
+                      <div aria-hidden="true" className="mt-1 h-2 rounded-full bg-[#302747]">
+                        <div className="h-full rounded-full" style={{ width: bar.value + "%", backgroundColor: bar.color }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+              <p className="mt-3 text-xs text-[#b6adcf]">Internal study · Two bugs · 256 runs across all tool-call limits</p>
+            </figure>
+            <a href="#results" onClick={scrollToResults}
+              className="mt-5 inline-block text-sm font-semibold text-[#ff85ca] hover:underline">
+              See the results →
+            </a>
+          </div>
+          <div className="min-w-0">
+            <div className="mb-3"><SectionLabel>Product demo · 1:44</SectionLabel></div>
+            <AnalyzeVideo />
+          </div>
         </div>
       </section>
 
