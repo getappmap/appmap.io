@@ -16,7 +16,12 @@ const copy = {
         it.
       </>
     ),
-    body: "AppMap independently records how your application behaves in your own environment. Sanitize approved AppMap recordings and save them in Git as Gold Traces. Your coding agent checks its work against them. You get a visual report of unexpected changes, security risks and regressions before you merge.",
+    body: (
+      <>
+        <strong className="font-bold text-[#f2effb]">AppMap recordings</strong> independently capture how your application behaves in your own environment.{" "}
+        <strong className="font-bold text-[#f2effb]">AppMap’s Gold Traces</strong> are approved, sanitized recordings saved in Git. Your coding agent checks its work against them. You get a visual report showing where to focus your review before you merge.
+      </>
+    ),
 } as const;
 
 export function HomeHero() {
