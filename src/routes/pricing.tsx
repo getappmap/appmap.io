@@ -71,21 +71,17 @@ function Bullets({ items }: { items: string[] }) {
 }
 
 const community = [
-  "The AppMap skills for your coding agent, free and open source",
-  "CLI-based recording, investigation, and behavioral review",
-  "Interactive diagrams of recorded behavior",
-  "AppMap Gold Traces, versioned with your code",
-  "Local recording and review in CI on your own repositories",
-  "Optional VS Code and JetBrains diagram views",
+  "Start with AppMap Analyze on a personal project",
+  "Record a workflow and inspect a diagram",
+  "Check a single change using before-and-after recordings",
   "Community support",
 ];
 
 const team = [
-  "Everything in Community. Same core product, no feature gates",
-  "Priority help with installation and configuration",
-  "Support for repeatable recording and behavioral review",
-  "Gold Trace and review workflow assistance",
-  "Faster answers from the AppMap team",
+  "Professional use for individual developers and teams",
+  "Priority help setting up AppMap’s Gold Traces",
+  "Reuse approved baselines across pull requests",
+  "Support for integration test coverage and reviews in CI",
 ];
 
 const enterprise = [
@@ -107,11 +103,11 @@ const whenYouNeed = [
 const planFaqs = [
   {
     q: "Can I use the CLI and skills on Community?",
-    a: "Yes. Community includes the AppMap CLI and skills for personal, noncommercial use. An editor extension is not required.",
+    a: "Start with AppMap Analyze for personal, noncommercial use. Pro adds professional use and priority help with Gold Traces and recurring reviews. Separately licensed open-source skills retain their existing permissions.",
   },
   {
     q: "Does running a review in CI require Enterprise?",
-    a: "No. Community and Pro include behavioral review on your own repositories, including CI. Enterprise covers centrally managed deployment and the organization-wide controls and services described on this page. Contact AppMap to confirm the deployment scope.",
+    a: "No. Use Pro for professional reviews in your own CI workflows. Enterprise covers centrally managed deployment and the organization-wide controls and services described on this page. Contact AppMap to confirm the deployment scope.",
   },
   {
     q: "Which plan should I choose for work?",
@@ -164,7 +160,7 @@ function PricingPage() {
             </div>
 
             {/* Pro */}
-            <div className="flex flex-col rounded-2xl border border-[#2c2353] bg-[#1c1538] p-8">
+            <div id="pro" className="scroll-mt-24 flex flex-col rounded-2xl border border-[#2c2353] bg-[#1c1538] p-8">
               <h2 className="text-[22px] font-bold text-[#f2effb]">Pro</h2>
               <div className="mt-4 flex h-[40px] items-end text-[40px] font-extrabold leading-none text-[#f2effb]">
                 $15
