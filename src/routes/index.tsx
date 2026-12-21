@@ -126,7 +126,10 @@ function Index() {
           </div>
         </section>
         <PainStats />
-        <EnterpriseStrip />
+        <EnterpriseStrip
+          heading="Focus human review on the changes that matter."
+          body="AppMap compares recorded application behavior against Gold Traces from previous releases. AI investigates the differences and uses diagrams to show developers what changed, why it matters and where human judgment is needed. AppMap runs locally or in your own CI workflows. AppMap does not host your traces."
+        />
         <BeforeMerge />
         <Reviews />
         <ReviewLoop />
