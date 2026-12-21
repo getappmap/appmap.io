@@ -164,37 +164,45 @@ function HowItWorksPage() {
       <Header />
       <main>
         <section
-          className="px-6 pt-20 pb-12"
+          className="px-6 py-10 lg:py-14"
           style={{
             background:
               "radial-gradient(900px 460px at 78% -8%, rgba(139,92,246,0.22), transparent), radial-gradient(820px 520px at 12% 115%, rgba(255,7,170,0.20), transparent)",
           }}
         >
-          <div className="mx-auto max-w-[1120px]">
-            <div className="text-[13px] font-bold uppercase tracking-[1.5px] text-[#ff07aa]">
-              How it works
+          <div className="mx-auto grid max-w-[1200px] items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+            <div>
+              <div className="text-[13px] font-bold uppercase tracking-[1.5px] text-[#ff07aa]">How it works</div>
+              <h1 className="mt-4 text-[32px] font-extrabold leading-[1.1] tracking-[-1px] text-am-ink sm:text-[42px]">
+                The risk in AI-generated code is in the interactions.
+              </h1>
+              <p className="mt-5 text-[17px] leading-relaxed text-am-muted">
+                <strong className="text-am-ink">AI can change a few lines of code and alter the behavior of an entire application.</strong>{" "}
+                AppMap traces those interactions so your team can see what changed across components,
+                services and databases before approving the code.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3.5">
+                <Link
+                  to="/get-appmap"
+                  className="rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110"
+                >
+                  Try with your agent <span aria-hidden="true">&rarr;</span>
+                </Link>
+                <Link
+                  to="/cli-quickstart"
+                  className="rounded-lg border border-[#2c2353] px-5 py-2.5 text-[14px] font-semibold text-[#f2effb] transition hover:border-[#a99fc7]"
+                >
+                  CLI + skills quickstart
+                </Link>
+              </div>
             </div>
-            <h1 className="mt-4 max-w-[900px] text-[30px] font-extrabold leading-[1.2] tracking-[-0.8px] text-[#f2effb] sm:text-[40px]">
-              From a code change to a decision you can explain.
-            </h1>
-            <p className="mt-5 max-w-[760px] text-[19px] leading-[1.6] text-[#a99fc7]">
-              Ask your agent to run a focused integration test on your proposed change.
-              Compare the recording with a saved Gold Trace or record the base revision
-              if you need a baseline. Inspect the differences in an AppMap diagram.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3.5">
-              <Link
-                to="/get-appmap"
-                className="rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110"
-              >
-                Try with your agent <span aria-hidden="true">&rarr;</span>
-              </Link>
-              <Link
-                to="/cli-quickstart"
-                className="rounded-lg border border-[#2c2353] px-5 py-2.5 text-[14px] font-semibold text-[#f2effb] transition hover:border-[#a99fc7]"
-              >
-                CLI + skills quickstart
-              </Link>
+            <div className="min-w-0">
+              <a href="/enterprise#runtime-behavior-analysis" className="block rounded-2xl focus-visible:ring-2 focus-visible:ring-am-brand">
+                <InteractionWebPanel />
+                <span className="mt-3 block text-center text-sm font-semibold text-am-brand hover:underline">
+                  Explore the full runtime behavior analysis and standards →
+                </span>
+              </a>
             </div>
           </div>
         </section>
@@ -297,36 +305,6 @@ function HowItWorksPage() {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        <section className="px-6 py-16">
-          <div className="mx-auto max-w-[1120px]">
-            <h2 className="max-w-4xl text-[28px] font-extrabold leading-tight text-am-ink sm:text-[34px]">
-              The risk in AI-generated code is in the interactions.
-            </h2>
-            <p className="mt-4 max-w-[820px] text-[17px] leading-relaxed text-am-muted">
-              <strong className="text-am-ink">AI can change a few lines of code and alter the behavior of an entire application.</strong>{" "}
-              AppMap traces those interactions so your team can see what changed across components,
-              services and databases before approving the code.
-            </p>
-        <a
-          href="/enterprise#runtime-behavior-analysis"
-          // Duplicate of the text link below: a mouse shortcut only, so keyboard
-          // and screen-reader users meet one link instead of two.
-          aria-hidden="true"
-          tabIndex={-1}
-          className="mt-8 block cursor-pointer"
-        >
-          <InteractionWebPanel />
-        </a>
-
-        <p className="mt-6 text-[15px] text-[#a99fc7]">
-          <a href="/enterprise#runtime-behavior-analysis" className="text-[#ff07aa] hover:underline">
-            See the full runtime behavior analysis, with the standards it maps to &rarr;
-          </a>
-        </p>
-
           </div>
         </section>
 
