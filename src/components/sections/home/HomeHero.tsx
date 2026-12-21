@@ -47,7 +47,7 @@ export function HomeHero() {
             </strong>
             {copy.body}
           </p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-6">
+            <div id="developers" className="scroll-mt-24 mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-6">
               <a
                 href="/docs/reference/gold-traces#installing-the-skills"
                 className={`rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110 ${focusRing}`}
@@ -61,19 +61,20 @@ export function HomeHero() {
               >
                 Book a demo
               </Link>
-              <Link
-                to="/"
-                search={{ hero: "B" }}
-                hash="developers"
-                className={`text-[13.5px] font-semibold text-[#a99fc7] underline decoration-[#ff07aa] underline-offset-4 hover:text-[#f2effb] ${focusRing}`}
-              >
-                Editor extensions
-              </Link>
+              <a href={SKILLS_REPO_URL} className={`text-sm font-semibold text-am-ink underline decoration-am-brand underline-offset-4 ${focusRing}`}>
+                Explore skills
+              </a>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-[#bbb1d6]">
-              Use AppMap with Claude, ChatGPT, Grok, Cursor, Devin or your preferred coding agent.{" "}
-              <a href={SKILLS_REPO_URL} className={`underline underline-offset-4 hover:text-white ${focusRing}`}>Explore the skills</a>
-            </p>
+            <div className="mt-4 space-y-1.5 text-sm leading-relaxed text-[#bbb1d6]">
+              <p>Use AppMap with Claude, ChatGPT, Grok, Cursor, Devin or your preferred coding agent.</p>
+              <p>
+                View traces in{" "}
+                <a href={VSCODE_INSTALL_URL} target="_blank" rel="noopener noreferrer" className={`font-semibold text-am-ink underline underline-offset-4 ${focusRing}`}>VS Code</a>
+                {" "}or{" "}
+                <a href={JETBRAINS_INSTALL_URL} target="_blank" rel="noopener noreferrer" className={`font-semibold text-am-ink underline underline-offset-4 ${focusRing}`}>JetBrains</a>.
+                {" "}The VS Code extension can also install the skills.
+              </p>
+            </div>
         </div>
 
         <div className="order-2 min-w-0 lg:order-none">
@@ -82,8 +83,6 @@ export function HomeHero() {
             <HeroBehaviorComparison />
           </div>
         </div>
-
-        <InstallPanels />
       </div>
     </section>
   );
@@ -91,37 +90,3 @@ export function HomeHero() {
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff07aa]";
-
-function InstallPanels() {
-  return (
-    <div id="developers" className="order-3 scroll-mt-20 lg:order-none">
-      <div className="rounded-2xl border border-[#2c2353] bg-[#16112b]/80 p-4 sm:p-5">
-        <h2 className="text-[12.5px] font-bold uppercase tracking-[1.4px] text-[#a99fc7] sm:text-[13px]">
-          Code editor extensions
-        </h2>
-        <p className="mt-1.5 text-[14px] leading-[1.5] text-[#a99fc7] sm:text-[14.5px] sm:leading-[1.55]">
-          Extensions bring AppMap views into your editor, alongside your coding agent. The VS Code
-          extension can also install the skills for you.
-        </p>
-        <div className="mt-3 flex flex-wrap gap-3 sm:mt-3.5">
-          <a
-            href={VSCODE_INSTALL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`rounded-lg border border-[#a99fc7]/50 px-4 py-2 text-[14px] font-semibold text-[#f2effb] transition hover:border-[#f2effb] ${focusRing}`}
-          >
-            VS Code
-          </a>
-          <a
-            href={JETBRAINS_INSTALL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`rounded-lg border border-[#a99fc7]/50 px-4 py-2 text-[14px] font-semibold text-[#f2effb] transition hover:border-[#f2effb] ${focusRing}`}
-          >
-            JetBrains
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-}
