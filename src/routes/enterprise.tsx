@@ -95,26 +95,8 @@ function EnterprisePageInner() {
                 to="/book-a-demo"
                 className="rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)]"
               >
-                Plan your rollout
+                Book a demo
               </Link>
-              <Link
-                to="/security-faq"
-                className="rounded-lg border border-[#2c2353] px-5 py-2.5 text-[14px] font-semibold text-[#f2effb] hover:border-[#a99fc7]"
-              >
-                Read the Security FAQ
-              </Link>
-              <Link
-                to="/pricing"
-                className="rounded-lg border border-am-line px-5 py-2.5 text-[14px] font-semibold text-am-ink hover:border-am-muted"
-              >
-                Compare plans
-              </Link>
-              <a
-                href="mailto:info@appmap.io?subject=Platform%20integration"
-                className="rounded-lg border border-[#2c2353] px-5 py-2.5 text-[14px] font-semibold text-[#f2effb] hover:border-[#a99fc7]"
-              >
-                Discuss a platform integration
-              </a>
             </div>
             <div className="mt-8">
               <BranchingWorkflow />
@@ -174,7 +156,7 @@ function EnterprisePageInner() {
             </p>
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
               <Link to="/security-faq" className="font-semibold text-am-brand hover:underline">
-                Security and telemetry controls
+                Read the Security FAQ
               </Link>
               <ExternalLink href="https://appmap.io/docs/reference/appmap-airgapped-install.html">
                 Offline installation
@@ -254,6 +236,20 @@ function EnterprisePageInner() {
               >
                 Discuss your rollout
               </Link>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link
+                to="/pricing"
+                className="rounded-lg border border-am-line px-5 py-2.5 text-[14px] font-semibold text-am-ink hover:border-am-muted"
+              >
+                Compare plans
+              </Link>
+              <a
+                href="mailto:info@appmap.io?subject=Platform%20integration"
+                className="rounded-lg border border-[#2c2353] px-5 py-2.5 text-[14px] font-semibold text-[#f2effb] hover:border-[#a99fc7]"
+              >
+                Discuss a platform integration
+              </a>
             </div>
           </div>
         </section>
