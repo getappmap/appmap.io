@@ -21,17 +21,12 @@ const items = [
 
 export function ReviewWhatAIDid() {
   return (
-    <section className="border-b border-[color:var(--color-am-line)] bg-[color:var(--color-am-bg2)] px-6 py-20">
+    <section className="border-b border-[color:var(--color-am-line)] bg-[color:var(--color-am-bg2)] px-6 pt-4 pb-12">
       <div className="mx-auto max-w-[1120px]">
-        <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.8px] text-[color:var(--color-am-ink)] sm:text-[34px]">
-          See what the recorded change did.
-        </h2>
-        <p className="mt-3 max-w-[700px] text-[16px] text-[color:var(--color-am-muted)]">
-          AppMap runs in development and CI, before code merges. Record a covered scenario before
-          and after a change, then turn the traces into maps developers can inspect to see what ran,
-          what the change touched, and where behavior moved.
-        </p>
-        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+        <h3 className="text-[22px] font-bold text-[color:var(--color-am-ink)]">
+          Explore the calls, queries and code behind a request
+        </h3>
+        <div className="mt-4 grid gap-4 lg:grid-cols-3">
           {items.map((it) => (
             <div
               key={it.title}

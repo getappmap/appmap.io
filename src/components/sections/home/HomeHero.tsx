@@ -17,7 +17,7 @@ const copy = {
         it.
       </>
     ),
-    body: "Know what to review before you merge. AppMap gives you clear visual reports of how AI-generated code changes application behavior, highlighting unexpected side effects, security risks and breaking changes.",
+    body: "Know what to review before you merge. AppMap independently records how AI-generated code behaves when it runs. Clear visual reports show developers what changed, what could go wrong and where human judgment is needed.",
 } as const;
 
 export function HomeHero() {

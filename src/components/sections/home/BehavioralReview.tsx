@@ -25,21 +25,16 @@ export function BehavioralReview() {
     <section id="behavioral-review" className="scroll-mt-20 border-b border-[#2c2353] px-6 py-20">
       <div className="mx-auto max-w-[1120px]">
         <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.8px] text-[color:var(--color-am-ink)] sm:text-[34px]">
-          Find problems that only show up when the code runs.
+          What to look for in a trace
         </h2>
         <p className="mt-3 max-w-[700px] text-[16px] text-[color:var(--color-am-muted)]">
-          Deep runtime evidence adds to what the code review shows. See performance problems, security and correctness issues, and unexpected changes while the code is still in development.
-        </p>
-        <p className="mt-3 max-w-[700px] text-[16px] text-[color:var(--color-am-muted)]">
-          Recorded traces add observed runtime relationships to tests, static analysis, and agent
-          review. Rerun the covered scenarios to refresh the evidence for a later change.
+          Follow a request from the API to the database. Look for missing permission checks,
+          repeated queries and unexpected writes.
         </p>
         <p className="mt-3 max-w-[700px] text-[16px] text-[color:var(--color-am-muted)]">
           Teams can start in their own repositories. Community is free for eligible users; see the{" "}
           <a href="/pricing" className="underline underline-offset-4">pricing page</a>{" "}
-          for details. AppMap Enterprise supports centrally managed deployment, internal distribution,
-          organization-registered installs, offline installation, and organization-managed IDE usage
-          telemetry for running Gold Trace programs at scale.
+          for details. AppMap Enterprise supports centrally managed and offline deployments.
         </p>
 
 

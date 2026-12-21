@@ -145,7 +145,7 @@ function Index() {
         </section>
         <EnterpriseStrip
           heading="Focus human review on the changes that matter."
-          body="AppMap uses tracing to show how a code change affects your application. Your agent compares new traces with Gold Traces from previous releases and highlights risky changes in a diagram, like a query that now includes another customer’s data."
+          body="Your team decides what ships. AppMap uses tracing to show what changed since the last release. Your agent can point you to the exact query that now includes another customer’s data, even when the list on screen looks right."
         />
         <BeforeMerge />
         <Reviews />

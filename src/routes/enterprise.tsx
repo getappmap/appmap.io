@@ -14,9 +14,9 @@ const pilotSteps = [
   },
 ];
 
-const title = "AppMap Enterprise: Make code acceptance a shared practice";
+const title = "AppMap Enterprise | Independent verification for AI-generated code";
 const description =
-  "Help teams understand changes before merge, keep useful tests and reviewed evidence with the code, and plan a repeatable AppMap rollout in your environment.";
+  "Give developers an independent record of application behavior and a consistent way to verify changes across coding agents before merge.";
 
 export const Route = createFileRoute("/enterprise")({
   head: () => ({
@@ -70,21 +70,22 @@ function EnterprisePageInner() {
               Enterprise
             </div>
             <h1 className="mt-4 max-w-4xl text-[32px] font-extrabold leading-[1.1] tracking-[-1px] text-[#f2effb] sm:text-[40px]">
-              Make code acceptance a shared, repeatable practice.
+              When AI writes, tests and reviews the code, who checks its work?
             </h1>
             <p className="mt-5 max-w-[760px] text-[19px] leading-[1.6] text-[#a99fc7]">
-              Help teams understand a change before they merge it. Keep useful tests, selected
-              recordings, and reviewed findings with the code, and give developers and agents a
-              shared explanation of what changed.
+              Your developers are still accountable for the software you ship. AppMap gives
+              them an independent record of application behavior, captured through runtime
+              tracing.
             </p>
             <p className="mt-4 max-w-[760px] text-[15px] leading-[1.65] text-[#a99fc7]">
-              Start with one team and the environment where its code already runs. Define the
-              scenarios that matter, the information reviewers need, and how the workflow will fit
-              your organization.
+              Compare new traces with the Gold Traces your team has approved. Visual reports
+              show reviewers where behavior changed and which risks need human judgment.
             </p>
             <p className="mt-4 max-w-[760px] text-[15px] leading-[1.65] text-am-muted">
-              Start with AppMap&apos;s core recording and review workflow. Choose Enterprise for a
-              managed rollout, organization-wide configuration, and support for your environment.
+              <strong className="text-[#f2effb]">One standard of evidence across every coding agent.</strong>{" "}
+              Whether your teams use Devin, Claude Code, GitHub Copilot or a mix of agents,
+              they can follow the same verification process. AppMap Enterprise supports
+              managed rollout and organization-wide configuration.
             </p>
             <div className="mt-8 flex flex-wrap gap-3.5">
               <Link

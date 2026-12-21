@@ -36,9 +36,9 @@ export function ClosingCTA({ hero }: { hero?: "A" | "B" }) {
           }}
         >
           <h2 className="text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-            Every change adds code. It should also add understanding.
+            Give your developers the evidence to verify AI-generated code.
           </h2>
-          <p className="mx-auto mt-3 max-w-[640px] text-[16px] text-[#a99fc7]">Start with one useful question about your code. Get an explanation and a diagram you can share.</p>
+          <p className="mx-auto mt-3 max-w-[640px] text-[16px] text-[#a99fc7]">Scale AI-assisted development while keeping engineering decisions in human hands.</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3.5">
             <Link
               to="/get-appmap"
@@ -52,7 +52,7 @@ export function ClosingCTA({ hero }: { hero?: "A" | "B" }) {
               search={hero ? { hero } : {}}
               className="rounded-lg border border-[#2c2353] px-5 py-2.5 text-[14px] font-semibold text-[#f2effb] transition hover:border-[#a99fc7]"
             >
-              Book a Demo
+              Book an enterprise demo
             </Link>
           </div>
         </div>
