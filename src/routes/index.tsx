@@ -101,6 +101,11 @@ function Index() {
       <Header hero="B" />
       <main>
         <HomeHero />
+        <EnterpriseStrip
+          heading="Focus human review on the changes that matter."
+          body="AppMap uses tracing to show how behavior has changed since the last release. Here, a save reported success even though it deleted two existing sections. After the fix, the same request is rejected and both sections stay intact."
+        />
+        <div id="before-merge" className="px-6 py-10"><UseCaseLinks /></div>
         <section className="border-t border-b border-[#2c2353] bg-[#0d0a1a] px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-[1120px]">
             <h2 className="max-w-[760px] text-[24px] font-extrabold leading-tight tracking-[-0.7px] text-[#f2effb] sm:text-[32px]">
@@ -135,11 +140,6 @@ function Index() {
             </div>
           </div>
         </section>
-        <EnterpriseStrip
-          heading="Focus human review on the changes that matter."
-          body="AppMap uses tracing to show the behavior change since the last release. In this example, a save reported success but deleted two existing sections. After the fix, the application rejects the invalid request and preserves both sections."
-        />
-        <div id="before-merge" className="px-6 py-10"><UseCaseLinks /></div>
         <Reviews />
         <div className="px-6 py-10 text-center">
           <a href="/how-it-works#features" className="inline-block rounded-lg border border-am-line px-5 py-3 font-semibold text-am-ink hover:border-am-brand">
