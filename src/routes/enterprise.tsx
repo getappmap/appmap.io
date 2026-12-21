@@ -73,21 +73,21 @@ function EnterprisePageInner() {
                   Enterprise
                 </div>
                 <h1 className="mt-4 max-w-4xl text-[32px] font-extrabold leading-[1.1] tracking-[-1px] text-[#f2effb] sm:text-[40px]">
-                  When AI writes, tests and reviews the code, who checks its work?
+                  AI finds bugs and writes fixes faster than your developers can review them.
                 </h1>
                 <p className="mt-5 max-w-[760px] text-[19px] leading-[1.6] text-[#a99fc7]">
-                  Dozens of branches. Multiple coding agents. One application your team is accountable for.
+                  Human review has become the bottleneck.
                 </p>
                 <p className="mt-4 max-w-[820px] text-[17px] leading-relaxed text-am-muted">
-                  AppMap compares recorded behavior across branches against approved Gold Traces,
-                  highlighting changes that require human judgment before they reach production.
+                  <strong className="text-am-ink">AppMap focuses developer attention on the changes that matter most.</strong>{" "}
+                  Independent runtime tracing reveals how AI-generated fixes affect application behavior across components, services and databases.
+                </p>
+                <p className="mt-4 max-w-[820px] text-[17px] leading-relaxed text-am-muted">
+                  Your coding agents investigate the differences. Your developers get a visual report showing what needs their attention and why.
                 </p>
                 <p className="mt-4 font-bold text-am-ink">
-                  One standard of evidence across every coding agent.
+                  One standard of verification across every coding agent, repository and development team.
                 </p>
-                <a href="#standards" className="mt-3 inline-block text-[15px] font-semibold text-am-brand hover:underline">
-                  See how runtime behavior analysis maps to security standards →
-                </a>
               </div>
             </div>
             <div className="mt-8 flex flex-wrap gap-3.5">
@@ -97,6 +97,9 @@ function EnterprisePageInner() {
               >
                 Book a demo
               </Link>
+              <a href="#standards" className="inline-flex items-center text-[15px] font-semibold text-am-brand hover:underline">
+                See how AppMap maps to security standards →
+              </a>
             </div>
             <div className="mt-8">
               <BranchingWorkflow />
