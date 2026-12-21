@@ -71,11 +71,10 @@ export function HomeHero() {
                 Explore skills
               </a></p>
               <p>
-                View traces in{" "}
+                Install the skills and manage your traces with AppMap for{" "}
                 <a href={VSCODE_INSTALL_URL} target="_blank" rel="noopener noreferrer" className={`font-semibold text-am-ink underline underline-offset-4 ${focusRing}`}>VS Code</a>
                 {" "}or{" "}
                 <a href={JETBRAINS_INSTALL_URL} target="_blank" rel="noopener noreferrer" className={`font-semibold text-am-ink underline underline-offset-4 ${focusRing}`}>JetBrains</a>.
-                {" "}The VS Code extension can also install the skills.
               </p>
             </div>
         </div>
