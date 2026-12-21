@@ -200,76 +200,6 @@ function BenchmarksIndexPage() {
         </div>
       </section>
 
-      {/* 4. A benchmark designed to require diagnosis */}
-      <section className="border-t border-b border-[#2c2353] bg-[#16112b] px-6 py-20">
-        <div className="mx-auto max-w-[1120px]">
-          <p className="mb-8 text-[21px] font-semibold leading-[1.4] text-[#f2effb]">
-            So we tested it.
-          </p>
-          <h2 className="text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">A benchmark designed to require diagnosis</h2>
-          <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-2">
-            <div className="relative min-w-0">
-              <span className="absolute -top-3 -left-3 z-10 rounded-lg bg-[#1c1538] px-2.5 py-1 text-[11.5px] font-extrabold uppercase tracking-[0.6px] text-white shadow-md">
-                SWE-bench issue
-              </span>
-              <div className="flex h-full min-w-0 flex-col rounded-xl bg-white p-6 shadow-lg sm:p-7">
-                <h3 className="text-[17px] font-bold text-slate-900">PythonCodePrinter doesn&apos;t support Indexed</h3>
-                <p className="mt-1 text-[12.5px] text-slate-500">sympy/sympy #16669 · opened by ruoyu0088 · April 2019</p>
-                <p className="mt-4 text-[13.5px] leading-[1.7] text-slate-700">
-                  I use lambdify() to generate some functions and save the code for further use. But the generated code for Indexed operation has some warnings [...] We should add following method to PythonCodePrinter:
-                </p>
-                <pre
-                  tabIndex={0}
-                  className="mt-4 max-w-full overflow-x-auto rounded-md border-l-4 border-amber-400 bg-amber-50 p-3 text-[12px] leading-[1.6] text-slate-800"
-                >
-                  <code>{sympyCode}</code>
-                </pre>
-                <p className="mt-auto pt-4 text-[12.5px] font-medium text-rose-600">
-                  <span aria-hidden className="mr-1.5">&#9662;</span>
-                  The fix, ready to paste, inside the issue text.
-                </p>
-              </div>
-            </div>
-
-            <div className="relative min-w-0">
-              <span className="absolute -top-3 -left-3 z-10 rounded-lg bg-[#d6008f] px-2.5 py-1 text-[11.5px] font-extrabold uppercase tracking-[0.6px] text-white shadow-md">
-                This benchmark
-              </span>
-              <div className="flex h-full min-w-0 flex-col rounded-xl bg-white p-6 shadow-lg sm:p-7">
-                <p className="text-[12.5px] text-slate-500">Operations ticket</p>
-                <h3 className="mt-1 text-[17px] font-bold text-slate-900">Customers being charged twice on retried payments</h3>
-                <div className="mt-5 divide-y divide-slate-200 border-t border-slate-200">
-                  {["Stack trace: none", "File or function named: none", "Fix included: none"].map((row) => (
-                    <p key={row} className="py-2.5 text-[13.5px] text-slate-500">{row}</p>
-                  ))}
-                </div>
-                <p className="mt-auto pt-4 text-[12.5px] font-medium text-rose-600">
-                  <span aria-hidden className="mr-1.5">&#9662;</span>
-                  Diagnosis is the work.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <p className="mt-7 max-w-[880px] text-[15px] leading-[1.65] text-[#a99fc7]">
-            One issue contains its own answer. The other requires finding it. The SWE-Bench+ audit documents fix leakage like this in roughly one third of SWE-bench issues. These tickets were written to prevent that kind of solution leakage.
-          </p>
-
-          <div className="mt-7 flex flex-wrap gap-x-8 gap-y-5 rounded-2xl border border-[#2c2353] bg-[#1c1538] px-6 py-5">
-            {setup.map((s) => (
-              <div key={s.label} className="min-w-[180px] flex-1">
-                <div className="text-[11.5px] font-bold uppercase tracking-[0.8px] text-[#a99fc7]">{s.label}</div>
-                <p className="mt-1 text-[13.5px] leading-[1.5] text-[#f2effb]">{s.body}</p>
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-7 max-w-[760px] text-[15px] text-[#f2effb]">
-            The runtime trace is the only difference between the two lanes.
-          </p>
-        </div>
-      </section>
-
       {/* 5. Primary results */}
       <section id="results" className="scroll-mt-20 px-6 py-20">
         <div className="mx-auto max-w-[1120px]">
@@ -606,6 +536,76 @@ grep -rn "ledger.write" src/
               Want to learn more? Why SWE-bench could not isolate diagnosis, with citations →
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* 11. A benchmark designed to require diagnosis */}
+      <section className="border-t border-b border-[#2c2353] bg-[#16112b] px-6 py-20">
+        <div className="mx-auto max-w-[1120px]">
+          <p className="mb-8 text-[21px] font-semibold leading-[1.4] text-[#f2effb]">
+            So we tested it.
+          </p>
+          <h2 className="text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">A benchmark designed to require diagnosis</h2>
+          <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-2">
+            <div className="relative min-w-0">
+              <span className="absolute -top-3 -left-3 z-10 rounded-lg bg-[#1c1538] px-2.5 py-1 text-[11.5px] font-extrabold uppercase tracking-[0.6px] text-white shadow-md">
+                SWE-bench issue
+              </span>
+              <div className="flex h-full min-w-0 flex-col rounded-xl bg-white p-6 shadow-lg sm:p-7">
+                <h3 className="text-[17px] font-bold text-slate-900">PythonCodePrinter doesn&apos;t support Indexed</h3>
+                <p className="mt-1 text-[12.5px] text-slate-500">sympy/sympy #16669 · opened by ruoyu0088 · April 2019</p>
+                <p className="mt-4 text-[13.5px] leading-[1.7] text-slate-700">
+                  I use lambdify() to generate some functions and save the code for further use. But the generated code for Indexed operation has some warnings [...] We should add following method to PythonCodePrinter:
+                </p>
+                <pre
+                  tabIndex={0}
+                  className="mt-4 max-w-full overflow-x-auto rounded-md border-l-4 border-amber-400 bg-amber-50 p-3 text-[12px] leading-[1.6] text-slate-800"
+                >
+                  <code>{sympyCode}</code>
+                </pre>
+                <p className="mt-auto pt-4 text-[12.5px] font-medium text-rose-600">
+                  <span aria-hidden className="mr-1.5">&#9662;</span>
+                  The fix, ready to paste, inside the issue text.
+                </p>
+              </div>
+            </div>
+
+            <div className="relative min-w-0">
+              <span className="absolute -top-3 -left-3 z-10 rounded-lg bg-[#d6008f] px-2.5 py-1 text-[11.5px] font-extrabold uppercase tracking-[0.6px] text-white shadow-md">
+                This benchmark
+              </span>
+              <div className="flex h-full min-w-0 flex-col rounded-xl bg-white p-6 shadow-lg sm:p-7">
+                <p className="text-[12.5px] text-slate-500">Operations ticket</p>
+                <h3 className="mt-1 text-[17px] font-bold text-slate-900">Customers being charged twice on retried payments</h3>
+                <div className="mt-5 divide-y divide-slate-200 border-t border-slate-200">
+                  {["Stack trace: none", "File or function named: none", "Fix included: none"].map((row) => (
+                    <p key={row} className="py-2.5 text-[13.5px] text-slate-500">{row}</p>
+                  ))}
+                </div>
+                <p className="mt-auto pt-4 text-[12.5px] font-medium text-rose-600">
+                  <span aria-hidden className="mr-1.5">&#9662;</span>
+                  Diagnosis is the work.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p className="mt-7 max-w-[880px] text-[15px] leading-[1.65] text-[#a99fc7]">
+            One issue contains its own answer. The other requires finding it. The SWE-Bench+ audit documents fix leakage like this in roughly one third of SWE-bench issues. These tickets were written to prevent that kind of solution leakage.
+          </p>
+
+          <div className="mt-7 flex flex-wrap gap-x-8 gap-y-5 rounded-2xl border border-[#2c2353] bg-[#1c1538] px-6 py-5">
+            {setup.map((s) => (
+              <div key={s.label} className="min-w-[180px] flex-1">
+                <div className="text-[11.5px] font-bold uppercase tracking-[0.8px] text-[#a99fc7]">{s.label}</div>
+                <p className="mt-1 text-[13.5px] leading-[1.5] text-[#f2effb]">{s.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-7 max-w-[760px] text-[15px] text-[#f2effb]">
+            The runtime trace is the only difference between the two lanes.
+          </p>
         </div>
       </section>
     </>
