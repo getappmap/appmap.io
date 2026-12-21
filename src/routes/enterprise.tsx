@@ -134,12 +134,6 @@ function EnterprisePageInner() {
                 Plan your rollout
               </Link>
               <Link
-                to="/savings-calculator"
-                className="rounded-lg border border-[#2c2353] px-5 py-2.5 text-[14px] font-semibold text-[#f2effb] hover:border-[#a99fc7]"
-              >
-                Estimate the value
-              </Link>
-              <Link
                 to="/security-faq"
                 className="rounded-lg border border-[#2c2353] px-5 py-2.5 text-[14px] font-semibold text-[#f2effb] hover:border-[#a99fc7]"
               >
@@ -192,25 +186,7 @@ function EnterprisePageInner() {
           </div>
         </section>
 
-        <section className="px-6 pb-4">
-          <div className="mx-auto flex max-w-[1120px] flex-col gap-5 rounded-2xl border border-[#ff07aa]/45 bg-[#ff07aa]/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
-            <div className="max-w-[680px]">
-              <h2 className="text-[21px] font-bold text-[#f2effb]">
-                What could catching defects earlier be worth to your team?
-              </h2>
-              <p className="mt-2 text-[15px] leading-[1.6] text-[#a99fc7]">
-                Enter your own team size, defect history, and costs to compare fixing defects in
-                production with fixing them in review.
-              </p>
-            </div>
-            <Link
-              to="/savings-calculator"
-              className="shrink-0 rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-center text-[14px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)]"
-            >
-              Estimate your team&apos;s value
-            </Link>
-          </div>
-        </section>
+
 
         <section
           id="security-faq"

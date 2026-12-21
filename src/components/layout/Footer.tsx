@@ -19,7 +19,6 @@ const cols: {
       { label: "Benchmarks", href: "/benchmarks" },
       { label: "Pricing", href: "/pricing" },
       { label: "Account and subscriptions", href: "https://getappmap.com" },
-      { label: "Savings calculator", href: "/savings-calculator" },
     ],
   },
   {

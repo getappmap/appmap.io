@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/layout/Header";
-import { SavingsCalculator } from "@/components/calculator/SavingsCalculator";
 
 const title = "AppMap Pricing: Community, Team, and Enterprise";
 const description =
@@ -230,27 +229,7 @@ function PricingPage() {
           </div>
         </section>
 
-        <section className="border-t border-am-line bg-am-bg2 px-6 py-16">
-          <div className="mx-auto max-w-[1120px]">
-            <h2 className="text-[28px] font-extrabold text-am-ink sm:text-[34px]">
-              What could catching problems earlier save your team?
-            </h2>
-            <p className="mt-4 max-w-[820px] text-[17px] leading-[1.65] text-am-muted">
-              Use your team&apos;s numbers to compare the cost of review with the cost of fixing
-              problems in production.
-            </p>
-            <div className="mt-8">
-              <SavingsCalculator />
-            </div>
-            <Link
-              to="/savings-calculator"
-              hash="methodology"
-              className="mt-6 inline-block text-[13px] text-am-brand hover:underline"
-            >
-              How this estimate works
-            </Link>
-          </div>
-        </section>
+
 
         <section className="px-6 pb-20">
           <div className="mx-auto max-w-[1040px]">
@@ -326,12 +305,6 @@ function PricingPage() {
               covered developer count and deployment scope.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                to="/savings-calculator"
-                className="rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-4 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)]"
-              >
-                Estimate your team&apos;s value
-              </Link>
               <Link
                 to="/architecture"
                 className="rounded-lg border border-[#2c2353] px-4 py-2.5 text-[14px] font-semibold text-[#f2effb] transition hover:border-[#a99fc7]"

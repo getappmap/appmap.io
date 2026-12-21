@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { Header } from "@/components/layout/Header";
 import { SavingsCalculator } from "@/components/calculator/SavingsCalculator";
 
@@ -8,6 +8,9 @@ const description =
 const url = "https://appmap.io/savings-calculator";
 
 export const Route = createFileRoute("/savings-calculator")({
+  beforeLoad: () => {
+    throw redirect({ to: "/enterprise", statusCode: 302, replace: true });
+  },
   head: () => ({
     meta: [
       { title },

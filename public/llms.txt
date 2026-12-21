@@ -39,7 +39,6 @@ AppMap operates no cloud data plane for traces. Working recordings normally stay
 - [Pricing](https://appmap.io/pricing): Compare Community, Team, and Enterprise.
 - [Account and subscriptions](https://getappmap.com/): Sign in to access existing account and subscription settings.
 - [Subscription guide](https://appmap.io/docs/reference/subscriptions.html): Official instructions for subscribing and managing billing.
-- [Savings scenario calculator](https://appmap.io/savings-calculator): Editable browser-only scenario comparing production and review remediation with Gold Traces running costs. Modeled values are not guaranteed ROI; blank annual costs are disclosed as unentered.
 - [Security FAQ](https://appmap.io/security-faq) and [Architecture](https://appmap.io/architecture): Review data handling and deployment before contacting AppMap.
 - [Temporary AppMap trial](https://appmap.io/security-faq#try-skills): An optional security-conscious prompt for trying AppMap on a temporary branch in a separate worktree or disposable checkout. It asks the agent to preserve existing work, set APPMAP_TELEMETRY_DISABLED=1 for trial CLI commands and separately started MCP servers, show the result and changes, and explain cleanup. A branch or worktree separates project changes but is not a security sandbox.
 - [Usage telemetry controls](https://appmap.io/security-faq#telemetry): Usage telemetry is on by default. Set APPMAP_TELEMETRY_DISABLED=1 in each AppMap CLI or MCP process environment; an IDE or MCP-only setting does not cover independently started processes. The FAQ links the official agent/MCP, terminal/CI, VS Code, JetBrains, organization-managed telemetry, and event-inspection documentation. Disabling usage telemetry does not disable configured LLM-provider or calling-agent transfers.
@@ -52,7 +51,6 @@ AppMap operates no cloud data plane for traces. Working recordings normally stay
 - [Architecture](https://appmap.io/architecture): How runtime context flows across execution environments, agents, and repositories.
 - [Benchmarks](https://appmap.io/benchmarks): Root-cause analysis benchmark evidence. Model and execution costs depend on the chosen agent and environment.
 - [Pricing](https://appmap.io/pricing): Community eligibility, Team pricing and support, and Enterprise deployment requirements.
-- [Savings calculator](https://appmap.io/savings-calculator): Editable scenario for production versus review remediation and Gold Traces running costs, with explicit assumptions and unentered-cost disclosure.
 - [Enterprise](https://appmap.io/enterprise): Make code acceptance a shared, repeatable practice, with organizational rollout in your environment and no AppMap cloud for traces.
 - [Security FAQ](https://appmap.io/security-faq): Data handling, storage, and telemetry controls.
 - [Research paper](https://appmap.io/research/runtime-rca): Read the runtime root-cause analysis paper online.

@@ -17,7 +17,6 @@ const entries = [
   
   { path: "/enterprise", priority: "0.8", changefreq: "monthly" as const },
   { path: "/pricing", priority: "0.8", changefreq: "monthly" as const },
-  { path: "/savings-calculator", priority: "0.7", changefreq: "monthly" as const },
   { path: "/get-appmap", priority: "0.8", changefreq: "monthly" as const },
   { path: "/team", priority: "0.6", changefreq: "monthly" as const },
   { path: "/security-faq", priority: "0.6", changefreq: "monthly" as const },
