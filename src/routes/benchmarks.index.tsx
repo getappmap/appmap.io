@@ -124,7 +124,7 @@ function BenchmarksIndexPage() {
           <div>
             <SectionLabel>Benchmarks</SectionLabel>
             <h1 className="mt-4 text-[36px] font-extrabold leading-[1.08] tracking-[-1.3px] text-[#f2effb] sm:text-[46px]">
-              Can AI find the root cause in three tool calls?
+              Can AI find the root cause of a complex defect in just three tool calls?
             </h1>
             <p className="mt-4 text-[18px] leading-relaxed text-[#c6bfde]">
               We gave coding agents the same bug reports and source code. Some also got AppMap
