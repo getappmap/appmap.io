@@ -17,7 +17,7 @@ const copy = {
         it.
       </>
     ),
-    body: "AppMap captures application behavior independently of the AI that wrote the code. It compares new recordings with Gold Traces from previous releases and flags important changes. Your agent uses AppMap diagrams to show you what needs your attention and why.",
+    body: "Know what to review before you merge. AppMap gives you clear visual reports of how AI-generated code changes application behavior, highlighting unexpected side effects, security risks and breaking changes.",
 } as const;
 
 export function HomeHero() {
