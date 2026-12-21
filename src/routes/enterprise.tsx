@@ -73,7 +73,7 @@ function EnterprisePageInner() {
                   Enterprise
                 </div>
                 <h1 className="mt-4 max-w-4xl text-[32px] font-extrabold leading-[1.1] tracking-[-1px] text-[#f2effb] sm:text-[40px]">
-                  AI finds more bugs. AI writes more fixes. Who verifies them all?
+                  AI finds more bugs. AI writes more fixes. How do you verify them all?
                 </h1>
                 <p className="mt-5 max-w-[760px] text-[19px] leading-[1.6] text-[#a99fc7]">
                   Human review is now the bottleneck. Your developers face more findings, fixes and pull requests than they can check.
