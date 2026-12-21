@@ -123,6 +123,27 @@ function EnterprisePageInner() {
 
         <RuntimeBehaviorAnalysis />
 
+        <section className="px-6 py-12">
+          <div className="mx-auto max-w-[1120px]">
+            <h2 className="text-[28px] font-bold tracking-tight text-[#f2effb] sm:text-[34px]">
+              Reduce the cost of repeated investigations across teams.
+            </h2>
+            <p className="mt-4 max-w-[820px] text-[17px] leading-relaxed text-[#a99fc7]">
+              When teams commit sanitized Gold Traces, agents working on different branches
+              can reuse the same baseline. Each agent can spend its time and tokens investigating
+              what changed instead of reconstructing how the last release worked.
+            </p>
+            <p className="mt-4 max-w-[820px] text-[17px] leading-relaxed text-[#f2effb]">
+              In AppMap’s internal benchmark on a private Java application, agents using runtime
+              traces fixed the same bugs at about 71% lower cost than agents using source code alone.
+              This measures debugging costs. The study did not isolate savings from reusing a baseline.
+            </p>
+            <a href="/benchmarks" className="mt-4 inline-block font-semibold text-[#ff07aa] hover:underline">
+              See the cost comparison and study limits →
+            </a>
+          </div>
+        </section>
+
         <section className="px-6 pb-4">
           <div className="mx-auto flex max-w-[1120px] flex-col gap-5 rounded-2xl border border-[#ff07aa]/45 bg-[#ff07aa]/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
             <div className="max-w-[680px]">

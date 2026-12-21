@@ -111,12 +111,13 @@ function Index() {
         <section className="border-t border-b border-[#2c2353] bg-[#0d0a1a] px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-[1120px]">
             <h2 className="max-w-[760px] text-[24px] font-extrabold leading-tight tracking-[-0.7px] text-[#f2effb] sm:text-[32px]">
-              Gold Traces show your team what changed.
+              Record once. Reuse across pull requests.
             </h2>
             <p className="mt-3 max-w-[760px] text-[15.5px] leading-[1.6] text-[#a99fc7] sm:text-[16.5px]">
-              Gold Traces preserve a record of how key workflows ran in a previous release.
-              AppMap Review compares fresh recordings of those workflows with the saved traces.
-              Your team decides which changes to accept.
+              Commit sanitized Gold Traces with your code. Every agent can reuse the same
+              baseline without spending time and tokens recreating it for each pull request.
+              AppMap Review compares fresh recordings with that baseline and flags changes
+              for your team to review.
             </p>
             <div className="mt-6">
               <BranchingWorkflow />

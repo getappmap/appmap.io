@@ -3,24 +3,23 @@ export function BenchmarkStrip() {
     <section className="border-b border-[#2c2353] bg-[#0d0a1a] px-6 py-20">
       <div className="mx-auto max-w-[1120px]">
         <h2 className="max-w-[820px] text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-          Does runtime context improve AI coding performance?
+          About 71% lower bug-fixing cost in AppMap’s benchmark
         </h2>
         <p className="mt-4 max-w-[720px] text-[16px] leading-relaxed text-[#a99fc7]">
-          In one internal two-problem primary study, under a three-tool-call limit, agents using
-          AppMap reached 100% root-cause accuracy. Source-only agents reached 28%. This is a scoped
-          study result and a hypothesis for further evaluation, not a predicted outcome for every
-          organization.
+          Agents with access to recorded traces and agents using source code alone both
+          fixed every bug in the primary comparison. The source-only approach cost about
+          3.4 times as much.
         </p>
 
         <p className="mt-3 max-w-[720px] text-[16px] font-semibold text-[#f2effb]">
-          In the primary study, the source-only condition cost about 3.4 times as much.
+          With three tool calls, agents identified the root cause in 100% of runs with traces versus 28% with source alone.
         </p>
         <p className="mt-3 max-w-[720px] text-[16px] leading-relaxed text-[#a99fc7]">
-          The lowest-cost configuration that solved every primary-study case was a compact model reading traces.
+          The accuracy test covered two problems across 256 runs.
         </p>
         <p className="mt-3 max-w-[720px] text-[13px] text-[#7c8aa6]">
-          One internal study, Claude models. Method and limits in the benchmark. Model and execution
-          costs depend on your chosen agent and environment.
+          Internal study using Claude models. Costs reflect debugging with runtime evidence.
+          Savings from reusing Gold Traces across pull requests were not measured separately.
         </p>
         <div className="mt-7 flex flex-wrap gap-3.5">
           <a

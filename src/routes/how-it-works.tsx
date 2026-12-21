@@ -173,9 +173,9 @@ function HowItWorksPage() {
               From a code change to a decision you can explain.
             </h1>
             <p className="mt-5 max-w-[760px] text-[19px] leading-[1.6] text-[#a99fc7]">
-              Ask your existing agent to run a focused integration test on the base revision and the
-              proposed change. Compare the recorded behavior, understand what still needs attention,
-              and review the findings with clear diagrams.
+              Ask your agent to run a focused integration test on your proposed change.
+              Compare the recording with a saved Gold Trace or record the base revision
+              if you need a baseline. Inspect the differences in an AppMap diagram.
             </p>
             <div className="mt-7 flex flex-wrap gap-3.5">
               <Link
@@ -349,17 +349,18 @@ function HowItWorksPage() {
               Keep selected understanding
             </div>
             <h2 className="mt-3 text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-              A shared understanding that survives the next change.
+              Reuse the baseline. Record the change.
             </h2>
             <p className="mt-4 max-w-[820px] text-[17px] leading-[1.6] text-[#a99fc7]">
-              Keep useful tests, selected recordings that have been reviewed and sanitized, and
-              reviewed findings with the code. Developers, coding agents, and CI can revisit the
-              same recorded behavior. Keep selected behavior after reviewing it; you can run your
-              first analysis without committing a baseline.
+              Review and sanitize representative recordings, then commit them as Gold Traces
+              alongside your tests. A new agent can read the same evidence without spending
+              tokens rediscovering how the accepted version behaved.
             </p>
             <p className="mt-3 max-w-[820px] text-[17px] leading-[1.6] text-[#a99fc7]">
-              Rerun those scenarios after a change to refresh the evidence, compare the result with
-              the previous review, and build on what the team already learned.
+              For each pull request, rerun the same scenarios on the proposed change.
+              AppMap Review compares the fresh recordings with the saved baseline.
+              If the baseline no longer matches the base revision, refresh it first.
+              Update the Gold Traces when your team accepts a change in behavior.
             </p>
             <LifecycleStrip />
             <div className="mt-5">
