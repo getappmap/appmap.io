@@ -180,8 +180,7 @@ function PricingPage() {
               <Bullets items={team} />
               <div className="mt-8 flex-1" />
               <p className="mb-3 text-sm leading-relaxed text-[#c6bfdf]">
-                Stripe lists Team as AppMap Pro. Checkout starts at 5 seats. Adjust the quantity
-                before paying, or select 1 for yourself.
+                Stripe lists Team as AppMap Pro. Checkout starts at 1 seat. You can add more seats at checkout.
               </p>
               <a href="https://buy.stripe.com/14k3dBewneFS4lW8ww" className={primaryBtn}>
                 Subscribe monthly · $15 per seat
