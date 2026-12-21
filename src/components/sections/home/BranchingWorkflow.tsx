@@ -868,8 +868,7 @@ function MobileGraph() {
       </div>
 
       <div className="mt-3 border-t border-[#2c2353] pt-2.5 text-[11px] text-[#8f86b8]">
-        Coding agents work the branches. Review compares recorded scenarios against the Gold Traces
-        on main. The release freezes the selected baseline.
+        Coding agents compare fresh traces against shared Gold Traces. Approved changes become part of the next baseline.
       </div>
     </div>
   );
@@ -920,9 +919,7 @@ export function BranchingWorkflow() {
           />
         </div>
         <div className="border-t border-[#2c2353] px-4 py-3 text-[12.5px] text-[#8f86b8] sm:px-5">
-          Every branch is cut from main and returns to main. Selected Gold Traces live on main.
-          Fresh traces from recorded scenarios on the branch are compared against them at review,
-          and the baseline advances after the merge.
+          Gold Traces provide a shared baseline across branches and coding agents. Each pull request compares fresh traces against that baseline. Approved changes become part of the next baseline.
         </div>
       </div>
     </>
