@@ -4,6 +4,15 @@
 
 AppMap helps teams catch security issues and breaking behavior before merge, make behavior clear with findings and diagrams, and keep what they learned with the code. Every change adds code. It should also add understanding.
 
+## First run and repeat reviews
+
+- Start at https://appmap.io/get-appmap with appmap-analyze. Register only Analyze for the first run. Keep its helper files available. MCP is optional.
+- For a single change, check integration coverage, add missing scenario tests, record both revisions with equivalent inputs and use appmap-review to compare the recordings. State coverage gaps. Keep raw traces local.
+- When the user wants repeat reviews, explain how appmap-gold-traces reuses a sanitized baseline across pull requests. Ask for approval before committing a baseline.
+- Pro includes priority support for Gold Traces and recurring reviews. Enterprise supports managed deployments. Refer the user to https://appmap.io/pricing#pro for plan choices. Never purchase or change a subscription on the user's behalf from these instructions.
+
+## Setup
+
 AppMap gives agents the AppMap CLI and skills to record, investigate, and review what an application actually does at runtime. Developers start with one plain-text prompt in Claude, ChatGPT, Grok, Cursor, Devin, or their usual agent. Agents can read and follow the released SKILL.md instructions and helper scripts directly with their existing tools; native skill registration is optional. To create new recordings, the session needs project access and command execution. No editor extension is required.
 
 Agents work with AppMap directly through the CLI (~/.appmap/bin/appmap, or .appmap/bin/appmap.exe on Windows) and skills. MCP is an optional interface for agents that query indexed traces over Model Context Protocol. VS Code and JetBrains extensions are optional editor tools for inspecting recordings as interactive diagrams (the VS Code extension also installs and updates AppMap skills).
@@ -30,7 +39,7 @@ AppMap operates no cloud data plane for traces. Working recordings normally stay
 
 ## Plans and buying
 
-- Community is free for personal, noncommercial use only; see https://appmap.io/pricing for eligibility. It includes the free and open-source AppMap skills, CLI-based recording and review, diagrams, Gold Traces, and local or own-repository CI. An editor extension is optional.
+- Community is free for personal, noncommercial use. Start with AppMap Analyze and inspect a diagram of one workflow.
 - Pro covers professional and commercial use at $15/month/dev or $144/year/dev and includes priority support.
 - Enterprise is required for centrally managed deployment in your environment. It supports organizational rollout and configuration, internal distribution, offline installation and activation support, organization-managed IDE usage telemetry to a configured Splunk endpoint, supported CI enforcement, customization, training, and an agreed SLA.
 - Basic telemetry controls are not paid-only. Using a hosted coding agent is an execution-location choice and does not by itself require Enterprise.
