@@ -162,12 +162,10 @@ function CliQuickstartPage() {
               CLI Quickstart
             </div>
             <h1 className="mt-4 text-[40px] font-extrabold leading-[1.05] tracking-[-1.5px] text-[#f2effb] sm:text-[54px]">
-              Try AppMap with your agent.
+              Start with AppMap Analyze.
             </h1>
             <p className="mt-5 max-w-[780px] text-[18px] leading-[1.65] text-[#a99fc7]">
-              Open your project in Claude, ChatGPT, Grok, Cursor, Devin, or your usual agent. Paste
-              the prompt below to investigate how your code runs and ask for a clear explanation
-              with an AppMap diagram.
+              Open your project in your coding agent. Paste the prompt below to trace one workflow and see what needs attention. No saved baseline required.
             </p>
             <p className="mt-3 max-w-[780px] text-[15px] leading-[1.65] text-[#a99fc7]">
               The prompt is ordinary text. Your agent follows AppMap&apos;s instructions with its
@@ -278,8 +276,7 @@ function CliQuickstartPage() {
             <p className="mt-6 text-[14.5px] leading-[1.65] text-[#a99fc7]">
               <span className="font-semibold text-[#f2effb]">
                 Using VS Code or JetBrains? These optional extensions provide AppMap diagram views
-                alongside your agent. VS Code can also install and update AppMap skills. With
-                JetBrains, use the CLI and install skills separately.
+                alongside your agent. Both extensions can install skills and manage recordings.
               </span>
             </p>
             <div className="mt-10 rounded-2xl border border-[#2c2353] bg-[#16112b] p-6">
