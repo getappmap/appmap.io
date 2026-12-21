@@ -1,4 +1,3 @@
-import { AnalyzeVideo } from "@/components/sections/shared/AnalyzeVideo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PaperRequest } from "@/components/sections/benchmarks/PaperRequest";
 
@@ -199,11 +198,6 @@ function BenchmarksIndexPage() {
             The wild issue starts before anyone has turned the bug into instructions.
           </p>
         </div>
-      </section>
-
-      <section className="mx-auto max-w-[800px] px-6 py-12">
-        <div className="mb-3"><SectionLabel>Product demo · 1:44</SectionLabel></div>
-        <AnalyzeVideo />
       </section>
 
       {/* 3. Why SWE-bench could not isolate diagnosis */}
