@@ -12,7 +12,7 @@ import {
 
 const title = "Try AppMap with your agent | AppMap";
 const description =
-  "Open your project in Claude, ChatGPT, Grok, Cursor, Devin, or your usual agent and paste one plain-text prompt to compare Gold Traces and see which changes need review.";
+  "Open your project in Claude, ChatGPT, Grok, Cursor, Devin, or your usual agent and paste one plain-text prompt to run AppMap Analyze without a saved baseline.";
 
 export const Route = createFileRoute("/get-appmap")({
   validateSearch: (search: Record<string, unknown>): { hero?: "A" | "B" } =>
@@ -49,8 +49,8 @@ const referenceLink =
 
 const journey = [
   "Open your repository in your agent",
-  "Paste one prompt",
-  "Review the findings and diagrams",
+  "Run AppMap Analyze",
+  "Inspect the diagram",
 ];
 
 function GetAppMapPage() {
@@ -66,11 +66,10 @@ function GetAppMapPage() {
               Try AppMap
             </div>
             <h1 className="mt-4 text-[40px] font-extrabold leading-[1.05] tracking-[-1.5px] text-[#f2effb] sm:text-[54px]">
-              Try AppMap with your agent.
+              Start with AppMap Analyze.
             </h1>
             <p className="mt-5 max-w-[780px] text-[18px] leading-[1.7] text-[#a99fc7]">
-              Open your project in Claude, ChatGPT, Grok, Cursor, Devin, or your usual agent. Paste
-              the prompt below to compare recorded behavior against Gold Traces and see which changes need your attention in AppMap diagrams.
+              Open your project in your coding agent. Paste the prompt below to trace one workflow and see what needs attention. No saved baseline required.
             </p>
             <p className="mt-3 max-w-[780px] text-[15px] leading-[1.65] text-[#a99fc7]">
               The prompt is ordinary text. Your agent follows AppMap&apos;s instructions with its
@@ -130,7 +129,7 @@ function GetAppMapPage() {
               <p className="mt-3 text-[14px] leading-[1.65] text-[#a99fc7]">
                 Native skill registration and slash commands are optional. If your agent supports
                 installed skill registries, you can invoke skills with commands such as{" "}
-                <code className={inlineCode}>/appmap-gold-traces</code> or{" "}
+                <code className={inlineCode}>/appmap-analyze</code> or{" "}
                 <code className={inlineCode}>/appmap-review</code>. Otherwise, your agent can read
                 and follow the released <code className={inlineCode}>SKILL.md</code> instructions
                 directly in plain text. Capabilities vary by session, depending on project access
@@ -216,8 +215,7 @@ function GetAppMapPage() {
                 </div>
                 <div className="rounded-xl border border-[#2c2353] bg-[#0d0a1a] p-4">
                   <p className="text-[14px] leading-[1.6] text-[#a99fc7]">
-                    The JetBrains plugin provides AppMap diagram views with the CLI. Install the
-                    skills separately for your agent.
+                    Use the JetBrains plugin to install skills and inspect AppMap recordings.
                   </p>
                   <a
                     href={JETBRAINS_INSTALL_URL}
