@@ -146,8 +146,7 @@ function TeamPage() {
               Work with us
             </h2>
             <p className="mt-6 max-w-[760px] text-[17px] leading-[1.7] text-[#a99fc7]">
-              Community is free for individuals and organizations up to 25 developers. Team adds
-              priority support at $15 per developer per month and is required above 25 developers.{" "}
+              Community is free for personal, noncommercial use only. Pro covers professional use and includes priority support for $15/month/dev.{" "}
               <Link to="/pricing" className="font-semibold text-[#ff07aa] hover:underline">
                 Compare plans
               </Link>
