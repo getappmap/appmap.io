@@ -145,7 +145,7 @@ function Index() {
         </section>
         <EnterpriseStrip
           heading="Focus human review on the changes that matter."
-          body="A test can confirm that customers see only their own records and still miss that the total includes another account’s activity. AppMap traces the calls and SQL queries behind the request as the test runs. By comparing that trace with a saved Gold Trace, your agent can show you in a diagram where the account filter disappeared and which query to review before you merge."
+          body="Your integration test runs the workflow. AppMap records a runtime trace of the calls and queries behind it. Your agent compares that trace with a saved Gold Trace and uses diagrams to show you changes the test never checked. A customer might see only their own records, for example, while the query that calculates the total includes another account’s activity."
         />
         <BeforeMerge />
         <Reviews />
