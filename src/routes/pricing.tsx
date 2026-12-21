@@ -74,14 +74,14 @@ const community = [
   "Start with AppMap Analyze on a personal project",
   "Record a workflow and inspect a diagram",
   "Check a single change using before-and-after recordings",
-  "Community support",
+  "Self-service docs and community discussions",
 ];
 
 const pro = [
   "Everything in Community for professional use",
   "Priority help setting up AppMap’s Gold Traces",
   "Reuse approved baselines across pull requests",
-  "Support for integration test coverage and reviews in CI",
+  "Priority support for recording and CI review issues",
 ];
 
 const enterprise = [
@@ -102,15 +102,15 @@ const planFaqs = [
   },
   {
     q: "Can I use the CLI and skills on Community?",
-    a: "Start with AppMap Analyze for personal, noncommercial use. Pro adds professional use and priority help with Gold Traces and recurring reviews. Separately licensed open-source skills retain their existing permissions.",
+    a: "Yes. Start with AppMap Analyze. Community includes documentation and peer support. Choose Pro for priority troubleshooting with the AppMap team.",
   },
   {
     q: "Does running a review in CI require Enterprise?",
-    a: "No. Use Pro for professional reviews in your own CI workflows. Enterprise covers centrally managed deployment and the organization-wide controls and services described on this page. Contact AppMap to confirm the deployment scope.",
+    a: "No. Running CI alone does not require Enterprise. Pro includes priority help with reviews in your own CI workflows. Enterprise covers centrally managed deployment and the organization-wide controls and services described on this page. Contact AppMap to confirm the deployment scope.",
   },
   {
     q: "Which plan should I choose for work?",
-    a: "For new subscriptions, choose Pro for professional or commercial use, even if you work alone. Centrally managed deployments require Enterprise. Existing agreements continue under their terms. The licenses of AppMap’s open-source components remain unchanged.",
+    a: "Choose Pro for professional use of AppMap’s proprietary software, even if you work alone. Centrally managed deployments require Enterprise. Existing agreements continue under their terms. The licenses of AppMap’s open-source components remain unchanged.",
   },
   {
     q: "How is the developer count determined?",
@@ -222,6 +222,22 @@ function PricingPage() {
                 </a>
               </p>
             </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="open-source" className="px-6 pb-10">
+          <div className="mx-auto max-w-[1040px]">
+            <h2 id="open-source" className="text-[24px] font-bold text-am-ink">What’s open source? What does Pro support?</h2>
+            <p className="mt-3 leading-relaxed text-[#c6bfdf]">
+              The <a className={accent} href="https://github.com/getappmap/skills/blob/main/LICENSE">AppMap skills are MIT licensed</a>.
+              You can use those skills for free, including at work. Each open-source component keeps its own license.
+              The personal-use limit applies to AppMap’s proprietary Community software.
+            </p>
+            <p className="mt-3 leading-relaxed text-[#c6bfdf]">
+              A Pro subscription helps fund AppMap development and gives you priority technical support
+              for recording, Gold Traces and pull request reviews. For self-service help, start with the{" "}
+              <a className={accent} href="/docs/get-started-with-appmap/">getting started guide</a>.
+            </p>
           </div>
         </section>
 
