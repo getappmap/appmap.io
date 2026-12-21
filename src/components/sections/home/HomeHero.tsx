@@ -21,7 +21,29 @@ const copy = {
     body: "AppMap independently records how your code runs. Your agent uses that data to check its own work. You get a visual report of unexpected behavior, security risks and breaking changes before you merge.",
 } as const;
 
+function useReviewPrompt() {
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const fallbackRef = useRef<HTMLTextAreaElement>(null);
+
+  async function copy() {
+    try {
+      if (!navigator.clipboard) throw new Error("Clipboard API unavailable");
+      await navigator.clipboard.writeText(AGENT_SETUP_PROMPT);
+      setStatus("copied");
+    } catch {
+      setStatus("failed");
+      requestAnimationFrame(() => {
+        fallbackRef.current?.focus();
+        fallbackRef.current?.select();
+      });
+    }
+  }
+
+  return { status, copy, fallbackRef };
+}
+
 export function HomeHero() {
+  const { status, copy: copyPrompt, fallbackRef } = useReviewPrompt();
 
   return (
     <section
@@ -49,12 +71,13 @@ export function HomeHero() {
             {copy.body}
           </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-6">
-              <Link
-                to="/use-cases/security"
+              <button
+                type="button"
+                onClick={copyPrompt}
                 className={`rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110 ${focusRing}`}
               >
-                See the security example
-              </Link>
+                Copy review prompt
+              </button>
               <Link
                 to="/book-a-demo"
                 search={{ hero: "B" }}
@@ -71,6 +94,17 @@ export function HomeHero() {
                 Developer setup
               </Link>
             </div>
+          <div role="status" className="text-sm text-am-ink">
+            {status === "copied" && <p className="mt-3">Copied. Paste the review prompt into your coding agent.</p>}
+            {status === "failed" && (
+              <div className="mt-3">
+                <p>Copy the selected prompt with ⌘C or Ctrl+C.</p>
+                <textarea ref={fallbackRef} readOnly value={AGENT_SETUP_PROMPT} rows={5}
+                  aria-label="Review prompt" onFocus={e => e.currentTarget.select()}
+                  className="mt-2 w-full rounded-lg border border-am-line bg-am-bg p-3 text-am-ink" />
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="order-2 min-w-0 lg:order-none">
@@ -90,22 +124,7 @@ const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff07aa]";
 
 function InstallPanels() {
-  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
-  const fallbackRef = useRef<HTMLTextAreaElement>(null);
-
-  async function copy() {
-    try {
-      if (!navigator.clipboard) throw new Error("Clipboard API unavailable");
-      await navigator.clipboard.writeText(AGENT_SETUP_PROMPT);
-      setStatus("copied");
-    } catch {
-      setStatus("failed");
-      requestAnimationFrame(() => {
-        fallbackRef.current?.focus();
-        fallbackRef.current?.select();
-      });
-    }
-  }
+  const { status, copy, fallbackRef } = useReviewPrompt();
 
   return (
     <div id="developers" className="scroll-mt-20 order-3 grid gap-3.5 sm:gap-5 lg:order-none lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
