@@ -12,7 +12,7 @@ import {
 
 const title = "Try AppMap with your agent | AppMap";
 const description =
-  "Open your project in Claude, ChatGPT, Grok, Cursor, Devin, or your usual agent and paste one plain-text prompt to investigate how your code runs and request an AppMap diagram.";
+  "Open your project in Claude, ChatGPT, Grok, Cursor, Devin, or your usual agent and paste one plain-text prompt to compare Gold Traces and see which changes need review.";
 
 export const Route = createFileRoute("/get-appmap")({
   validateSearch: (search: Record<string, unknown>): { hero?: "A" | "B" } =>
@@ -50,7 +50,7 @@ const referenceLink =
 const journey = [
   "Open your repository in your agent",
   "Paste one prompt",
-  "Review the answer and requested diagram",
+  "Review the findings and diagrams",
 ];
 
 function GetAppMapPage() {
@@ -70,8 +70,7 @@ function GetAppMapPage() {
             </h1>
             <p className="mt-5 max-w-[780px] text-[18px] leading-[1.7] text-[#a99fc7]">
               Open your project in Claude, ChatGPT, Grok, Cursor, Devin, or your usual agent. Paste
-              the prompt below to investigate how your code runs and ask for a clear explanation
-              with an AppMap diagram.
+              the prompt below to compare recorded behavior against Gold Traces and see which changes need your attention in AppMap diagrams.
             </p>
             <p className="mt-3 max-w-[780px] text-[15px] leading-[1.65] text-[#a99fc7]">
               The prompt is ordinary text. Your agent follows AppMap&apos;s instructions with its
@@ -131,8 +130,8 @@ function GetAppMapPage() {
               <p className="mt-3 text-[14px] leading-[1.65] text-[#a99fc7]">
                 Native skill registration and slash commands are optional. If your agent supports
                 installed skill registries, you can invoke skills with commands such as{" "}
-                <code className={inlineCode}>/appmap-analyze</code> or{" "}
-                <code className={inlineCode}>/appmap-diagram</code>. Otherwise, your agent can read
+                <code className={inlineCode}>/appmap-gold-traces</code> or{" "}
+                <code className={inlineCode}>/appmap-review</code>. Otherwise, your agent can read
                 and follow the released <code className={inlineCode}>SKILL.md</code> instructions
                 directly in plain text. Capabilities vary by session, depending on project access
                 and command execution.

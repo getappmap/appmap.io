@@ -4,27 +4,8 @@ import { AGENT_SETUP_PROMPT, SKILLS_REPO_URL } from "@/components/common/AgentSe
 import { JETBRAINS_INSTALL_URL, VSCODE_INSTALL_URL } from "@/components/layout/Header";
 import { HeroBehaviorComparison } from "./HeroBehaviorComparison";
 
-export type HeroVariant = "A" | "B";
-
-const HERO_COPY = {
-  A: {
-    eyebrow: "Behavioral context for coding agents and humans",
-    headline: (
-      <>
-        AI writes the <span className="underline decoration-2 underline-offset-4">code</span>.
-      </>
-    ),
-    secondLine: (
-      <>
-        See, review and fix{" "}
-        <em className="italic underline decoration-2 underline-offset-4">behavior</em> before you
-        ship it.
-      </>
-    ),
-    body: "Give your agent a recording of the calls and queries behind a change. Get clear findings and diagrams to understand the risks before merge, then keep what you learned with the code. Context for AI and pictures for you.",
-  },
-  B: {
-    eyebrow: "Software verification at scale",
+const copy = {
+    eyebrow: "Independent runtime verification",
     headline: (
       <>
         AI writes <span className="underline decoration-2 underline-offset-4">code</span> faster
@@ -33,15 +14,13 @@ const HERO_COPY = {
     secondLine: (
       <>
         than teams can <em className="italic underline decoration-2 underline-offset-4">verify</em>{" "}
-        how it behaves.
+        it.
       </>
     ),
-    body: "Your team is still accountable for security and uptime. AppMap helps developers verify more of the behavior that matters before each release, including whether customer data stays within account boundaries.",
-  },
+    body: "AppMap captures application behavior independently of the AI that wrote the code. It compares new recordings with Gold Traces from previous releases and flags important changes. Your agent uses AppMap diagrams to show you what needs your attention and why.",
 } as const;
 
-export function HomeHero({ variant = "A" }: { variant?: HeroVariant }) {
-  const copy = HERO_COPY[variant];
+export function HomeHero() {
 
   return (
     <section
@@ -65,7 +44,6 @@ export function HomeHero({ variant = "A" }: { variant?: HeroVariant }) {
           <p className="mt-2.5 max-w-[560px] text-[14.5px] leading-[1.5] text-[#a99fc7] sm:mt-3.5 sm:text-[16.5px] sm:leading-[1.55]">
             {copy.body}
           </p>
-          {variant === "B" && (
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-6">
               <Link
                 to="/"
@@ -91,12 +69,11 @@ export function HomeHero({ variant = "A" }: { variant?: HeroVariant }) {
                 Developer setup
               </Link>
             </div>
-          )}
         </div>
 
         <HeroBehaviorComparison />
 
-        <InstallPanels variant={variant} />
+        <InstallPanels />
       </div>
     </section>
   );
@@ -105,7 +82,7 @@ export function HomeHero({ variant = "A" }: { variant?: HeroVariant }) {
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff07aa]";
 
-function InstallPanels({ variant }: { variant: HeroVariant }) {
+function InstallPanels() {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const fallbackRef = useRef<HTMLTextAreaElement>(null);
 
@@ -131,7 +108,7 @@ function InstallPanels({ variant }: { variant: HeroVariant }) {
         </h2>
         <p className="order-2 mt-1.5 text-[14px] leading-[1.5] text-[#f2effb] sm:order-none sm:text-[14.5px] sm:leading-[1.55]">
           Use Claude, ChatGPT, Grok, Cursor, Devin, or your usual agent. Give it access to your
-          project and paste one prompt to get an explanation with an AppMap diagram.
+          project and paste one prompt to compare behavior against Gold Traces and see what needs review.
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2.5 sm:mt-3.5 sm:gap-x-5">
           <button
@@ -139,11 +116,11 @@ function InstallPanels({ variant }: { variant: HeroVariant }) {
             onClick={copy}
             className={`rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-4 py-2 text-[14px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110 sm:px-5 sm:py-2.5 ${focusRing}`}
           >
-            Copy prompt
+            Copy review prompt
           </button>
           <Link
             to="/get-appmap"
-            search={{ hero: variant }}
+            search={{ hero: "B" }}
             className={`text-[13.5px] font-semibold text-[#f2effb] underline decoration-[#ff07aa] underline-offset-4 hover:text-[#ff07aa] ${focusRing}`}
           >
             Try with your agent

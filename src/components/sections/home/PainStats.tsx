@@ -30,12 +30,11 @@ export function PainStats() {
     <section className="border-t border-b border-[#2c2353] bg-[#0d0a1a] px-6 py-20">
       <div className="mx-auto max-w-[1120px]">
         <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-          With AI coding agents, code is shipping fast. <span className="text-[#F87171]">Confidence is not.</span>
+          AI writes more code. <span className="text-[#F87171]">What needs human review?</span>
         </h2>
         <p className="mt-3 text-[17px] text-[#a99fc7]">
-          AppMap gives coding agents and reviewers runtime evidence before merge. It records selected
-          application scenarios and shows how behavior changed at the pull request. That is where a defect
-          that passed every unit test can still be caught, before it reaches production.
+          Your agent can compare recorded scenarios and flag changes for review. AppMap diagrams
+          show where behavior changed so you can decide whether the change was intended.
         </p>
 
         <ul className="mt-10 grid gap-5 grid-cols-1 sm:grid-cols-3">
@@ -67,12 +66,10 @@ export function PainStats() {
             What did this change do to the rest of the application?
           </h3>
           <p className="mt-2 max-w-[860px] text-[15px] leading-relaxed text-[#a99fc7] sm:text-[16px]">
-            A coding agent works on the task it was given. What the change did outside that task is
-            what the reviewing developer needs to see. In a recorded scenario, AppMap can show new
-            calls between components, new queries, new calls to outside services, a permission check
-            present on one path and missing on the path beside it, or a timeout stacked on another
-            timeout. Findings can be attached to the pull request with the recording that shows
-            them.
+            You shouldn’t have to know which questions to ask. A save can report success even
+            as it deletes existing records. Your agent can use an AppMap diagram to trace the
+            request to the unexpected database operation and show you where to look.
+            Attach the finding and its recording to the pull request so reviewers can inspect the evidence.
           </p>
         </div>
       </div>

@@ -1,5 +1,3 @@
-import { createServerFn } from "@tanstack/react-start";
-import { getCookie, setCookie, setResponseHeader } from "@tanstack/react-start/server";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Header } from "@/components/layout/Header";
@@ -18,29 +16,11 @@ import { ClosingCTA } from "@/components/sections/home/ClosingCTA";
 import { BenchmarkStrip } from "@/components/sections/home/BenchmarkStrip";
 import { EnterpriseStrip } from "@/components/sections/home/EnterpriseStrip";
 
-const title = "AppMap | See, review and fix code behavior before you ship";
+const title = "AppMap | Independent Runtime Verification for AI-Generated Code";
 const description =
-  "Give your coding agent recorded calls and queries behind a change. Understand the risks with clear findings and diagrams, then keep what you learned with the code.";
-
-// Resolve before SSR so the first paint and hydration agree. Explicit campaign
-// links take precedence without overwriting a visitor's random assignment.
-const assignHomepage = createServerFn({ method: "GET" }).handler((): "A" | "B" => {
-  setResponseHeader("Cache-Control", "private, no-store");
-  const saved = getCookie("appmap_home_v1");
-  if (saved === "A" || saved === "B") return saved;
-  const variant = Math.random() < 0.5 ? "A" : "B";
-  setCookie("appmap_home_v1", variant, {
-    path: "/",
-    secure: true,
-    httpOnly: true,
-    sameSite: "lax",
-  });
-  return variant;
-});
+  "Compare recorded behavior across releases. See which changes need human review with AppMap diagrams of the calls and queries behind each finding.";
 
 export const Route = createFileRoute("/")({
-  loaderDeps: ({ search }) => ({ hero: search.hero }),
-  loader: async ({ deps }) => deps.hero ?? (await assignHomepage()),
   validateSearch: (search: Record<string, unknown>): { hero?: "A" | "B" } =>
     search.hero === "A" || search.hero === "B" ? { hero: search.hero } : {},
   head: () => ({
@@ -124,22 +104,21 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const heroVariant = Route.useLoaderData();
 
   return (
     <div className="min-h-screen bg-[#0d0a1a]">
-      <Header hero={heroVariant} />
-      <main data-homepage-variant={heroVariant}>
-        <HomeHero variant={heroVariant} />
+      <Header hero="B" />
+      <main>
+        <HomeHero />
         <section className="border-t border-b border-[#2c2353] bg-[#0d0a1a] px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-[1120px]">
             <h2 className="max-w-[760px] text-[24px] font-extrabold leading-tight tracking-[-0.7px] text-[#f2effb] sm:text-[32px]">
-              Keep understanding with the code.
+              Gold Traces show your team what changed.
             </h2>
             <p className="mt-3 max-w-[760px] text-[15.5px] leading-[1.6] text-[#a99fc7] sm:text-[16.5px]">
-              Keep useful tests, selected recordings, and reviewed findings with the code.
-              Developers and agents can revisit the same behavior and build on what the team
-              already learned.
+              Gold Traces preserve a record of how key workflows ran in a previous release.
+              AppMap Review compares fresh recordings of those workflows with the saved traces.
+              Your team decides which changes to accept.
             </p>
             <div className="mt-6">
               <BranchingWorkflow />
@@ -156,7 +135,7 @@ function Index() {
         <TrustBar />
         <HowItWorksReveal />
         <BehavioralReview />
-        <ClosingCTA hero={heroVariant} />
+        <ClosingCTA hero="B" />
       </main>
     </div>
   );
