@@ -7,11 +7,9 @@ import { ReviewLoop } from "@/components/sections/home/ReviewLoop";
 import { PainStats } from "@/components/sections/home/PainStats";
 import { BeforeMerge } from "@/components/sections/shared/BeforeMerge";
 
-import { TrustBar } from "@/components/sections/home/TrustBar";
 import { ReviewWhatAIDid } from "@/components/sections/home/ReviewWhatAIDid";
 import { BehavioralReview } from "@/components/sections/home/BehavioralReview";
 import { Reviews } from "@/components/sections/home/Reviews";
-import { HowItWorksReveal } from "@/components/sections/home/HowItWorksReveal";
 import { ClosingCTA } from "@/components/sections/home/ClosingCTA";
 import { BenchmarkStrip } from "@/components/sections/home/BenchmarkStrip";
 import { EnterpriseStrip } from "@/components/sections/home/EnterpriseStrip";
@@ -135,8 +133,6 @@ function Index() {
         <ReviewLoop />
         <ReviewWhatAIDid />
         <BenchmarkStrip />
-        <TrustBar />
-        <HowItWorksReveal />
         <BehavioralReview />
         <ClosingCTA hero="B" />
       </main>

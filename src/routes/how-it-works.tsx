@@ -1,3 +1,4 @@
+import { HowItWorksReveal } from "@/components/sections/home/HowItWorksReveal";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LanguageCoverage } from "@/components/common/LanguageCoverage";
 import { Header } from "@/components/layout/Header";
@@ -293,6 +294,8 @@ function HowItWorksPage() {
             </div>
           </div>
         </section>
+
+        <HowItWorksReveal />
 
         <section className="px-6 py-20">
           <div className="mx-auto max-w-[1120px]">
