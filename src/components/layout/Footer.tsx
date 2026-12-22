@@ -14,6 +14,7 @@ const cols: {
   {
     heading: "Product",
     links: [
+      { label: "Runtime code review", href: "/runtime-code-review" },
       { label: "Features", href: "/features" },
       { label: "Gold Traces", href: "/gold-traces" },
       { label: "Benchmarks", href: "/benchmarks" },

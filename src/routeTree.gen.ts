@@ -15,6 +15,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SecurityFaqRouteImport } from './routes/security-faq'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SavingsCalculatorRouteImport } from './routes/savings-calculator'
+import { Route as RuntimeCodeReviewRouteImport } from './routes/runtime-code-review'
 import { Route as ReleaseNotesRouteImport } from './routes/release-notes'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -40,6 +41,8 @@ import { Route as UseCasesFinancialServicesRouteImport } from './routes/use-case
 import { Route as ResearchRuntimeRcaDotpdfRouteImport } from './routes/research.runtime-rca[.]pdf'
 import { Route as ResearchRuntimeRcaRouteImport } from './routes/research.runtime-rca'
 import { Route as NavieSplatRouteImport } from './routes/navie.$'
+import { Route as CompareGreptileTrexRouteImport } from './routes/compare.greptile-trex'
+import { Route as CompareGreptileRouteImport } from './routes/compare.greptile'
 import { Route as CommunityTermsAndConditionsDothtmlRouteImport } from './routes/community.terms-and-conditions[.]html'
 import { Route as CommunityTermsAndConditionsRouteImport } from './routes/community.terms-and-conditions'
 import { Route as CommunityPrivacyPolicyDothtmlRouteImport } from './routes/community.privacy-policy[.]html'
@@ -77,6 +80,11 @@ const SecurityRoute = SecurityRouteImport.update({
 const SavingsCalculatorRoute = SavingsCalculatorRouteImport.update({
   id: '/savings-calculator',
   path: '/savings-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RuntimeCodeReviewRoute = RuntimeCodeReviewRouteImport.update({
+  id: '/runtime-code-review',
+  path: '/runtime-code-review',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReleaseNotesRoute = ReleaseNotesRouteImport.update({
@@ -207,6 +215,16 @@ const NavieSplatRoute = NavieSplatRouteImport.update({
   path: '/navie/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompareGreptileTrexRoute = CompareGreptileTrexRouteImport.update({
+  id: '/compare/greptile-trex',
+  path: '/compare/greptile-trex',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareGreptileRoute = CompareGreptileRouteImport.update({
+  id: '/compare/greptile',
+  path: '/compare/greptile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CommunityTermsAndConditionsDothtmlRoute =
   CommunityTermsAndConditionsDothtmlRouteImport.update({
     id: '/community/terms-and-conditions.html',
@@ -271,6 +289,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/release-notes': typeof ReleaseNotesRoute
+  '/runtime-code-review': typeof RuntimeCodeReviewRoute
   '/savings-calculator': typeof SavingsCalculatorRoute
   '/security': typeof SecurityRoute
   '/security-faq': typeof SecurityFaqRoute
@@ -284,6 +303,8 @@ export interface FileRoutesByFullPath {
   '/community/privacy-policy.html': typeof CommunityPrivacyPolicyDothtmlRoute
   '/community/terms-and-conditions': typeof CommunityTermsAndConditionsRoute
   '/community/terms-and-conditions.html': typeof CommunityTermsAndConditionsDothtmlRoute
+  '/compare/greptile': typeof CompareGreptileRoute
+  '/compare/greptile-trex': typeof CompareGreptileTrexRoute
   '/navie/$': typeof NavieSplatRoute
   '/research/runtime-rca': typeof ResearchRuntimeRcaRoute
   '/research/runtime-rca.pdf': typeof ResearchRuntimeRcaDotpdfRoute
@@ -311,6 +332,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/release-notes': typeof ReleaseNotesRoute
+  '/runtime-code-review': typeof RuntimeCodeReviewRoute
   '/savings-calculator': typeof SavingsCalculatorRoute
   '/security': typeof SecurityRoute
   '/security-faq': typeof SecurityFaqRoute
@@ -324,6 +346,8 @@ export interface FileRoutesByTo {
   '/community/privacy-policy.html': typeof CommunityPrivacyPolicyDothtmlRoute
   '/community/terms-and-conditions': typeof CommunityTermsAndConditionsRoute
   '/community/terms-and-conditions.html': typeof CommunityTermsAndConditionsDothtmlRoute
+  '/compare/greptile': typeof CompareGreptileRoute
+  '/compare/greptile-trex': typeof CompareGreptileTrexRoute
   '/navie/$': typeof NavieSplatRoute
   '/research/runtime-rca': typeof ResearchRuntimeRcaRoute
   '/research/runtime-rca.pdf': typeof ResearchRuntimeRcaDotpdfRoute
@@ -353,6 +377,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/release-notes': typeof ReleaseNotesRoute
+  '/runtime-code-review': typeof RuntimeCodeReviewRoute
   '/savings-calculator': typeof SavingsCalculatorRoute
   '/security': typeof SecurityRoute
   '/security-faq': typeof SecurityFaqRoute
@@ -366,6 +391,8 @@ export interface FileRoutesById {
   '/community/privacy-policy.html': typeof CommunityPrivacyPolicyDothtmlRoute
   '/community/terms-and-conditions': typeof CommunityTermsAndConditionsRoute
   '/community/terms-and-conditions.html': typeof CommunityTermsAndConditionsDothtmlRoute
+  '/compare/greptile': typeof CompareGreptileRoute
+  '/compare/greptile-trex': typeof CompareGreptileTrexRoute
   '/navie/$': typeof NavieSplatRoute
   '/research/runtime-rca': typeof ResearchRuntimeRcaRoute
   '/research/runtime-rca.pdf': typeof ResearchRuntimeRcaDotpdfRoute
@@ -396,6 +423,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/release-notes'
+    | '/runtime-code-review'
     | '/savings-calculator'
     | '/security'
     | '/security-faq'
@@ -409,6 +437,8 @@ export interface FileRouteTypes {
     | '/community/privacy-policy.html'
     | '/community/terms-and-conditions'
     | '/community/terms-and-conditions.html'
+    | '/compare/greptile'
+    | '/compare/greptile-trex'
     | '/navie/$'
     | '/research/runtime-rca'
     | '/research/runtime-rca.pdf'
@@ -436,6 +466,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/release-notes'
+    | '/runtime-code-review'
     | '/savings-calculator'
     | '/security'
     | '/security-faq'
@@ -449,6 +480,8 @@ export interface FileRouteTypes {
     | '/community/privacy-policy.html'
     | '/community/terms-and-conditions'
     | '/community/terms-and-conditions.html'
+    | '/compare/greptile'
+    | '/compare/greptile-trex'
     | '/navie/$'
     | '/research/runtime-rca'
     | '/research/runtime-rca.pdf'
@@ -477,6 +510,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/release-notes'
+    | '/runtime-code-review'
     | '/savings-calculator'
     | '/security'
     | '/security-faq'
@@ -490,6 +524,8 @@ export interface FileRouteTypes {
     | '/community/privacy-policy.html'
     | '/community/terms-and-conditions'
     | '/community/terms-and-conditions.html'
+    | '/compare/greptile'
+    | '/compare/greptile-trex'
     | '/navie/$'
     | '/research/runtime-rca'
     | '/research/runtime-rca.pdf'
@@ -519,6 +555,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ReleaseNotesRoute: typeof ReleaseNotesRoute
+  RuntimeCodeReviewRoute: typeof RuntimeCodeReviewRoute
   SavingsCalculatorRoute: typeof SavingsCalculatorRoute
   SecurityRoute: typeof SecurityRoute
   SecurityFaqRoute: typeof SecurityFaqRoute
@@ -531,6 +568,8 @@ export interface RootRouteChildren {
   CommunityPrivacyPolicyDothtmlRoute: typeof CommunityPrivacyPolicyDothtmlRoute
   CommunityTermsAndConditionsRoute: typeof CommunityTermsAndConditionsRoute
   CommunityTermsAndConditionsDothtmlRoute: typeof CommunityTermsAndConditionsDothtmlRoute
+  CompareGreptileRoute: typeof CompareGreptileRoute
+  CompareGreptileTrexRoute: typeof CompareGreptileTrexRoute
   NavieSplatRoute: typeof NavieSplatRoute
   ResearchRuntimeRcaRoute: typeof ResearchRuntimeRcaRoute
   ResearchRuntimeRcaDotpdfRoute: typeof ResearchRuntimeRcaDotpdfRoute
@@ -582,6 +621,13 @@ declare module '@tanstack/react-router' {
       path: '/savings-calculator'
       fullPath: '/savings-calculator'
       preLoaderRoute: typeof SavingsCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/runtime-code-review': {
+      id: '/runtime-code-review'
+      path: '/runtime-code-review'
+      fullPath: '/runtime-code-review'
+      preLoaderRoute: typeof RuntimeCodeReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/release-notes': {
@@ -759,6 +805,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NavieSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compare/greptile-trex': {
+      id: '/compare/greptile-trex'
+      path: '/compare/greptile-trex'
+      fullPath: '/compare/greptile-trex'
+      preLoaderRoute: typeof CompareGreptileTrexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/greptile': {
+      id: '/compare/greptile'
+      path: '/compare/greptile'
+      fullPath: '/compare/greptile'
+      preLoaderRoute: typeof CompareGreptileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/community/terms-and-conditions.html': {
       id: '/community/terms-and-conditions.html'
       path: '/community/terms-and-conditions.html'
@@ -851,6 +911,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ReleaseNotesRoute: ReleaseNotesRoute,
+  RuntimeCodeReviewRoute: RuntimeCodeReviewRoute,
   SavingsCalculatorRoute: SavingsCalculatorRoute,
   SecurityRoute: SecurityRoute,
   SecurityFaqRoute: SecurityFaqRoute,
@@ -864,6 +925,8 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityTermsAndConditionsRoute: CommunityTermsAndConditionsRoute,
   CommunityTermsAndConditionsDothtmlRoute:
     CommunityTermsAndConditionsDothtmlRoute,
+  CompareGreptileRoute: CompareGreptileRoute,
+  CompareGreptileTrexRoute: CompareGreptileTrexRoute,
   NavieSplatRoute: NavieSplatRoute,
   ResearchRuntimeRcaRoute: ResearchRuntimeRcaRoute,
   ResearchRuntimeRcaDotpdfRoute: ResearchRuntimeRcaDotpdfRoute,
