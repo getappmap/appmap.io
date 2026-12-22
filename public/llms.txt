@@ -54,7 +54,7 @@ AppMap operates no cloud data plane for traces. Working recordings normally stay
 
 ## Pages
 
-- [Home](https://appmap.io/): Bugs happen across components. AppMap proves the fix. It records your application before and after a change so your agent can show what changed across components, services and databases.
+- [Home](https://appmap.io/): Your AI agent made the code change. What else did it change? AppMap records how your application behaves before and after a code change, so you can see side effects your AI didn’t think to check.
 - [Runtime code review](https://appmap.io/runtime-code-review): Compare recorded API calls and SQL before and after a change.
 - [AppMap vs Greptile](https://appmap.io/compare/greptile): Compare pricing, deployment and review workflows.
 - [AppMap vs Greptile TREX](https://appmap.io/compare/greptile-trex): Evaluate runtime verification with a payment retry.

@@ -505,7 +505,7 @@ export function InteractionWebPanel() {
         <InteractionWeb />
       </div>
       <div className="border-t border-[#2c2353] px-4 py-3 text-center text-[14px] font-bold text-[#ff07aa] sm:px-6">
-        Catch bugs that only surface when your services <em>run together</em>.
+        Catch the bugs that only show up <em>between</em> components.
       </div>
     </div>
   );

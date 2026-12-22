@@ -1,8 +1,6 @@
 import { InteractionWebPanel } from "@/components/sections/enterprise/RuntimeBehaviorAnalysis";
-import { Link } from "@tanstack/react-router";
 
 const copy = {
-  eyebrow: "Runtime code review for AI-generated code",
   headline: "Your AI agent made the code change.",
   secondLine: "What else did it change?",
   body: (
@@ -24,10 +22,7 @@ export function HomeHero() {
     >
       <div className="mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-8">
         <div className="order-1 lg:order-none">
-          <div className="text-[12px] font-bold uppercase tracking-[1.5px] text-[#ff07aa] sm:text-[13px]">
-            {copy.eyebrow}
-          </div>
-          <h1 className="mt-2.5 text-[28px] font-extrabold leading-[1.08] tracking-[-0.9px] sm:mt-3.5 sm:text-[44px] sm:tracking-[-1.5px] lg:text-[42px]">
+          <h1 className="text-[28px] font-extrabold leading-[1.08] tracking-[-0.9px] sm:text-[44px] sm:tracking-[-1.5px] lg:text-[42px]">
             <span className="block text-[#f2effb]">{copy.headline}</span>{" "}
             {"secondLine" in copy && (
               <span className="mt-[0.18em] block text-[#ff07aa]">{copy.secondLine}</span>
@@ -36,48 +31,12 @@ export function HomeHero() {
           <p className="mt-2.5 max-w-[820px] text-[14.5px] leading-[1.5] text-[#a99fc7] sm:mt-3.5 sm:text-[16.5px] sm:leading-[1.55]">
             {copy.body}
           </p>
-          <p className="mt-3 font-semibold text-am-ink">
-            Run reviews in your environment with your agent and model. No AppMap SaaS required.
-          </p>
-          <div
-            id="developers"
-            className="scroll-mt-24 mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-6"
-          >
-            <a
-              href="/get-appmap"
-              className={`rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110 ${focusRing}`}
-            >
-              Try AppMap Analyze
-            </a>
-            <Link
-              to="/book-a-demo"
-              search={{ hero: "B" }}
-              className={`rounded-lg border border-[#a99fc7]/50 px-5 py-2.5 text-[14.5px] font-semibold text-[#f2effb] transition hover:border-[#f2effb] ${focusRing}`}
-            >
-              Book a demo
-            </Link>
-          </div>
-          <p className="mt-3 text-sm text-[#c6bfdf]">
-            Community is free for personal, noncommercial use.{" "}
-            <a href="/pricing#pro" className="underline underline-offset-4">
-              Pro for work is $15 per developer per month.
-            </a>
-          </p>
         </div>
 
         <div className="order-2 min-w-0 lg:order-none">
           <InteractionWebPanel />
-          <Link
-            to="/features"
-            className="mt-5 inline-block font-semibold text-am-ink underline underline-offset-4"
-          >
-            See how AppMap compares two runs →
-          </Link>
         </div>
       </div>
     </section>
   );
 }
-
-const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff07aa]";
