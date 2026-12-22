@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { DevelopmentTraces } from "@/components/sections/shared/DevelopmentTraces";
 import { Header } from "@/components/layout/Header";
 
 const title = "AppMap Architecture: Runtime Context That Travels With the Code";
@@ -68,7 +69,7 @@ const stack = [
     body: "Skills guide agent setup and investigation. Developers can inspect generated diagrams, with editor views as an optional convenience.",
     links: [
       { label: "Official skills", href: "https://github.com/getappmap/skills" },
-      { label: "What AppMap catches", href: "/how-it-works#before-merge" },
+      { label: "What AppMap catches", href: "/features#before-merge" },
     ],
   },
 ];
@@ -112,18 +113,11 @@ function Page() {
             <h1 className="mt-4 max-w-4xl text-[40px] font-extrabold leading-[1.05] tracking-[-1.5px] text-[#f2effb] sm:text-[54px]">
               Runtime context that travels with the code.
             </h1>
-            <p className="mt-5 max-w-[760px] text-[20px] font-semibold leading-[1.55] text-[#f2effb]">
-              Give every developer and coding agent the same picture of how your application really
-              behaves, so security issues and breaking changes surface before the PR merges.
-            </p>
-            <p className="mt-4 max-w-[760px] text-[17px] leading-[1.6] text-[#a99fc7]">
-              AppMap records traces in the execution environment where your application runs: your
-              computer or your hosted coding workspace. Recording, diagram generation, and agent
-              queries through CLI + skills or optional MCP all happen there without requiring an
-              editor. Recording and storage are separate from inference: any local or hosted coding
-              agent using a hosted model may send selected context to that provider under its
-              configuration and terms. When important behavior needs to persist, selected Gold
-              Traces travel with the code.
+            <p className="mt-5 max-w-[760px] text-[17px] leading-[1.6] text-[#a99fc7]">
+              AppMap records traces where your application runs: your computer, a hosted coding
+              workspace, or CI. Diagrams and agent queries happen there too, with no
+              AppMap-operated cloud. If your coding agent uses a hosted model, it may send selected
+              context to that provider under its configuration and terms.
             </p>
           </div>
         </section>
@@ -135,8 +129,7 @@ function Page() {
             </h2>
             <p className="mt-3 max-w-[820px] text-[16px] leading-[1.7] text-[#a99fc7]">
               An AppMap trace is structured data, not just a diagram. A coding agent queries the
-              same traces a developer uses locally. AppMap Gold Traces can be versioned with the
-              repository so important runtime behavior travels with the code.
+              same traces a developer sees as diagrams.
             </p>
 
             <div className="mt-10 flex flex-col items-center">
@@ -173,39 +166,16 @@ function Page() {
           </div>
         </section>
 
-        <section className="border-t border-[#2c2353] bg-[#16112b] px-6 py-20">
+        <DevelopmentTraces />
+
+        <section className="px-6 py-20">
           <div className="mx-auto max-w-[1120px]">
             <h2 className="text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
               Behavior that survives the session
             </h2>
             <p className="mt-3 max-w-[820px] text-[16px] leading-[1.7] text-[#a99fc7]">
-              A coding agent normally begins each investigation by reading the current code and
-              inferring what matters. Gold Traces travel with the repository, so the team can reuse
-              recorded behavior instead of inferring it from source code. Some of what a trace
-              records cannot be inferred from source at all.
-            </p>
-            <p className="mt-5 max-w-[820px] text-[16px] leading-[1.7] text-[#a99fc7]">
-              A developer or coding agent opening the repository later starts with the same Gold
-              Traces. This is not conversational memory. The set lives in the repository, versioned
-              and reviewed like the code. Most agent work starts with local runtime context. Git
-              gives the Gold Trace set a longer life, so future developers and agents can read
-              important behavior alongside the source code.
-            </p>
-          </div>
-        </section>
-
-        <section className="px-6 py-20">
-          <div className="mx-auto max-w-[1120px]">
-            <h2 className="text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-              Where AppMap Gold Traces live
-            </h2>
-            <p className="mt-3 max-w-[820px] text-[16px] text-[#a99fc7]">
-              When a team versions Gold Traces with the code, the set lives in the repository
-              alongside the application, in{" "}
-              <code className="font-mono text-[#f2effb]">gold_traces/</code>. The set contains
-              representative traces for important paths and the configuration AppMap uses to
-              maintain the set. The AppMap Gold Traces skill updates the set as the code changes.
-              The set can be used locally or committed with the code for team review.
+              Selected recordings live in the repository as Gold Traces. The next developer or
+              agent to open the code starts with the same record of how it behaved.
             </p>
             <p className="mt-6 max-w-[820px] border-l-4 border-[#ff07aa] pl-4 text-[20px] font-semibold leading-[1.5] text-[#f2effb]">
               Git gives you a history of what the code said. AppMap Gold Traces give you a history
@@ -214,21 +184,15 @@ function Page() {
             <pre tabIndex={0} className="mt-8 overflow-x-auto rounded-xl border border-[#2c2353] bg-[#1c1538] p-6 font-mono text-[13px] leading-[1.7] text-[#cdd8ee]">
               {goldTraceTree}
             </pre>
-            <p className="mt-6 max-w-[820px] text-[15px] text-[#f2effb]">
-              When the Gold Trace set is versioned with the code, changes to it follow the team's
-              existing pull-request workflow.
-            </p>
-            <p className="mt-6 max-w-[820px] text-[16px] leading-[1.7] text-[#a99fc7]">
-              Putting AppMap in the repository gives coding agents runtime context that travels with
-              the code. Agents query recorded call paths, SQL, HTTP activity, and application
-              structure directly, and read them alongside the source, so entering a codebase does
-              not start with inferring execution from search. AppMap Gold Traces carry important
-              behavior forward as versioned context, so a new agent or a different model starts from
-              the same traces. Both the code and the runtime context are available to the developer
-              and the AI without requiring an AppMap-operated data service.
-            </p>
+            <Link
+              to="/gold-traces"
+              className="mt-6 inline-block text-[15px] font-semibold text-[#ff07aa] hover:underline"
+            >
+              How Gold Traces work →
+            </Link>
           </div>
         </section>
+
         <section className="border-t border-b border-[#2c2353] bg-[#16112b] px-6 py-20">
           <div className="mx-auto max-w-[1120px]">
             <h2 className="text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">

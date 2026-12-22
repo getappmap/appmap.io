@@ -1,8 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// Former examples page: keep old links working by sending them to How It Works.
+// Former examples page: keep old links working by sending them to the examples on the home page.
 export const Route = createFileRoute("/examples")({
   beforeLoad: () => {
-    throw redirect({ to: "/how-it-works", hash: "before-merge", statusCode: 301 });
+    throw redirect({ to: "/", hash: "before-merge", statusCode: 301 });
   },
 });

@@ -115,6 +115,9 @@ function pickDefects(rand: () => number): Defect[] {
   while (out.length < 3 && guard++ < 500) {
     const [a, b] = CANDIDATES[Math.floor(rand() * CANDIDATES.length)];
     if (usedNodes.has(a) || usedNodes.has(b)) continue;
+    // Labels sit at the edge midpoint, so keep midpoints on separate rows.
+    const my = (NODES[a].y + NODES[b].y) / 2;
+    if (out.some((d) => Math.abs((NODES[d.a].y + NODES[d.b].y) / 2 - my) < 36)) continue;
     let label = LABELS[Math.floor(rand() * LABELS.length)];
     let lg = 0;
     while (usedLabels.has(label) && lg++ < 100) {
@@ -344,6 +347,8 @@ export function InteractionWeb() {
           const my = (a.y + b.y) / 2;
           let angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
           if (angle > 90 || angle < -90) angle += 180;
+          // atan2 can differ in the last digit between server and browser.
+          angle = Math.round(angle * 100) / 100;
           const approxWidth = d.label.length * 8.1;
           const labelX = Math.min(Math.max(mx + 22, 8), 960 - approxWidth - 8);
           return (
@@ -516,39 +521,18 @@ export function RuntimeBehaviorAnalysis() {
           Runtime behavior analysis
         </div>
         <h2 className="mt-4 text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-          Catch security issues and breaking changes before the PR merges.
+          Add runtime evidence to the review
         </h2>
-
-        <section className="px-0 pt-10 pb-2">
-          <div className="mx-auto max-w-[840px] border-t border-b border-[#2c2353] py-10 text-center">
-            <div className="text-[12px] font-bold uppercase tracking-[1.5px] text-[#ff07aa]">
-              Runtime evidence
-            </div>
-            <p className="mt-4 text-[17px] leading-[1.65] text-[#f2effb]">
-              A coding agent should not be the only judge of its own change. AppMap records behavior
-              from the running application, outside the agent's reasoning. The agent can query it,
-              the reviewer can inspect it, and the organization can keep the evidence in its own
-              environment. The agent explains the evidence. It does not create it.
-            </p>
-          </div>
-        </section>
-
-        <div className="mt-8">
-          <InteractionWebPanel />
-        </div>
-        <p className="mt-3 text-[12.5px] text-[#a99fc7]">
-          AppMap reports observed behavioral differences in recorded scenarios. Named patterns can
-          help explain findings, and unnamed interactions can also appear in the comparison.
+        <p className="mt-4 max-w-[820px] text-[17px] leading-[1.65] text-[#f2effb]">
+          A coding agent should not be the only judge of its own change. AppMap records behavior from
+          the running application, outside the agent's reasoning. The agent explains the evidence. It
+          does not create it.
         </p>
 
         {/* approaches table */}
-        <h3 className="mt-16 text-[21px] font-bold tracking-[-0.4px] text-[#f2effb]">
-          Add runtime evidence to the review
-        </h3>
         <p className="mt-3 max-w-[820px] text-[15px] leading-[1.65] text-[#a99fc7]">
-          Tests, static analysis, agent review, and production observation each answer different
-          questions. AppMap complements them with observed relationships from recorded scenarios in
-          development and CI, within the limits of the paths that ran.
+          Each check your team already runs answers a different question. AppMap adds one more, for
+          the scenarios you record.
         </p>
         <div tabIndex={0} className="mt-6 overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#16112b]">
           <table className="w-full min-w-[760px] border-collapse text-left">
@@ -644,10 +628,6 @@ export function RuntimeBehaviorAnalysis() {
         <p className="mt-3 text-[12.5px] text-[#a99fc7]">
           Illustrative review-question mapping, not validated detector coverage or a compliance
           certification. Evidence applies only to captured scenarios and their recorded behavior.
-        </p>
-        <p className="mt-2 text-[12.5px] text-[#a99fc7]">
-          These are the questions reviewers already ask. The recording also answers the ones no
-          standard has written down yet.
         </p>
         <p className="mt-3 text-[14px]">
           <a href="/behavior-controls" className="font-semibold text-[#ff07aa] hover:underline">

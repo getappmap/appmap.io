@@ -3,7 +3,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 export const Route = createFileRoute("/compatibility")({
   beforeLoad: () => {
     throw redirect({
-      to: "/how-it-works",
+      to: "/features",
       hash: "compatibility",
       statusCode: 301,
     });

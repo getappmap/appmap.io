@@ -53,12 +53,12 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   // company pages folded into /team (the app 301s /company there too)
   "/company/about-appmap": "/team",
   "/company/careers": "/team",
-  "/company/view-demos": "/how-it-works",
+  "/company/view-demos": "/features",
   // the old support page; the new site's /support page replaces it (this
   // wins over the legacy site's jekyll redirect stub because it runs first)
   "/appmap/support": "/support",
   // one-off / retired pages
-  "/appmap-analysis": "/how-it-works",
+  "/appmap-analysis": "/features",
   "/disrupt": "/",
   "/search": "/",
   // aliases the old home page carried via redirect_from
@@ -74,7 +74,7 @@ const LEGACY_REDIRECTS: Record<string, string> = {
 
 // The Navie how-to demo pages moved into the blog at their original post
 // dates. Handled here (before SSR) so the app's blanket /navie/* ->
-// /how-it-works route doesn't swallow them.
+// /features route doesn't swallow them.
 const NAVIE_HOWTO_DATES: Record<string, string> = {
   "fixing-performance-issues-with-mongodb-in-a-mern-app": "2024/04/06",
   "improve-db-performance-with-a-caching-key-design": "2024/04/06",
@@ -123,11 +123,11 @@ function legacyRedirectLocation(pathname: string): string | undefined {
     return "/support";
   // The rest of the /product section (incl. Navie product pages and
   // examples) is retired in favor of the new marketing pages.
-  if (path === "/product" || path.startsWith("/product/")) return "/how-it-works";
+  if (path === "/product" || path.startsWith("/product/")) return "/features";
   // Old home-page aliases and retired sections.
   if (path === "/products" || path.startsWith("/products/")) return "/";
   if (["/use-cases/security","/use-cases/regression-testing","/use-cases/financial-services"].includes(path)) return undefined;
-  if (path === "/use-cases" || path.startsWith("/use-cases/")) return "/how-it-works";
+  if (path === "/use-cases" || path.startsWith("/use-cases/")) return "/features";
   if (path === "/resources" || path.startsWith("/resources/")) return "/";
   return undefined;
 }

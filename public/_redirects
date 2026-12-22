@@ -24,11 +24,12 @@
 /navie/how-to/understand-complex-data-flows-and-add-new-features-in-java-spring/  /blog/2024/05/06/understand-complex-data-flows-and-add-new-features-in-java-spring/  301
 /navie/how-to/adding-stripe-integration-to-a-ruby-on-rails-app   /blog/2024/05/22/adding-stripe-integration-to-a-ruby-on-rails-app/  301
 /navie/how-to/adding-stripe-integration-to-a-ruby-on-rails-app/  /blog/2024/05/22/adding-stripe-integration-to-a-ruby-on-rails-app/  301
-/navie            /how-it-works  301
-/navie/*          /how-it-works  301
-/docs/navie       /how-it-works  301
-/docs/navie/*     /how-it-works  301
-/platform         /how-it-works  301
+/navie            /features  301
+/navie/*          /features  301
+/docs/navie       /features  301
+/docs/navie/*     /features  301
+/platform         /features  301
+/how-it-works     /features  301
 /blog/2024/06/20/appmap-navie-swe-bench-leader   /benchmarks  301
 /blog/2024/06/20/appmap-navie-swe-bench-leader/  /benchmarks  301
 /blog/2024/06/20/appmap-swe-bench-leader         /benchmarks  301

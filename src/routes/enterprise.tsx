@@ -7,11 +7,11 @@ import { DeploymentTopology } from "@/components/sections/enterprise/DeploymentT
 const pilotSteps = [
   {
     h: "Start where your code runs",
-    b: "Teams do not need to instrument CI to begin. Start with a focused recording in an approved local or hosted coding workspace where the application already runs: a focused test, a smoke script, an API call, or a QA environment. No full enterprise-stack build is required to record the first traces.",
+    b: "Record one scenario in an approved workspace where the application already runs: a focused test, a smoke script, an API call, or a QA environment. You do not need to change CI or build the full enterprise stack.",
   },
   {
-    h: "Centralized ground truth of application behavior, in git",
-    b: "The AppMap Gold Traces skill identifies important application paths and uses existing tests to build the set. When coverage is missing, AppMap suggests a new test case. The set lives in the team's repository, where changes follow the same pull-request workflow as the code. Teams begin with a focused recording in an approved workspace and bring important scenarios into CI when ready.",
+    h: "Bring the important scenarios into CI",
+    b: "Commit approved recordings to the repository as Gold Traces. CI records the same scenarios on each pull request and compares them with that baseline. Changes to the baseline go through the same review as the code.",
   },
 ];
 
@@ -119,19 +119,16 @@ function EnterprisePageInner() {
               what changed instead of reconstructing how the last release worked.
             </p>
             <p className="mt-4 max-w-[820px] text-[17px] leading-relaxed text-[#f2effb]">
-              In AppMap’s two-defect study, Haiku with runtime traces cost about 70% less than Sonnet with source code alone. Both achieved a 100% verified fix rate.
-            </p>
-            <p className="mt-4 max-w-[820px] text-[17px] leading-relaxed text-[#f2effb]">
-              A separate benchmark tested 12 bugs in a synthetic Java application with 480,000
+              One benchmark tested 12 bugs in a synthetic Java application with 480,000
               lines of code. Across solved bugs, the best approaches with traces took less than
               half the time and cost less than one-third as much as those without traces,
               using public API token prices.
             </p>
             <p className="mt-3 max-w-[820px] text-[14px] leading-relaxed text-[#a99fc7]">
-              Both studies measured debugging. Neither isolated savings from baseline reuse.
+              The study measured debugging. It did not isolate savings from baseline reuse.
             </p>
             <a href="/benchmarks" className="mt-4 inline-block font-semibold text-[#ff07aa] hover:underline">
-              See AppMap’s benchmark and study limits →
+              See AppMap’s benchmark results →
             </a>
           </div>
         </section>
@@ -151,10 +148,6 @@ function EnterprisePageInner() {
               <DeploymentTopology />
             </div>
 
-            <p className="mt-8 max-w-[820px] text-[14px] leading-[1.6] text-[#a99fc7]">
-              Record and compare behavior where your application runs. Keep traces in your
-              environment and selected Gold Traces with your code.
-            </p>
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
               <Link to="/security-faq" className="font-semibold text-am-brand hover:underline">
                 Read the Security FAQ
@@ -195,34 +188,6 @@ function EnterprisePageInner() {
                   </div>
                   <h3 className="mt-2 text-[17px] font-bold text-[#f2effb]">{s.h}</h3>
                   <p className="mt-2 text-[14.5px] leading-[1.55] text-[#a99fc7]">{s.b}</p>
-                  {i === 0 && (
-                    <figure className="mt-5 rounded-lg border border-[#2c2353] bg-[#0d0a1a] p-2">
-                      <img
-                        src="/marketing-assets/img/appmap/call-tree.webp"
-                        alt="The call tree AppMap recorded on a developer workstation, as shown in the editor."
-                        className="w-full h-auto rounded"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <figcaption className="px-1 pt-2 text-[12px] text-[#a99fc7]">
-                        Recorded in the editor: the call tree the agent queried
-                      </figcaption>
-                    </figure>
-                  )}
-                  {i === 1 && (
-                    <figure className="mt-5 rounded-lg border border-[#2c2353] bg-[#0d0a1a] p-2">
-                      <img
-                        src="/assets/examples/workflow-tenant-count-before-after.svg"
-                        alt="Before and after diagram of a workflow service. The total count query gains the tenant filter, so the total changes from six to five and matches the five rows shown."
-                        className="w-full h-auto rounded"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <figcaption className="px-1 pt-2 text-[12px] text-[#a99fc7]">
-                        The rows were limited to one tenant. The total count was not, until the fix.
-                      </figcaption>
-                    </figure>
-                  )}
                 </li>
               ))}
             </ol>

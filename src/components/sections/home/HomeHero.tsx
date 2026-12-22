@@ -1,92 +1,68 @@
-import { BranchingWorkflow } from "@/components/sections/home/BranchingWorkflow";
 import { Link } from "@tanstack/react-router";
 import { SKILLS_REPO_URL } from "@/components/common/AgentSetupPrompt";
-import { JETBRAINS_INSTALL_URL, VSCODE_INSTALL_URL } from "@/components/layout/Header";
+import { InteractionWebPanel } from "@/components/sections/enterprise/RuntimeBehaviorAnalysis";
 
-const copy = {
-    eyebrow: "Independent runtime verification",
-    headline: (
-      <>
-        AI writes <span className="underline decoration-2 underline-offset-4">code</span> faster
-      </>
-    ),
-    secondLine: (
-      <>
-        than teams can <em className="italic underline decoration-2 underline-offset-4">verify</em>{" "}
-        it.
-      </>
-    ),
-    body: (
-      <>
-        <strong className="font-bold text-[#f2effb]">AppMap recordings</strong> independently capture how your application behaves before and after a change. Your agent compares the recordings and shows you security risks and unexpected behavior in a visual report. No saved baseline required.
-      </>
-    ),
-} as const;
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff07aa]";
 
 export function HomeHero() {
-
   return (
     <section
-      className="relative overflow-hidden px-4 pt-5 pb-10 sm:px-6 sm:pt-8 lg:pt-7 lg:pb-10"
+      className="relative overflow-hidden px-4 py-10 sm:px-6 lg:py-14"
       style={{
         background:
           "radial-gradient(900px 460px at 78% -8%, rgba(139,92,246,0.22), transparent), radial-gradient(820px 520px at 12% 115%, rgba(255,7,170,0.20), transparent)",
       }}
     >
-      <div className="mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-8">
-        <div className="order-1 lg:order-none">
-          <div className="text-[12px] font-bold uppercase tracking-[1.5px] text-[#ff07aa] sm:text-[13px]">
-            {copy.eyebrow}
-          </div>
-          <h1 className="mt-2.5 text-[28px] font-extrabold leading-[1.08] tracking-[-0.9px] sm:mt-3.5 sm:text-[44px] sm:tracking-[-1.5px] lg:text-[42px]">
-            <span className="block text-[#f2effb]">{copy.headline}</span>{" "}
-            {"secondLine" in copy && (
-              <span className="mt-[0.18em] block text-[#ff07aa]">{copy.secondLine}</span>
-            )}
+      <div className="mx-auto grid max-w-[1200px] items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+        <div>
+          <h1 className="text-balance text-[31px] font-extrabold leading-[1.08] tracking-[-1px] text-[#f2effb] sm:text-[46px] sm:tracking-[-1.5px]">
+            Bugs happen across components.{" "}
+            <span className="block text-balance text-[#ff07aa]">AppMap proves the fix.</span>
           </h1>
-          <p className="mt-2.5 max-w-[820px] text-[14.5px] leading-[1.5] text-[#a99fc7] sm:mt-3.5 sm:text-[16.5px] sm:leading-[1.55]">
-            <strong className="mb-2 block font-bold text-[#f2effb]">
-              <span className="underline decoration-2 underline-offset-4">See</span> which changes need your attention and why.
-            </strong>
-            {copy.body}
+          <p className="mt-5 text-[16px] leading-relaxed text-[#a99fc7] sm:text-[17px]">
+            AppMap records your app as it runs, so you and your coding agent can see whether a fix
+            worked and what else it changed.
           </p>
-            <div id="developers" className="scroll-mt-24 mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-6">
-              <a
-                href="/get-appmap"
-                className={`rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110 ${focusRing}`}
-              >
-                Try AppMap Analyze
-              </a>
-              <Link
-                to="/book-a-demo"
-                search={{ hero: "B" }}
-                className={`rounded-lg border border-[#a99fc7]/50 px-5 py-2.5 text-[14.5px] font-semibold text-[#f2effb] transition hover:border-[#f2effb] ${focusRing}`}
-              >
-                Book a demo
-              </Link>
-            </div>
-            <p className="mt-3 text-sm text-[#c6bfdf]">Community is free for personal, noncommercial use. <a href="/pricing#pro" className="underline underline-offset-4">Pro for work is $15 per developer per month.</a></p>
+          <div
+            id="developers"
+            className="scroll-mt-24 mt-6 flex flex-wrap items-center gap-x-4 gap-y-3"
+          >
+            <a
+              href="/get-appmap"
+              className={`rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110 ${focusRing}`}
+            >
+              Try AppMap Analyze
+            </a>
+            <Link
+              to="/book-a-demo"
+              search={{ hero: "B" }}
+              className={`rounded-lg border border-[#a99fc7]/50 px-5 py-2.5 text-[14.5px] font-semibold text-[#f2effb] transition hover:border-[#f2effb] ${focusRing}`}
+            >
+              Book a demo
+            </Link>
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-[#c6bfdf]">
+            Community is free for personal, noncommercial use.{" "}
+            <a href="/pricing#pro" className="underline underline-offset-4">
+              Pro for work is $15 per developer per month.
+            </a>
+          </p>
         </div>
 
-        <div className="order-2 min-w-0 lg:order-none">
-          <BranchingWorkflow />
-            <div className="mt-4 space-y-1.5 text-sm leading-relaxed text-[#bbb1d6]">
-              <p>Use AppMap with Claude, ChatGPT, Grok, Cursor, Devin or your preferred coding agent.{" "}
-<a href={SKILLS_REPO_URL} className={`text-sm font-semibold text-am-ink underline decoration-am-brand underline-offset-4 ${focusRing}`}>
-                Explore skills
-              </a></p>
-              <p>
-                Install the skills and manage your traces with AppMap for{" "}
-                <a href={VSCODE_INSTALL_URL} target="_blank" rel="noopener noreferrer" className={`font-semibold text-am-ink underline underline-offset-4 ${focusRing}`}>VS Code</a>
-                {" "}or{" "}
-                <a href={JETBRAINS_INSTALL_URL} target="_blank" rel="noopener noreferrer" className={`font-semibold text-am-ink underline underline-offset-4 ${focusRing}`}>JetBrains</a>.
-              </p>
-            </div>
+        <div className="min-w-0">
+          <InteractionWebPanel />
+          <p className="mt-4 text-center text-sm leading-relaxed text-[#bbb1d6]">
+            Use AppMap with Claude, ChatGPT, Grok, Cursor, Devin or your preferred coding agent.{" "}
+            <a
+              href={SKILLS_REPO_URL}
+              className={`font-semibold text-am-ink underline decoration-am-brand underline-offset-4 ${focusRing}`}
+            >
+              Explore skills
+            </a>
+          </p>
         </div>
       </div>
     </section>
   );
 }
-
-const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff07aa]";
