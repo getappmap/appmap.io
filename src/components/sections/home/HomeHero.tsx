@@ -1,30 +1,19 @@
-import { BranchingWorkflow } from "@/components/sections/home/BranchingWorkflow";
+import { InteractionWebPanel } from "@/components/sections/enterprise/RuntimeBehaviorAnalysis";
 import { Link } from "@tanstack/react-router";
-import { SKILLS_REPO_URL } from "@/components/common/AgentSetupPrompt";
-import { JETBRAINS_INSTALL_URL, VSCODE_INSTALL_URL } from "@/components/layout/Header";
 
 const copy = {
-    eyebrow: "Independent runtime verification",
-    headline: (
-      <>
-        AI writes <span className="underline decoration-2 underline-offset-4">code</span> faster
-      </>
-    ),
-    secondLine: (
-      <>
-        than teams can <em className="italic underline decoration-2 underline-offset-4">verify</em>{" "}
-        it.
-      </>
-    ),
-    body: (
-      <>
-        <strong className="font-bold text-[#f2effb]">AppMap recordings</strong> independently capture how your application behaves before and after a change. Your agent compares the recordings and shows you security risks and unexpected behavior in a visual report. No saved baseline required.
-      </>
-    ),
+  eyebrow: "Runtime code review for AI-generated code",
+  headline: "Your AI agent made the code change.",
+  secondLine: "What else did it change?",
+  body: (
+    <>
+      AppMap records how your application behaves before and after a code change, so you can{" "}
+      <em>see</em> side effects your AI didn’t think to check.
+    </>
+  ),
 } as const;
 
 export function HomeHero() {
-
   return (
     <section
       className="relative overflow-hidden px-4 pt-5 pb-10 sm:px-6 sm:pt-8 lg:pt-7 lg:pb-10"
@@ -45,43 +34,45 @@ export function HomeHero() {
             )}
           </h1>
           <p className="mt-2.5 max-w-[820px] text-[14.5px] leading-[1.5] text-[#a99fc7] sm:mt-3.5 sm:text-[16.5px] sm:leading-[1.55]">
-            <strong className="mb-2 block font-bold text-[#f2effb]">
-              <span className="underline decoration-2 underline-offset-4">See</span> which changes need your attention and why.
-            </strong>
             {copy.body}
           </p>
-            <div id="developers" className="scroll-mt-24 mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-6">
-              <a
-                href="/get-appmap"
-                className={`rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110 ${focusRing}`}
-              >
-                Try AppMap Analyze
-              </a>
-              <Link
-                to="/book-a-demo"
-                search={{ hero: "B" }}
-                className={`rounded-lg border border-[#a99fc7]/50 px-5 py-2.5 text-[14.5px] font-semibold text-[#f2effb] transition hover:border-[#f2effb] ${focusRing}`}
-              >
-                Book a demo
-              </Link>
-            </div>
-            <p className="mt-3 text-sm text-[#c6bfdf]">Community is free for personal, noncommercial use. <a href="/pricing#pro" className="underline underline-offset-4">Pro for work is $15 per developer per month.</a></p>
+          <p className="mt-3 font-semibold text-am-ink">
+            Run reviews in your environment with your agent and model. No AppMap SaaS required.
+          </p>
+          <div
+            id="developers"
+            className="scroll-mt-24 mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-6"
+          >
+            <a
+              href="/get-appmap"
+              className={`rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110 ${focusRing}`}
+            >
+              Try AppMap Analyze
+            </a>
+            <Link
+              to="/book-a-demo"
+              search={{ hero: "B" }}
+              className={`rounded-lg border border-[#a99fc7]/50 px-5 py-2.5 text-[14.5px] font-semibold text-[#f2effb] transition hover:border-[#f2effb] ${focusRing}`}
+            >
+              Book a demo
+            </Link>
+          </div>
+          <p className="mt-3 text-sm text-[#c6bfdf]">
+            Community is free for personal, noncommercial use.{" "}
+            <a href="/pricing#pro" className="underline underline-offset-4">
+              Pro for work is $15 per developer per month.
+            </a>
+          </p>
         </div>
 
         <div className="order-2 min-w-0 lg:order-none">
-          <BranchingWorkflow />
-            <div className="mt-4 space-y-1.5 text-sm leading-relaxed text-[#bbb1d6]">
-              <p>Use AppMap with Claude, ChatGPT, Grok, Cursor, Devin or your preferred coding agent.{" "}
-<a href={SKILLS_REPO_URL} className={`text-sm font-semibold text-am-ink underline decoration-am-brand underline-offset-4 ${focusRing}`}>
-                Explore skills
-              </a></p>
-              <p>
-                Install the skills and manage your traces with AppMap for{" "}
-                <a href={VSCODE_INSTALL_URL} target="_blank" rel="noopener noreferrer" className={`font-semibold text-am-ink underline underline-offset-4 ${focusRing}`}>VS Code</a>
-                {" "}or{" "}
-                <a href={JETBRAINS_INSTALL_URL} target="_blank" rel="noopener noreferrer" className={`font-semibold text-am-ink underline underline-offset-4 ${focusRing}`}>JetBrains</a>.
-              </p>
-            </div>
+          <InteractionWebPanel homepage />
+          <Link
+            to="/how-it-works"
+            className="mt-5 inline-block font-semibold text-am-ink underline underline-offset-4"
+          >
+            See how AppMap compares two runs →
+          </Link>
         </div>
       </div>
     </section>

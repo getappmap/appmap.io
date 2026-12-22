@@ -1,8 +1,13 @@
+import { JETBRAINS_INSTALL_URL, VSCODE_INSTALL_URL } from "@/components/layout/Header";
+import { SKILLS_REPO_URL } from "@/components/common/AgentSetupPrompt";
+import { Bug, ArrowDown, Maximize2, Play, Activity, GitCompare } from "lucide-react";
+import { capture } from "@/components/sections/home/traceFields";
+import { TraceEvidence } from "@/components/sections/home/TraceEvidence";
 import { ReviewLoop } from "@/components/sections/home/ReviewLoop";
 import { ReviewWhatAIDid } from "@/components/sections/home/ReviewWhatAIDid";
 import { BehavioralReview } from "@/components/sections/home/BehavioralReview";
 import { ClosingCTA } from "@/components/sections/home/ClosingCTA";
-import { InteractionWebPanel } from "@/components/sections/enterprise/RuntimeBehaviorAnalysis";
+import { BranchingWorkflow } from "@/components/sections/home/BranchingWorkflow";
 import { HowItWorksReveal } from "@/components/sections/home/HowItWorksReveal";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LanguageCoverage } from "@/components/common/LanguageCoverage";
@@ -105,57 +110,6 @@ export const Route = createFileRoute("/how-it-works")({
   component: HowItWorksPage,
 });
 
-const capture = [
-  {
-    title: "Function calls",
-    descriptor: "Params and returns",
-    image: "/marketing-assets/img/appmap/call-tree.webp",
-    alt: "AppMap call tree showing function calls, parameters, and return values.",
-    objectPosition: "left top",
-    side: "top" as const,
-  },
-  {
-    title: "SQL queries",
-    descriptor: "Bindings and source",
-    image: "/marketing-assets/img/appmap/queries.jpg",
-    alt: "AppMap SQL query view showing executed queries, bindings, and source locations.",
-    objectPosition: "left top",
-    side: "bottom" as const,
-  },
-  {
-    title: "HTTP traffic",
-    descriptor: "Requests and responses",
-    image: "/marketing-assets/img/appmap/sequence.jpg",
-    alt: "AppMap sequence diagram showing HTTP requests and responses.",
-    objectPosition: "left top",
-    side: "top" as const,
-  },
-  {
-    title: "Exceptions",
-    descriptor: "Class, message, source",
-    image: "/marketing-assets/img/appmap/sequence.jpg",
-    alt: "AppMap exception view showing exception class, message, and source location.",
-    objectPosition: "right center",
-    side: "bottom" as const,
-  },
-  {
-    title: "Code structure",
-    descriptor: "Packages and classes",
-    image: "/marketing-assets/img/appmap/code-map.jpg",
-    alt: "AppMap code structure map of packages, classes, and functions.",
-    objectPosition: "center",
-    side: "top" as const,
-  },
-  {
-    title: "Full path",
-    descriptor: "Request to database",
-    image: "/marketing-assets/img/appmap/dependency-map.webp",
-    alt: "AppMap dependency map tracing the full request path from endpoint to database.",
-    objectPosition: "center",
-    side: "bottom" as const,
-  },
-];
-
 const agentChips = ["Claude Code", "Hosted coding agents", "Cursor", "GitHub Copilot", "Windsurf"];
 
 function HowItWorksPage() {
@@ -172,14 +126,21 @@ function HowItWorksPage() {
         >
           <div className="mx-auto grid max-w-[1200px] items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
             <div>
-              <div className="text-[13px] font-bold uppercase tracking-[1.5px] text-[#ff07aa]">How it works</div>
+              <div className="text-[13px] font-bold uppercase tracking-[1.5px] text-[#ff07aa]">
+                Runtime code review for AI-generated code
+              </div>
               <h1 className="mt-4 text-[32px] font-extrabold leading-[1.1] tracking-[-1px] text-am-ink sm:text-[42px]">
-                The risk in AI-generated code is in the interactions.
+                Give your coding agent evidence of what actually ran.
               </h1>
               <p className="mt-5 text-[17px] leading-relaxed text-am-muted">
-                <strong className="text-am-ink">AI can change a few lines of code and alter the behavior of an entire application.</strong>{" "}
-                AppMap traces those interactions so your team can see what changed across components,
-                services and databases before approving the code.
+                AppMap records function calls, API requests and SQL queries in your environment.
+                Your agent uses the model you choose to compare runs and show you what changed
+                before you merge.
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-am-ink">
+                <strong>
+                  No AppMap SaaS required. AppMap doesn’t host your code or run the AI model.
+                </strong>
               </p>
               <div className="mt-7 flex flex-wrap gap-3.5">
                 <Link
@@ -197,7 +158,17 @@ function HowItWorksPage() {
               </div>
             </div>
             <div className="min-w-0">
-              <InteractionWebPanel />
+              <p className="mb-4 text-center text-lg font-bold text-am-ink">
+                Your runtime data. Your agent. Your evidence.
+              </p>
+              <BranchingWorkflow />
+              <p className="mt-3 text-sm text-am-muted">
+                Compare two fresh recordings for a single review. This example shows how{" "}
+                <a href="#gold-traces" className="underline underline-offset-4">
+                  Gold Traces in Pro
+                </a>{" "}
+                let agents share a baseline across branches.
+              </p>
             </div>
           </div>
         </section>
@@ -206,26 +177,78 @@ function HowItWorksPage() {
           aria-label="AppMap review overview"
           className="border-t border-b border-[#2c2353] px-6 py-10"
         >
-          <div className="mx-auto grid max-w-[1120px] gap-6 md:grid-cols-3">
-            <div>
-              <h2 className="text-[18px] font-bold text-[#f2effb]">What do I get?</h2>
-              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#a99fc7]">
-                A clear picture of what changed, what stayed wrong, and what needs another check.
+          <div className="mx-auto grid max-w-[1120px] gap-8 lg:grid-cols-3">
+            <div className="flex min-w-0 flex-col">
+              <h2 className="text-lg font-bold text-am-ink">What do I get?</h2>
+              <p className="mt-2 mb-5 text-sm leading-relaxed text-am-muted">
+                Your agent gets runtime data for one pull request or for workflows across your
+                application. Record it on demand, or save it as Gold Traces with Pro for future
+                reviews.
               </p>
+              <div className="mt-auto flex h-[272px] flex-col justify-center rounded-xl border border-[#493153] bg-[#141029] px-5">
+                <div className="text-xs font-semibold uppercase tracking-widest text-[#c6bfdf]">
+                  Example · One change, two effects
+                </div>
+                <div className="my-4 rounded-lg border border-[#65518e] bg-[#211942] p-3 font-mono text-sm text-white">
+                  SQL · ORDER BY name
+                </div>
+                <div className="ml-4 border-l border-[#8074ab] pl-4">
+                  <div className="text-sm text-[#b7ecd9]">Actor list sorted as intended</div>
+                  <div className="mt-3 flex items-center gap-3 text-base font-bold text-[#ff9696]">
+                    <Bug aria-hidden="true" className="size-8 shrink-0 -rotate-12" />
+                    Search results changed too
+                  </div>
+                </div>
+              </div>
             </div>
-            <div>
-              <h2 className="text-[18px] font-bold text-[#f2effb]">How does it work?</h2>
-              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#a99fc7]">
-                Your agent runs the same focused scenario before and after a change. AppMap records
-                the calls, queries, and effects so the review can explain the difference.
+            <div className="flex min-w-0 flex-col">
+              <h2 className="text-lg font-bold text-am-ink">How does it work?</h2>
+              <p className="mt-2 mb-5 text-sm leading-relaxed text-am-muted">
+                After static analysis, your agent runs the same scenario on both revisions. AppMap
+                records the calls and SQL as each run executes.
               </p>
+              <div className="mt-auto flex h-[272px] flex-col justify-center rounded-xl border border-[#383054] bg-[#141029] px-4">
+                <div className="text-center text-xs font-semibold uppercase tracking-widest text-[#c6bfdf]">
+                  After static analysis
+                </div>
+                {[
+                  { Icon: Play, title: "Run", detail: "Agent runs both revisions" },
+                  { Icon: Activity, title: "Instrument", detail: "AppMap traces each run" },
+                  { Icon: GitCompare, title: "Analyze", detail: "Agent compares traces" },
+                ].map(({ Icon, title, detail }) => (
+                  <div key={title}>
+                    <ArrowDown aria-hidden="true" className="mx-auto my-1 size-4 text-[#a99fc7]" />
+                    <div className="flex items-center gap-2 rounded-lg border border-[#463965] bg-[#211942] px-2 py-3 text-xs text-[#ddd6f3]">
+                      <Icon aria-hidden="true" className="size-4 shrink-0 text-[#ff73c8]" />
+                      <strong className="text-white">{title}</strong>
+                      {detail}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div>
-              <h2 className="text-[18px] font-bold text-[#f2effb]">How do I use it?</h2>
-              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#a99fc7]">
-                Start with your existing agent, then ask it to investigate one pull request. Review
-                the report and diagrams together before deciding what to merge.
+            <div className="flex min-w-0 flex-col">
+              <h2 className="text-lg font-bold text-am-ink">How do I use it?</h2>
+              <p className="mt-2 mb-5 text-sm leading-relaxed text-am-muted">
+                Open the report and follow the highlighted query in the sequence diagram. Should
+                search results be alphabetical too?
               </p>
+              <a
+                href="/marketing-assets/review/trace-highlight.png"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-auto flex h-[272px] flex-col overflow-hidden rounded-xl border border-[#383054] bg-black hover:border-am-brand"
+              >
+                <img
+                  src="/marketing-assets/review/trace-highlight.png"
+                  alt="AppMap report highlighting the changed SQL call in the actor search sequence diagram"
+                  className="min-h-0 w-full flex-1 object-contain"
+                  loading="lazy"
+                />
+                <span className="flex items-center justify-between bg-[#211942] px-4 py-3 text-sm font-semibold text-white">
+                  Enlarge the recorded trace <Maximize2 aria-hidden="true" className="size-4" />
+                </span>
+              </a>
             </div>
           </div>
         </section>
@@ -236,13 +259,12 @@ function HowItWorksPage() {
               Record behavior
             </div>
             <h2 className="mt-3 text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-              Detailed evidence for the paths that matter
+              Follow a request from the API to the database
             </h2>
             <p className="mt-3 max-w-[720px] text-[15px] text-[#a99fc7]">
-              An AppMap trace records the calls, SQL queries, HTTP traffic, exceptions, and code
-              paths from a run. Each recorded run adds another trace to the local set. The goal is
-              not to record everything. It is to capture the behavior the application depends on, in
-              full detail.
+              Inspect the same recording your agent used to flag a change, down to the query and the
+              code that issued it. Each trace captures the path your application took during one
+              run.
             </p>
 
             {/* Desktop flow: spine + 3-above / 3-below nodes */}
@@ -279,26 +301,40 @@ function HowItWorksPage() {
             </div>
 
             {/* Mobile/tablet: vertical stack */}
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:hidden">
-              {capture.map((c) => (
-                <div
-                  key={c.title}
-                  className="flex items-center gap-3 rounded-xl border border-[#2c2353] bg-[#1c1538] p-3"
+            <div className="lg:hidden">
+              <TraceEvidence />
+            </div>
+            <div className="mt-4 space-y-1.5 text-sm leading-relaxed text-[#bbb1d6]">
+              <p>
+                Use AppMap with Claude, ChatGPT, Grok, Cursor, Devin or your preferred coding agent.{" "}
+                <a
+                  href={SKILLS_REPO_URL}
+                  className={`text-sm font-semibold text-am-ink underline decoration-am-brand underline-offset-4 focus-visible:outline-am-brand`}
                 >
-                  <img
-                    src={c.image}
-                    alt={c.alt}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ objectPosition: c.objectPosition }}
-                    className="h-[60px] w-[100px] flex-shrink-0 rounded-md border border-[#2c2353] bg-[#16112b] object-cover"
-                  />
-                  <div>
-                    <div className="text-[14px] font-bold text-[#f2effb]">{c.title}</div>
-                    <div className="text-[12.5px] text-[#a99fc7]">{c.descriptor}</div>
-                  </div>
-                </div>
-              ))}
+                  Explore skills
+                </a>
+              </p>
+              <p>
+                Install the skills and manage your traces with AppMap for{" "}
+                <a
+                  href={VSCODE_INSTALL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`font-semibold text-am-ink underline underline-offset-4 focus-visible:outline-am-brand`}
+                >
+                  VS Code
+                </a>{" "}
+                or{" "}
+                <a
+                  href={JETBRAINS_INSTALL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`font-semibold text-am-ink underline underline-offset-4 focus-visible:outline-am-brand`}
+                >
+                  JetBrains
+                </a>
+                .
+              </p>
             </div>
           </div>
         </section>
@@ -351,24 +387,27 @@ function HowItWorksPage() {
           </div>
         </section>
 
-        <section className="border-t border-b border-[#2c2353] bg-[#16112b] px-6 py-20">
+        <section
+          id="gold-traces"
+          className="border-t border-b border-[#2c2353] bg-[#16112b] px-6 py-20"
+        >
           <div className="mx-auto max-w-[1120px]">
             <div className="text-[12px] font-bold uppercase tracking-[1.2px] text-[#ff07aa]">
-              Keep selected understanding
+              Gold Traces · Pro
             </div>
             <h2 className="mt-3 text-[28px] font-extrabold tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-              Reuse the baseline. Record the change.
+              Record once. Reuse across pull requests.
             </h2>
             <p className="mt-4 max-w-[820px] text-[17px] leading-[1.6] text-[#a99fc7]">
-              Review and sanitize representative recordings, then commit them as Gold Traces
-              alongside your tests. A new agent can read the same evidence without spending
-              tokens rediscovering how the accepted version behaved.
+              With AppMap Pro, save approved, sanitized recordings in Git alongside your tests as
+              Gold Traces. Each agent can reuse the same baseline without spending time and tokens
+              recreating it for every pull request.
             </p>
             <p className="mt-3 max-w-[820px] text-[17px] leading-[1.6] text-[#a99fc7]">
-              For each pull request, rerun the same scenarios on the proposed change.
-              AppMap Review compares the fresh recordings with the saved baseline.
-              If the baseline no longer matches the base revision, refresh it first.
-              Update the Gold Traces when your team accepts a change in behavior.
+              For each pull request, rerun the same scenarios on the proposed change. AppMap Review
+              compares the fresh recordings with the saved baseline. If the baseline no longer
+              matches the base revision, refresh it first. Update the Gold Traces when your team
+              accepts a change in behavior.
             </p>
             <p className="mt-3 max-w-[820px] text-[17px] leading-[1.6] text-[#a99fc7]">
               In a 12-bug benchmark on a synthetic Java application, 7 of the 8 fastest
@@ -522,7 +561,12 @@ function HowItWorksPage() {
 
         <section id="features" aria-labelledby="features-title" className="scroll-mt-20 bg-am-bg2">
           <div className="mx-auto max-w-[1168px] px-6 pt-12">
-            <h2 id="features-title" className="text-4xl font-extrabold tracking-tight text-am-ink sm:text-5xl">Features</h2>
+            <h2
+              id="features-title"
+              className="text-4xl font-extrabold tracking-tight text-am-ink sm:text-5xl"
+            >
+              Features
+            </h2>
           </div>
           <ReviewLoop />
           <ReviewWhatAIDid />
@@ -683,7 +727,10 @@ function Stage({ visual, title, sub }: { visual: React.ReactNode; title: string;
 function LifecycleStrip() {
   return (
     <div className="mt-8 max-w-[900px]">
-      <div tabIndex={0} className="overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#0d0a1a] p-5">
+      <div
+        tabIndex={0}
+        className="overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#0d0a1a] p-5"
+      >
         <div className="flex min-w-[760px] items-start justify-between gap-2">
           <Stage visual={<TraceChip />} title="Record locally" sub="tests, requests, processes" />
           <div className="pt-3.5">

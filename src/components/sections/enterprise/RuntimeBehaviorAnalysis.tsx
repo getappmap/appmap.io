@@ -265,115 +265,130 @@ export function InteractionWeb() {
   }, []);
 
   return (
-    <svg
-      viewBox="0 0 960 540"
-      role="img"
-      aria-label="Interaction web showing runtime behavior domains with highlighted interaction defects."
-      className="block w-full h-auto"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <defs>
-        <filter id={glowId} x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur stdDeviation="3.2" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        <filter id={eyeId} x="-200%" y="-200%" width="500%" height="500%">
-          <feGaussianBlur stdDeviation="1.1" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        {defects.map((d, i) => {
-          const a = NODES[d.a];
-          const b = NODES[d.b];
-          return (
-            <linearGradient
-              key={i}
-              id={edgeId(i)}
-              gradientUnits="userSpaceOnUse"
-              x1={a.x}
-              y1={a.y}
-              x2={b.x}
-              y2={b.y}
-            >
-              <stop offset="0%" stopColor="#F87171" stopOpacity="0.45" />
-              <stop offset="50%" stopColor="#ffb4b4" stopOpacity="1" />
-              <stop offset="100%" stopColor="#F87171" stopOpacity="0.45" />
-            </linearGradient>
-          );
-        })}
-      </defs>
-
-      {/* web edges */}
-      <g stroke="#5f54a0" strokeOpacity={0.11} strokeWidth={1}>
-        {EDGES.map(([i, j], k) => (
-          <line key={k} x1={NODES[i].x} y1={NODES[i].y} x2={NODES[j].x} y2={NODES[j].y} />
-        ))}
-      </g>
-
-      {/* nodes */}
-      <g fill="#c9c1ea">
-        {NODES.map((n, i) => (
-          <circle key={i} cx={n.x} cy={n.y} r={n.r} opacity={n.o} />
-        ))}
-      </g>
-
-      {/* domain labels */}
-      {DOMAINS.map((d) => {
-        const textX = d.x + 10;
-        return (
-          <g key={d.label}>
-            <Glyph kind={d.glyph} x={d.x - 9} y={d.y - 7} />
-            <text x={textX} y={d.y + 4} fill="#7d72ab" fontSize={13} fontWeight={600}>
-              {d.label}
-            </text>
-          </g>
-        );
-      })}
-
-      {/* defect layer */}
-      <g style={{ opacity: visible, transition: "opacity 600ms ease-in" }}>
-        {defects.map((d, i) => {
-          const a = NODES[d.a];
-          const b = NODES[d.b];
-          const mx = (a.x + b.x) / 2;
-          const my = (a.y + b.y) / 2;
-          let angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
-          if (angle > 90 || angle < -90) angle += 180;
-          const approxWidth = d.label.length * 8.1;
-          const labelX = Math.min(Math.max(mx + 22, 8), 960 - approxWidth - 8);
-          return (
-            <g key={`${d.a}-${d.b}-${i}`}>
-              <line
+    <>
+      <svg
+        viewBox="0 0 960 540"
+        role="img"
+        aria-label="Interaction web showing runtime behavior domains with highlighted interaction defects."
+        className="block w-full h-auto aspect-[16/9]"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <filter id={glowId} x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="3.2" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id={eyeId} x="-200%" y="-200%" width="500%" height="500%">
+            <feGaussianBlur stdDeviation="1.1" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          {defects.map((d, i) => {
+            const a = NODES[d.a];
+            const b = NODES[d.b];
+            return (
+              <linearGradient
+                key={i}
+                id={edgeId(i)}
+                gradientUnits="userSpaceOnUse"
                 x1={a.x}
                 y1={a.y}
                 x2={b.x}
                 y2={b.y}
-                stroke={`url(#${edgeId(i)})`}
-                strokeWidth={2.6}
-                filter={`url(#${glowId})`}
-              />
-              <circle cx={a.x} cy={a.y} r={4.2} fill="#F87171" filter={`url(#${glowId})`} />
-              <circle cx={b.x} cy={b.y} r={4.2} fill="#F87171" filter={`url(#${glowId})`} />
-              <Bug x={mx} y={my} angle={angle} eyeId={eyeId} />
-              <text
-                x={labelX}
-                y={my - 22}
-                fill="#fda4a4"
-                fontSize={12.5}
-                fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
               >
+                <stop offset="0%" stopColor="#F87171" stopOpacity="0.45" />
+                <stop offset="50%" stopColor="#ffb4b4" stopOpacity="1" />
+                <stop offset="100%" stopColor="#F87171" stopOpacity="0.45" />
+              </linearGradient>
+            );
+          })}
+        </defs>
+
+        {/* web edges */}
+        <g stroke="#5f54a0" strokeOpacity={0.11} strokeWidth={1}>
+          {EDGES.map(([i, j], k) => (
+            <line key={k} x1={NODES[i].x} y1={NODES[i].y} x2={NODES[j].x} y2={NODES[j].y} />
+          ))}
+        </g>
+
+        {/* nodes */}
+        <g fill="#c9c1ea">
+          {NODES.map((n, i) => (
+            <circle key={i} cx={n.x} cy={n.y} r={n.r} opacity={n.o} />
+          ))}
+        </g>
+
+        {/* domain labels */}
+        {DOMAINS.map((d) => {
+          const textX = d.x + 10;
+          return (
+            <g key={d.label}>
+              <Glyph kind={d.glyph} x={d.x - 9} y={d.y - 7} />
+              <text x={textX} y={d.y + 4} fill="#7d72ab" fontSize={13} fontWeight={600}>
                 {d.label}
               </text>
             </g>
           );
         })}
-      </g>
-    </svg>
+
+        {/* defect layer */}
+        <g style={{ opacity: visible, transition: "opacity 600ms ease-in" }}>
+          {defects.map((d, i) => {
+            const a = NODES[d.a];
+            const b = NODES[d.b];
+            const mx = (a.x + b.x) / 2;
+            const my = (a.y + b.y) / 2;
+            let angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+            if (angle > 90 || angle < -90) angle += 180;
+
+            return (
+              <g key={`${d.a}-${d.b}-${i}`}>
+                <line
+                  x1={a.x}
+                  y1={a.y}
+                  x2={b.x}
+                  y2={b.y}
+                  stroke={`url(#${edgeId(i)})`}
+                  strokeWidth={2.6}
+                  filter={`url(#${glowId})`}
+                />
+                <circle cx={a.x} cy={a.y} r={4.2} fill="#F87171" filter={`url(#${glowId})`} />
+                <circle cx={b.x} cy={b.y} r={4.2} fill="#F87171" filter={`url(#${glowId})`} />
+                <Bug x={mx} y={my} angle={angle} eyeId={eyeId} />
+                <text
+                  x={mx}
+                  y={my - 17}
+                  textAnchor="middle"
+                  fill="#fda4a4"
+                  stroke="#0d0a1a"
+                  strokeWidth={4}
+                  paintOrder="stroke"
+                  fontSize={16}
+                  fontWeight={700}
+                >
+                  {i + 1}
+                </text>
+              </g>
+            );
+          })}
+        </g>
+      </svg>
+      <ol
+        className="grid gap-2 px-3 pb-3 text-sm text-[#fda4a4] sm:grid-cols-3"
+        aria-label="Example defects"
+      >
+        {defects.map((d, i) => (
+          <li key={d.label}>
+            {i + 1}. {d.label.split(" · ").pop()}
+          </li>
+        ))}
+      </ol>
+    </>
   );
 }
 
@@ -493,14 +508,22 @@ const APPROACH_ROWS: { name: string; question: string; info: string; appmap?: bo
 
 /* ---------------- reusable graphic panel ---------------- */
 
-export function InteractionWebPanel() {
+export function InteractionWebPanel({ homepage = false }: { homepage?: boolean }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-[#2c2353] bg-[#0d0a1a]">
-      <div className="aspect-[16/9] w-full p-2 sm:p-4">
+      <div className="w-full p-2 sm:p-4">
         <InteractionWeb />
       </div>
       <div className="border-t border-[#2c2353] px-4 py-3 text-center text-[14px] font-bold text-[#ff07aa] sm:px-6">
-        Find the defects in the <em className="italic">interactions</em>.
+        {homepage ? (
+          <>
+            Catch bugs that only surface when your services <em>run together</em>.
+          </>
+        ) : (
+          <>
+            Find the defects in the <em className="italic">interactions</em>.
+          </>
+        )}
       </div>
     </div>
   );
@@ -550,7 +573,10 @@ export function RuntimeBehaviorAnalysis() {
           questions. AppMap complements them with observed relationships from recorded scenarios in
           development and CI, within the limits of the paths that ran.
         </p>
-        <div tabIndex={0} className="mt-6 overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#16112b]">
+        <div
+          tabIndex={0}
+          className="mt-6 overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#16112b]"
+        >
           <table className="w-full min-w-[760px] border-collapse text-left">
             <thead>
               <tr className="border-b border-[#2c2353]">
@@ -591,14 +617,20 @@ export function RuntimeBehaviorAnalysis() {
         </div>
 
         {/* standards table */}
-        <h3 id="standards" className="scroll-mt-24 mt-16 text-[21px] font-bold tracking-[-0.4px] text-[#f2effb]">
+        <h3
+          id="standards"
+          className="scroll-mt-24 mt-16 text-[21px] font-bold tracking-[-0.4px] text-[#f2effb]"
+        >
           How runtime behavior analysis maps to security standards
         </h3>
         <p className="mt-3 max-w-[820px] text-[15px] leading-[1.65] text-[#a99fc7]">
           Every review below asks what changed and what was tested. AppMap answers with a record of
           how the application behaved.
         </p>
-        <div tabIndex={0} className="mt-6 overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#16112b]">
+        <div
+          tabIndex={0}
+          className="mt-6 overflow-x-auto rounded-2xl border border-[#2c2353] bg-[#16112b]"
+        >
           <table className="w-full min-w-[760px] border-collapse text-left">
             <thead>
               <tr className="border-b border-[#2c2353]">
