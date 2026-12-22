@@ -106,7 +106,7 @@ function Index() {
         <section className="border-t border-b border-[#2c2353] bg-[#16112b] px-6 py-14 sm:py-16">
           <div className="mx-auto max-w-[1120px]">
             <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.8px] text-[#f2effb] sm:text-[34px]">
-              Better context. Lower AI costs.
+              Agents found the root cause more often with runtime evidence.
             </h2>
             <dl className="mt-6 grid gap-5 sm:grid-cols-2">
               <div>

@@ -343,9 +343,9 @@ function FeaturesPage() {
               Your evidence gets smarter with each PR.
             </h2>
             <p className="mt-3 max-w-[820px] text-[15px] leading-[1.6] text-[#a99fc7]">
-              When your team approves a change in behavior, save the sanitized recording in Git as a
-              Gold Trace. On the next PR, your agent can check that behavior against the updated
-              baseline, even on a different branch.
+              Save approved behavior in Git as a sanitized Gold Trace. On the next PR, your agent
+              can show you what changed and why it matters. For example, a retry that used to read a
+              payment now writes it twice.
             </p>
             <div className="mt-6">
               <BranchingWorkflow />
