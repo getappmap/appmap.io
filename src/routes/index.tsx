@@ -144,7 +144,7 @@ function Index() {
         <div className="px-6 py-10 text-center">
           <a
             href="/how-it-works#features"
-            className="inline-block rounded-lg border border-am-line px-5 py-3 font-semibold text-am-ink hover:border-am-brand"
+            className="inline-block rounded-lg bg-gradient-to-r from-[#ff07aa] to-[#a21caf] px-5 py-3 font-semibold text-white shadow-[0_8px_30px_-6px_rgba(255,7,170,0.55)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff07aa]"
           >
             Explore AppMap features →
           </a>
