@@ -15,7 +15,7 @@ const pilotSteps = [
   },
 ];
 
-const title = "AppMap Enterprise | Independent verification for AI-generated code";
+const title = "Enterprise Code Review for AI-Generated Code | AppMap";
 const description =
   "Verify reported bugs and AI-generated fixes with runtime recordings across teams and coding agents, including in air-gapped environments.";
 

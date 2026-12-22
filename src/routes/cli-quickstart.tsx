@@ -204,7 +204,7 @@ function CliQuickstartPage() {
                   <div className="text-[28px] font-extrabold text-[#ff07aa] leading-none">
                     {s.n}
                   </div>
-                  <h3 className="text-[19px] font-bold text-[#f2effb]">{s.title}</h3>
+                  <h2 className="text-[19px] font-bold text-[#f2effb]">{s.title}</h2>
                 </div>
                 <div className="mt-3 text-[15px] leading-[1.65] text-[#a99fc7]">{s.body}</div>
                 {s.n === 6 && (

@@ -2,9 +2,10 @@ export const cases = [
   {
     anchor: "tenant-isolation",
     path: "/use-cases/security",
+    seoTitle: "Multi-Tenant Data Isolation Testing | AppMap",
     category: "Security",
     headline: "The records are private. The count leaks another customer’s activity.",
-    description: "Check whether a list and its total enforce the same account boundary.",
+    description: "See how runtime traces reveal a missing account filter in a count query, even when the list shows only the correct customer’s records.",
     problem: "The list query filters by account and task. The count query filters only by task. One customer sees five records and a total of six. The extra record belongs to another customer.",
     review: "Compare the filters on both queries. The corrected count applies the same account boundary as the list and returns five.",
     task: "Use two synthetic accounts with a shared task. Compare the account filters on the list and count queries. Check whether adding a record to one account changes the total shown to the other.",
@@ -17,6 +18,7 @@ export const cases = [
   },
   {
     path: "/use-cases/regression-testing",
+    seoTitle: "Regression Testing for Email Confirmation Links | AppMap",
     category: "Regression testing",
     headline: "An account update breaks a confirmation link already in the customer’s inbox.",
     description: "Trace a token across two requests to find out why an emailed confirmation link stops working.",
@@ -32,6 +34,7 @@ export const cases = [
   },
   {
     path: "/use-cases/financial-services",
+    seoTitle: "Loan Repayment Regression Testing | AppMap",
     category: "Financial services",
     headline: "One missing installment creates a €50 overpayment that never happened.",
     description: "See how a loan charge-off can produce a false balance when the repayment schedule drops a same-day installment.",

@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PaperRequest } from "@/components/sections/benchmarks/PaperRequest";
 
-const title = "AppMap Benchmark | Can better data outperform a more expensive AI model?";
+const title = "AI Debugging Benchmarks with Runtime Traces | AppMap";
 const description =
-  "Compare Claude Haiku with AppMap traces and Claude Sonnet with source code alone. Explore debugging costs, diagnostic accuracy and verified fixes under tight tool budgets.";
+  "Compare AI debugging costs and root cause accuracy with and without runtime traces. Explore the test design, models and results from AppMap’s study.";
 
 export const Route = createFileRoute("/benchmarks/")({
   head: () => ({

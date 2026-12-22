@@ -210,24 +210,24 @@
   line-height: 1.7;
 }
 
-.legal-prose h2,
-.legal-prose h4,
-.legal-prose h5 {
+.legal-prose [data-original-heading="h2"],
+.legal-prose [data-original-heading="h4"],
+.legal-prose [data-original-heading="h5"] {
   color: #f2effb;
   font-weight: 700;
   margin-top: 1.75em;
   margin-bottom: 0.5em;
 }
 
-.legal-prose h2 {
+.legal-prose [data-original-heading="h2"] {
   font-size: 22px;
 }
 
-.legal-prose h4 {
+.legal-prose [data-original-heading="h4"] {
   font-size: 18px;
 }
 
-.legal-prose h5 {
+.legal-prose [data-original-heading="h5"] {
   font-size: 16px;
 }
 

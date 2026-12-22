@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/layout/Header";
 
-const title = "AppMap Pricing: Community, Pro and Enterprise";
+const title = "AppMap Pricing | Community, Pro, Teams and Enterprise";
 const description =
-  "Community is free for personal, noncommercial use only. Pro covers professional use and priority support for $15 per developer per month. Enterprise is required for centrally managed deployment in your environment.";
+  "Compare AppMap plans for personal projects, professional code review, multiple developer seats and centrally managed enterprise deployments.";
 const url = "https://appmap.io/pricing";
 
 export const Route = createFileRoute("/pricing")({

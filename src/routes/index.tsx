@@ -5,9 +5,9 @@ import { HomeHero } from "@/components/sections/home/HomeHero";
 import { FixVerification } from "@/components/sections/home/FixVerification";
 import { UseCaseLinks } from "@/components/sections/shared/UseCaseLinks";
 
-const title = "AppMap | Independent Runtime Verification for AI-Generated Code";
+const title = "Runtime Code Review for AI-Generated Code | AppMap";
 const description =
-  "Review AI-generated code with before-and-after runtime recordings. See security risks and unexpected behavior in a visual report before you merge.";
+  "Compare runtime traces before and after a pull request. See which API calls, SQL queries and side effects changed before you merge AI-generated code.";
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { hero?: "A" | "B" } =>

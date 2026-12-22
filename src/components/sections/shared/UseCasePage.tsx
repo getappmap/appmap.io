@@ -13,11 +13,12 @@ import { cases } from "./useCases";
 
 export function caseHead(index: number) {
   const b = cases[index];
-  const title = b.headline + " | AppMap";
+  const title = b.seoTitle;
   const href = "https://appmap.io" + b.path;
   return {
     meta: [{ title }, { name: "description", content: b.description },
       { property: "og:title", content: title }, { property: "og:description", content: b.description },
+      { property: "og:image", content: "https://appmap.io/marketing-assets/og/og-card.png" },
       { property: "og:url", content: href }],
     links: [{ rel: "canonical", href }],
   };

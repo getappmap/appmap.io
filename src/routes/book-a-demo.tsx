@@ -3,7 +3,7 @@ import { Header } from "@/components/layout/Header";
 
 const BOOKING_URL = "https://calendar.app.google/bHKonWhR1Y14kjzV7";
 
-const title = "Book a demo | AppMap";
+const title = "Book an AppMap Runtime Code Review Demo";
 const description =
   "See your code run. Live. Book time with the AppMap team to walk through runtime evidence in your environment.";
 
@@ -71,6 +71,10 @@ function BookADemoPage() {
               </p>
             </div>
           </div>
+        </section>
+        <section className="mx-auto max-w-[1168px] px-6 pb-16">
+          <h2 className="text-xl font-bold text-am-ink">What to bring to your demo</h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-am-muted">Choose one pull request you would like to understand better. Tell us which language, test framework and coding agent you use. We can walk through how to record a scenario, compare database queries and spot side effects before merging. A description of the workflow is enough. Please leave out private code and customer data.</p>
         </section>
       </main>
     </div>

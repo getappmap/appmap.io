@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { DevelopmentTraces } from "@/components/sections/shared/DevelopmentTraces";
 import { Header } from "@/components/layout/Header";
 
-const title = "AppMap Architecture: Runtime Context That Travels With the Code";
+const title = "How AppMap Records Runtime Traces in Your Environment";
 const description =
-  "AppMap records traces where your code runs, on your computer or in a hosted coding workspace. Coding agents query traces via CLI + skills or optional MCP, and selected Gold Traces travel with the code.";
+  "See how AppMap records function calls, API requests and SQL queries where your code runs, then makes the evidence available to your coding agent.";
 
 export const Route = createFileRoute("/architecture")({
   head: () => ({

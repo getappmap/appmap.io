@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/layout/Header";
 
-const title = "Runtime evidence under tight tool-call budgets | AppMap Research";
+const title = "AI Root Cause Analysis with Runtime Evidence | AppMap";
 const description =
-  "Read the AppMap research paper on runtime evidence under tight tool-call budgets. Methodology and results for root cause analysis with recorded application behavior.";
+  "See how often AI agents identified the root cause of two defects within three tool calls. Review the study design, results and limitations.";
 const url = "https://appmap.io/research/runtime-rca";
 
 const PAGE_COUNT = 23;

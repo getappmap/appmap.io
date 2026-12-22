@@ -7,7 +7,7 @@ import { FormspreeForm } from "@/components/FormspreeForm";
 // navigating to Formspree's thank-you page.
 const FORM_ENDPOINT = "https://formspree.io/f/mgawgyql";
 
-const title = "Support | AppMap";
+const title = "AppMap Support | Recording and Code Review Help";
 const description =
   "Get help with AppMap: chat with the team on Slack, email support, or send a message with the support form.";
 
@@ -90,6 +90,10 @@ function SupportPage() {
               <FormspreeForm endpoint={FORM_ENDPOINT} />
             </div>
           </div>
+        </section>
+        <section className="mx-auto max-w-[1168px] px-6 pb-16">
+          <h2 className="text-xl font-bold text-am-ink">What to include in a support request</h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-am-muted">Tell us which language, AppMap version and development environment you use. Include the command you ran, what you expected and the error you saw. Remove API keys, credentials and customer data before sharing logs or recordings.</p>
         </section>
       </main>
     </div>

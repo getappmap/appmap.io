@@ -8,7 +8,7 @@ import { MotionOrPoster } from "@/components/common/MotionOrPoster";
 import { SKILLS_REPO_URL } from "@/components/common/AgentSetupPrompt";
 import { JETBRAINS_INSTALL_URL, VSCODE_INSTALL_URL, Header } from "@/components/layout/Header";
 
-const title = "AppMap Features | Record, Review and Compare Code Behavior";
+const title = "Runtime Tracing and Code Review Features | AppMap";
 const description =
   "Record what your code does when it runs, explore it as diagrams, compare behavior before and after a change, and give your coding agent the same evidence.";
 
@@ -136,7 +136,7 @@ function FeaturesPage() {
               "radial-gradient(900px 460px at 78% -8%, rgba(139,92,246,0.22), transparent), radial-gradient(820px 520px at 12% 115%, rgba(255,7,170,0.20), transparent)",
           }}
         >
-          <div className="mx-auto grid max-w-[1200px] items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <div className="mx-auto grid max-w-[1200px] items-center gap-8 md:grid-cols-2">
             <div>
               <div className="text-[13px] font-bold uppercase tracking-[1.5px] text-[#ff07aa]">
                 Features
@@ -174,7 +174,13 @@ function FeaturesPage() {
               </div>
             </div>
             <div className="min-w-0">
-              <AnalyzeVideo />
+              <img
+                className="mx-auto w-full max-w-[540px] rounded-2xl"
+                src="/marketing-assets/review/second-write.webp"
+                width={1254}
+                height={1254}
+                alt="The same API request triggers one SQL write before a code change and two afterward. The unexpected second write is highlighted."
+              />
             </div>
           </div>
         </section>
@@ -282,6 +288,9 @@ function FeaturesPage() {
                 </a>
                 .
               </p>
+            </div>
+            <div className="mx-auto mt-10 max-w-3xl">
+              <AnalyzeVideo />
             </div>
           </div>
         </section>

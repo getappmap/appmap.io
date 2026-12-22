@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/layout/Header";
 
-const title = "AppMap Gold Traces | AppMap";
+const title = "Gold Traces for Regression Testing | AppMap Pro";
 const description =
-  "Gold Traces are curated recordings of runtime behavior, versioned in git with the code. Coding agents read them with the AppMap CLI and skills or MCP. Developers inspect them as diagrams.";
+  "Save approved, sanitized runtime traces in Git. Compare new pull requests against the same baseline to spot changes in API calls, SQL and application behavior.";
 const url = "https://appmap.io/gold-traces";
 
 export const Route = createFileRoute("/gold-traces")({
