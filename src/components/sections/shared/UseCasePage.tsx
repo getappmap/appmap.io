@@ -27,7 +27,7 @@ export function caseHead(index: number) {
 export function UseCasePage({ index }: { index: number }) {
   const b = cases[index];
   const prompt = [
-    "Use AppMap to review this change using fresh before-and-after recordings. Start at https://appmap.io/docs/reference/gold-traces#installing-the-skills.",
+    "Use AppMap to review this change using fresh before-and-after recordings. Start at https://appmap.io/agents.",
     b.task,
     "Work locally with synthetic data. Check integration coverage and add or extend a test if needed. Record the same scenario on the base and proposed revisions. Compare both recordings with appmap-review. Preserve my work and do not commit changes.",
     "Use appmap-diagram to show the call or query that changed and explain its impact. State what the traces do not cover. If you cannot run the scenario, tell me what is missing."

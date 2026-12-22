@@ -79,7 +79,7 @@ const community = [
 
 const pro = [
   "Everything in Community for professional use",
-  "Priority help setting up AppMap’s Gold Traces",
+  "Save approved recordings as Gold Traces in Git",
   "Reuse approved baselines across pull requests",
   "Priority support for recording and CI review issues",
 ];

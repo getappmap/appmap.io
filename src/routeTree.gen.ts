@@ -33,6 +33,7 @@ import { Route as BookADemoRouteImport } from './routes/book-a-demo'
 import { Route as BenchmarksRouteImport } from './routes/benchmarks'
 import { Route as BehaviorControlsRouteImport } from './routes/behavior-controls'
 import { Route as ArchitectureRouteImport } from './routes/architecture'
+import { Route as AgentsRouteImport } from './routes/agents'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BenchmarksIndexRouteImport } from './routes/benchmarks.index'
 import { Route as UseCasesSecurityRouteImport } from './routes/use-cases.security'
@@ -172,6 +173,11 @@ const ArchitectureRoute = ArchitectureRouteImport.update({
   path: '/architecture',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgentsRoute = AgentsRouteImport.update({
+  id: '/agents',
+  path: '/agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -272,6 +278,7 @@ const DocsNavieSplatRoute = DocsNavieSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agents': typeof AgentsRoute
   '/architecture': typeof ArchitectureRoute
   '/behavior-controls': typeof BehaviorControlsRoute
   '/benchmarks': typeof BenchmarksRouteWithChildren
@@ -316,6 +323,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agents': typeof AgentsRoute
   '/architecture': typeof ArchitectureRoute
   '/behavior-controls': typeof BehaviorControlsRoute
   '/book-a-demo': typeof BookADemoRoute
@@ -360,6 +368,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agents': typeof AgentsRoute
   '/architecture': typeof ArchitectureRoute
   '/behavior-controls': typeof BehaviorControlsRoute
   '/benchmarks': typeof BenchmarksRouteWithChildren
@@ -406,6 +415,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/agents'
     | '/architecture'
     | '/behavior-controls'
     | '/benchmarks'
@@ -450,6 +460,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/agents'
     | '/architecture'
     | '/behavior-controls'
     | '/book-a-demo'
@@ -493,6 +504,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/agents'
     | '/architecture'
     | '/behavior-controls'
     | '/benchmarks'
@@ -538,6 +550,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgentsRoute: typeof AgentsRoute
   ArchitectureRoute: typeof ArchitectureRoute
   BehaviorControlsRoute: typeof BehaviorControlsRoute
   BenchmarksRoute: typeof BenchmarksRouteWithChildren
@@ -749,6 +762,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArchitectureRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agents': {
+      id: '/agents'
+      path: '/agents'
+      fullPath: '/agents'
+      preLoaderRoute: typeof AgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -894,6 +914,7 @@ const BenchmarksRouteWithChildren = BenchmarksRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgentsRoute: AgentsRoute,
   ArchitectureRoute: ArchitectureRoute,
   BehaviorControlsRoute: BehaviorControlsRoute,
   BenchmarksRoute: BenchmarksRouteWithChildren,

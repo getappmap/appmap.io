@@ -124,7 +124,7 @@ function GetAppMapPage() {
             <p className="mt-8 max-w-[780px] text-[#a99fc7]">
               After Analyze, try one pull request. Ask your agent to check integration coverage and add or extend a test if needed.
               Record the same scenario before and after the change, then compare the recordings.
-              For repeat reviews, you can save approved, sanitized recordings in Git as Gold Traces.
+              With Pro, you can save approved, sanitized recordings in Git as Gold Traces.
             </p>
             <AgentFirstTasks />
 

@@ -28,11 +28,7 @@ const cols: {
       { label: "Try with your agent", href: "/get-appmap" },
       { label: "AppMap skills", href: "https://github.com/getappmap/skills" },
       { label: "CLI + skills quickstart", href: "/cli-quickstart" },
-      {
-        label: "Agent docs",
-        href: "/docs/reference/gold-traces#installing-the-skills",
-        external: true,
-      },
+      { label: "Agent docs", href: "/agents" },
       { label: "Docs", href: "/docs/appmap-docs", external: true },
       { label: "Support", href: "/support" },
       { label: "GitHub", href: "https://github.com/getappmap" },

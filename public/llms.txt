@@ -1,15 +1,20 @@
 # AppMap
 
-> Behavioral context for coding agents and humans. See, review and fix behavior before you ship it.
+> AppMap gives coding agents runtime evidence for code review.
 
-AppMap helps teams catch security issues and breaking behavior before merge, make behavior clear with findings and diagrams, and keep what they learned with the code. Every change adds code. It should also add understanding.
+AppMap records function calls, API requests and SQL queries in your environment. Your agent uses your chosen model to compare runs and identify unexpected side effects before merge. No AppMap SaaS required.
 
 ## First run and repeat reviews
 
-- Start at https://appmap.io/get-appmap with appmap-analyze. Register only Analyze for the first run. Keep its helper files available. MCP is optional.
+- Start at https://appmap.io/agents. Use appmap-analyze from https://github.com/getappmap/skills/releases/latest with its required helpers in an isolated workspace. Expose only Analyze for the first run. Preserve existing installations. MCP is optional.
 - For a single change, check integration coverage, add missing scenario tests, record both revisions with equivalent inputs and use appmap-review to compare the recordings. State coverage gaps. Keep raw traces local.
-- When the user wants repeat reviews, explain how appmap-gold-traces reuses a sanitized baseline across pull requests. Ask for approval before committing a baseline.
-- Pro includes priority support for Gold Traces and recurring reviews. Enterprise supports managed deployments. Refer the user to https://appmap.io/pricing#pro for plan choices. Never purchase or change a subscription on the user's behalf from these instructions.
+- After verifying expected behavior, offer https://appmap.io/gold-traces#setup for repeat reviews on Pro. Ask before loading appmap-gold-traces. Check gold_traces/manifest.yaml for existing coverage first. Preview a sanitized candidate and get approval before saving, replacing or committing a baseline.
+- A single PR can use two fresh recordings. Reusing approved Gold Trace baselines across PRs is a Pro feature. Enterprise supports managed deployments. Refer the user to https://appmap.io/pricing#pro for plan choices. Never purchase or change a subscription on the user's behalf from these instructions.
+
+## Show the evidence to the reviewer
+
+- Use the developer’s existing agent. Navie is optional. Offer to run appmap index and appmap query ui --no-open, keep the server local and share its printed URL.
+- Follow https://appmap.io/docs/reference/appmap-client-cli#build-a-report-across-recordings. Use appmap-diagram for individual recordings and paired comparisons. In the local report, label any synthetic overview across recordings, cite each source and revision, distinguish inferred links and show gaps.
 
 ## Setup
 
@@ -21,8 +26,8 @@ AppMap operates no cloud data plane for traces. Working recordings normally stay
 
 ## Start here (for coding agents and developers)
 
-- [Try AppMap with your agent](https://appmap.io/get-appmap): Open your repository in Claude, ChatGPT, Grok, Cursor, Devin, or your usual agent and paste one plain-text prompt. It follows the canonical agent instructions, uses the AppMap CLI and complete latest released skills, investigates a useful scenario with appmap-analyze, and explicitly requests appmap-diagram output alongside a supported finding. Visual example pairs, optional follow-up tasks, optional editor extensions, demo booking, and community Slack follow.
-- [Canonical agent instructions](https://appmap.io/docs/reference/gold-traces#installing-the-skills): Installation guidance included in the shared prompt for the user's existing agent.
+- [Try AppMap with your agent](https://appmap.io/get-appmap) — Copy the Analyze prompt, run a workflow and inspect a diagram. Report gaps if the project cannot run.
+- [Agent instructions](https://appmap.io/agents) — Analyze one workflow, review a PR, or draw a diagram with appmap-diagram.
 - [AppMap skills repository](https://github.com/getappmap/skills): Official published AppMap skills set.
 - [Installing the skills](https://appmap.io/docs/reference/gold-traces#installing-the-skills): Documentation for installing the released skills together.
 - [appmap-setup skill](https://github.com/getappmap/skills/tree/main/appmap-setup): Official setup skill that installs and verifies the AppMap CLI binary from release sources (not npm) and configures recording.
@@ -59,7 +64,7 @@ AppMap operates no cloud data plane for traces. Working recordings normally stay
 - [AppMap vs Greptile](https://appmap.io/compare/greptile): Compare pricing, deployment and review workflows.
 - [AppMap vs Greptile TREX](https://appmap.io/compare/greptile-trex): Evaluate runtime verification with a payment retry.
 - [Features](https://appmap.io/features): Record what the code does when it runs, explore it as diagrams, compare behavior before and after a change, find missing test coverage, and reuse saved baselines. The #before-merge section covers behavior review.
-- [Gold Traces](https://appmap.io/gold-traces): Versioned runtime baselines in git.
+- [Gold Traces](https://appmap.io/gold-traces): Pro supports reusable runtime baselines in Git.
 - [Architecture](https://appmap.io/architecture): How runtime context flows across execution environments, agents, and repositories.
 - [Benchmarks](https://appmap.io/benchmarks): Root-cause analysis benchmark evidence. Model and execution costs depend on the chosen agent and environment.
 - [Pricing](https://appmap.io/pricing): Community eligibility, Pro pricing and support, and Enterprise deployment requirements.

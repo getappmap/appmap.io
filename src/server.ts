@@ -1,3 +1,4 @@
+import { campaignResponse } from "./lib/campaign";
 import "./lib/error-capture";
 
 import { env as workersEnv } from "cloudflare:workers";
@@ -53,6 +54,7 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   // company pages folded into /team (the app 301s /company there too)
   "/company/about-appmap": "/team",
   "/company/careers": "/team",
+  "/how-it-works": "/features",
   "/company/view-demos": "/features",
   // the old support page; the new site's /support page replaces it (this
   // wins over the legacy site's jekyll redirect stub because it runs first)
@@ -310,6 +312,7 @@ async function handle(request: Request, env: unknown, ctx: unknown): Promise<Res
     url.protocol = "https:";
     return new Response(null, { status: 301, headers: { location: url.toString() } });
   }
+  if (pathname === "/_campaign") return campaignResponse(request);
   const location = legacyRedirectLocation(pathname);
   if (location) {
     // Preserve campaign attribution and other existing query parameters on

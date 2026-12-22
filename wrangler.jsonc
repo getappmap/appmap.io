@@ -6,6 +6,7 @@
   "account_id": "4ab8004254243d3c61f6262ba76936c1",
   "compatibility_date": "2025-09-24",
   "compatibility_flags": ["nodejs_compat"],
+  "observability": { "logs": { "enabled": true, "invocation_logs": false } },
   "main": "src/server.ts",
   // Anti-clickjacking headers are sent by the worker (src/server.ts,
   // withSecurityHeaders): X-Frame-Options: DENY and a separate CSP
