@@ -1,3 +1,4 @@
+import { CopyablePrompt, GOLD_SETUP_PROMPT, INSTALL_SKILLS_DOCS_URL } from "@/components/common/AgentSetupPrompt";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/layout/Header";
 
@@ -87,20 +88,18 @@ function GoldTracesPage() {
             </h1>
             <p className="mt-5 max-w-[780px] text-[19px] leading-[1.6] text-[#a99fc7]">
               For one review, compare fresh recordings of the same scenario before and after a change.
-              For repeat reviews, save approved, sanitized recordings in Git as Gold Traces.
+              With AppMap Pro, save approved, sanitized recordings in Git as Gold Traces.
               Your agent can reuse that baseline on the next pull request instead of recording it again.
             </p>
 
-            <div className="mt-10 rounded-xl border border-[#ff07aa] bg-[#1c1538] p-6">
-              <p className="max-w-[820px] text-[16px] leading-[1.7] text-[#f2effb]">
-                Found a <code className="font-mono text-[#ff07aa]">gold_traces/</code> directory in
-                a repository? Someone on the team keeps runtime behavior versioned with the code.
-                Set up AppMap so your coding agent can compare your changes against it.
-              </p>
-              <div className="mt-5">
-                <Link to="/get-appmap" className={primaryBtn}>
-                  Try with your agent
-                </Link>
+            <div id="setup" className="mt-10 scroll-mt-24 rounded-xl border border-[#ff07aa] bg-[#1c1538] p-6">
+              <h2 className="mb-3 text-2xl font-bold text-white">Protect a workflow on the next PR</h2>
+              <p className="mb-5 text-[#c9c2df]">Paste this into your agent after verifying a recording. If your team already has a baseline, your agent can compare against it.</p>
+              <CopyablePrompt label="Gold Traces · Pro" prompt={GOLD_SETUP_PROMPT} buttonLabel="Copy Gold Traces prompt" rows={8} />
+              <div className="mt-5 flex flex-wrap items-center gap-5">
+                <Link to="/pricing" hash="pro" className={primaryBtn}>Get AppMap Pro</Link>
+                <a href={INSTALL_SKILLS_DOCS_URL} className="text-white underline">Install the skills</a>
+                <Link to="/get-appmap" className="text-white underline">Record your first workflow</Link>
               </div>
             </div>
           </div>

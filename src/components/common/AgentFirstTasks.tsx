@@ -1,5 +1,7 @@
 import {
   AGENT_SETUP_PROMPT,
+  GOLD_SETUP_PROMPT,
+  VISUAL_REPORT,
   CopyablePrompt,
   INSTALL_SKILLS_DOCS_URL,
 } from "@/components/common/AgentSetupPrompt";
@@ -65,7 +67,7 @@ const FOLLOW_UP_TASKS: PromptValuePair[] = [
     label: "Review one pull request without a saved baseline",
     buttonLabel: "Copy task prompt",
     prompt:
-      "Use the released AppMap review and diagram skills to investigate one pull request in this repository. Confirm the base and proposed revisions and preserve my current work. Choose one important behavior the change could affect. Reuse a focused integration test, or create or extend integration tests for missing paths, and run the same scenario on both revisions with AppMap recording. Compare what changed and what stayed wrong. Show the finding, its impact, and a rendered diagram together, with an openable report. Explain what the scenario did not check. If execution is unavailable, state the exact next step instead of claiming a run. After I review the result, suggest which test, sanitized recordings, and findings are worth keeping with the code.",
+      "Use the released AppMap review and diagram skills to investigate one pull request in this repository. Confirm the base and proposed revisions and preserve my current work. Choose one important behavior the change could affect. Reuse a focused integration test, or create or extend integration tests for missing paths, and run the same scenario on both revisions with AppMap recording. Compare what changed and what stayed wrong. Show the finding, its impact, and a rendered diagram together, with an openable report. Explain what the scenario did not check. If execution is unavailable, state the exact next step instead of claiming a run. After I review the result, suggest which test, sanitized recordings, and findings are worth keeping with the code." + " " + VISUAL_REPORT,
     rows: 9,
     example: {
       badge: "Example result",
@@ -78,10 +80,10 @@ const FOLLOW_UP_TASKS: PromptValuePair[] = [
   },
   {
     id: "keep-behavior",
-    label: "Set up Gold Traces for repeat reviews",
+    label: "Set up Gold Traces for repeat reviews (Pro)",
     buttonLabel: "Copy task prompt",
     prompt:
-      "Use appmap-gold-traces to select an important recorded scenario for a Gold Trace baseline. Show me a preview of what will be retained and the comparison it enables on a later change. Sanitize the recording, show me the proposed baseline for approval, do not commit it, and explain which scenarios remain uncovered.",
+      GOLD_SETUP_PROMPT,
     rows: 8,
     example: {
       badge: "Example workflow",
@@ -191,14 +193,14 @@ export function AgentFirstTasks() {
       <section className="mb-6 rounded-2xl border border-[#ff07aa]/50 bg-[#16112b] p-5 sm:p-7">
         <h2 className="text-xl font-bold text-[#f2effb]">Will you review this workflow again?</h2>
         <p className="mt-3 leading-relaxed text-[#bbb1d6]">
-          For one pull request, compare fresh recordings from both revisions. For repeat reviews,
+          For one pull request, compare fresh recordings from both revisions. With Pro,
           save an approved, sanitized recording in Git as a Gold Trace. Your agent can reuse it
           instead of spending time and tokens recreating the baseline on each branch.
         </p>
         <p className="mt-3 text-[#f2effb]">Pro includes priority help choosing scenarios, setting up Gold Traces and running reviews in CI.</p>
         <div className="mt-5 flex flex-wrap gap-5 font-semibold">
           <a href="/pricing#pro" className="text-[#ff80cf] underline underline-offset-4">Get Pro · $15/month/dev</a>
-          <a href="/gold-traces" className="text-white underline underline-offset-4">Explore Gold Traces</a>
+          <a href="/gold-traces#setup" className="text-white underline underline-offset-4">Set up Gold Traces</a>
           <a href="/enterprise" className="text-white underline underline-offset-4">Manage rollout across teams</a>
         </div>
       </section>

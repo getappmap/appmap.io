@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { captureCampaign } from "@/lib/campaign";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -94,10 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           legalName: "AppLand, Inc.",
           url: "https://appmap.io",
           logo: `https://appmap.io${appmapLogo}`,
-          sameAs: [
-            "https://github.com/getappmap",
-            "https://twitter.com/getappmap",
-          ],
+          sameAs: ["https://github.com/getappmap", "https://twitter.com/getappmap"],
           founder: [
             { "@type": "Person", name: "Elizabeth Lawler" },
             { "@type": "Person", name: "Kevin Gilpin" },
@@ -127,6 +126,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
+  useEffect(captureCampaign, []);
   const { queryClient } = Route.useRouteContext();
   const childMatchId = useRouterState({ select: (state) => state.matches[1]?.id });
 

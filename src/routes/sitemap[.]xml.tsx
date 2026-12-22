@@ -11,6 +11,7 @@ const entries = [
   { path: "/runtime-code-review", priority: "0.8", changefreq: "monthly" as const },
   { path: "/compare/greptile", priority: "0.8", changefreq: "monthly" as const },
   { path: "/compare/greptile-trex", priority: "0.8", changefreq: "monthly" as const },
+  { path: "/agents", priority: "0.9", changefreq: "weekly" as const },
   { path: "/features", priority: "0.9", changefreq: "weekly" as const },
   { path: "/architecture", priority: "0.8", changefreq: "monthly" as const },
   { path: "/benchmarks", priority: "0.9", changefreq: "monthly" as const },

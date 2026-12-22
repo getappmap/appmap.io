@@ -15,11 +15,7 @@ const navLinks: { label: string; href: string; external?: boolean }[] = [
   { label: "Benchmarks", href: "/benchmarks" },
   { label: "Enterprise", href: "/enterprise" },
   { label: "Pricing", href: "/pricing" },
-  {
-    label: "Agent docs",
-    href: "https://appmap.io/docs/reference/gold-traces#installing-the-skills",
-    external: true,
-  },
+  { label: "Agent docs", href: "/agents" },
   { label: "Blog", href: "/blog", external: true },
 ];
 
