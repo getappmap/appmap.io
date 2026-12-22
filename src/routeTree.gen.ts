@@ -20,11 +20,9 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
-import { Route as UseCasesSecurityRouteImport } from './routes/use-cases.security'
-import { Route as UseCasesRegressionTestingRouteImport } from './routes/use-cases.regression-testing'
-import { Route as UseCasesFinancialServicesRouteImport } from './routes/use-cases.financial-services'
 import { Route as GoldTracesRouteImport } from './routes/gold-traces'
 import { Route as GetAppmapRouteImport } from './routes/get-appmap'
+import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as ExamplesRouteImport } from './routes/examples'
 import { Route as EnterpriseRouteImport } from './routes/enterprise'
 import { Route as CompatibilityRouteImport } from './routes/compatibility'
@@ -36,6 +34,9 @@ import { Route as BehaviorControlsRouteImport } from './routes/behavior-controls
 import { Route as ArchitectureRouteImport } from './routes/architecture'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BenchmarksIndexRouteImport } from './routes/benchmarks.index'
+import { Route as UseCasesSecurityRouteImport } from './routes/use-cases.security'
+import { Route as UseCasesRegressionTestingRouteImport } from './routes/use-cases.regression-testing'
+import { Route as UseCasesFinancialServicesRouteImport } from './routes/use-cases.financial-services'
 import { Route as ResearchRuntimeRcaDotpdfRouteImport } from './routes/research.runtime-rca[.]pdf'
 import { Route as ResearchRuntimeRcaRouteImport } from './routes/research.runtime-rca'
 import { Route as NavieSplatRouteImport } from './routes/navie.$'
@@ -103,21 +104,6 @@ const HowItWorksRoute = HowItWorksRouteImport.update({
   path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UseCasesSecurityRoute = UseCasesSecurityRouteImport.update({
-  id: '/use-cases/security',
-  path: '/use-cases/security',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UseCasesRegressionTestingRoute = UseCasesRegressionTestingRouteImport.update({
-  id: '/use-cases/regression-testing',
-  path: '/use-cases/regression-testing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UseCasesFinancialServicesRoute = UseCasesFinancialServicesRouteImport.update({
-  id: '/use-cases/financial-services',
-  path: '/use-cases/financial-services',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const GoldTracesRoute = GoldTracesRouteImport.update({
   id: '/gold-traces',
   path: '/gold-traces',
@@ -126,6 +112,11 @@ const GoldTracesRoute = GoldTracesRouteImport.update({
 const GetAppmapRoute = GetAppmapRouteImport.update({
   id: '/get-appmap',
   path: '/get-appmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeaturesRoute = FeaturesRouteImport.update({
+  id: '/features',
+  path: '/features',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExamplesRoute = ExamplesRouteImport.update({
@@ -183,6 +174,23 @@ const BenchmarksIndexRoute = BenchmarksIndexRouteImport.update({
   path: '/',
   getParentRoute: () => BenchmarksRoute,
 } as any)
+const UseCasesSecurityRoute = UseCasesSecurityRouteImport.update({
+  id: '/use-cases/security',
+  path: '/use-cases/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UseCasesRegressionTestingRoute =
+  UseCasesRegressionTestingRouteImport.update({
+    id: '/use-cases/regression-testing',
+    path: '/use-cases/regression-testing',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const UseCasesFinancialServicesRoute =
+  UseCasesFinancialServicesRouteImport.update({
+    id: '/use-cases/financial-services',
+    path: '/use-cases/financial-services',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ResearchRuntimeRcaDotpdfRoute =
   ResearchRuntimeRcaDotpdfRouteImport.update({
     id: '/research/runtime-rca.pdf',
@@ -255,12 +263,10 @@ export interface FileRoutesByFullPath {
   '/compatibility': typeof CompatibilityRoute
   '/enterprise': typeof EnterpriseRoute
   '/examples': typeof ExamplesRoute
+  '/features': typeof FeaturesRoute
   '/get-appmap': typeof GetAppmapRoute
   '/gold-traces': typeof GoldTracesRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/use-cases/security': typeof UseCasesSecurityRoute
-  '/use-cases/regression-testing': typeof UseCasesRegressionTestingRoute
-  '/use-cases/financial-services': typeof UseCasesFinancialServicesRoute
   '/platform': typeof PlatformRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -281,6 +287,9 @@ export interface FileRoutesByFullPath {
   '/navie/$': typeof NavieSplatRoute
   '/research/runtime-rca': typeof ResearchRuntimeRcaRoute
   '/research/runtime-rca.pdf': typeof ResearchRuntimeRcaDotpdfRoute
+  '/use-cases/financial-services': typeof UseCasesFinancialServicesRoute
+  '/use-cases/regression-testing': typeof UseCasesRegressionTestingRoute
+  '/use-cases/security': typeof UseCasesSecurityRoute
   '/benchmarks/': typeof BenchmarksIndexRoute
   '/docs/navie/$': typeof DocsNavieSplatRoute
 }
@@ -294,12 +303,10 @@ export interface FileRoutesByTo {
   '/compatibility': typeof CompatibilityRoute
   '/enterprise': typeof EnterpriseRoute
   '/examples': typeof ExamplesRoute
+  '/features': typeof FeaturesRoute
   '/get-appmap': typeof GetAppmapRoute
   '/gold-traces': typeof GoldTracesRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/use-cases/security': typeof UseCasesSecurityRoute
-  '/use-cases/regression-testing': typeof UseCasesRegressionTestingRoute
-  '/use-cases/financial-services': typeof UseCasesFinancialServicesRoute
   '/platform': typeof PlatformRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -320,6 +327,9 @@ export interface FileRoutesByTo {
   '/navie/$': typeof NavieSplatRoute
   '/research/runtime-rca': typeof ResearchRuntimeRcaRoute
   '/research/runtime-rca.pdf': typeof ResearchRuntimeRcaDotpdfRoute
+  '/use-cases/financial-services': typeof UseCasesFinancialServicesRoute
+  '/use-cases/regression-testing': typeof UseCasesRegressionTestingRoute
+  '/use-cases/security': typeof UseCasesSecurityRoute
   '/benchmarks': typeof BenchmarksIndexRoute
   '/docs/navie/$': typeof DocsNavieSplatRoute
 }
@@ -335,12 +345,10 @@ export interface FileRoutesById {
   '/compatibility': typeof CompatibilityRoute
   '/enterprise': typeof EnterpriseRoute
   '/examples': typeof ExamplesRoute
+  '/features': typeof FeaturesRoute
   '/get-appmap': typeof GetAppmapRoute
   '/gold-traces': typeof GoldTracesRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/use-cases/security': typeof UseCasesSecurityRoute
-  '/use-cases/regression-testing': typeof UseCasesRegressionTestingRoute
-  '/use-cases/financial-services': typeof UseCasesFinancialServicesRoute
   '/platform': typeof PlatformRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -361,6 +369,9 @@ export interface FileRoutesById {
   '/navie/$': typeof NavieSplatRoute
   '/research/runtime-rca': typeof ResearchRuntimeRcaRoute
   '/research/runtime-rca.pdf': typeof ResearchRuntimeRcaDotpdfRoute
+  '/use-cases/financial-services': typeof UseCasesFinancialServicesRoute
+  '/use-cases/regression-testing': typeof UseCasesRegressionTestingRoute
+  '/use-cases/security': typeof UseCasesSecurityRoute
   '/benchmarks/': typeof BenchmarksIndexRoute
   '/docs/navie/$': typeof DocsNavieSplatRoute
 }
@@ -377,12 +388,10 @@ export interface FileRouteTypes {
     | '/compatibility'
     | '/enterprise'
     | '/examples'
+    | '/features'
     | '/get-appmap'
     | '/gold-traces'
     | '/how-it-works'
-    | '/use-cases/security'
-    | '/use-cases/regression-testing'
-    | '/use-cases/financial-services'
     | '/platform'
     | '/pricing'
     | '/privacy'
@@ -403,6 +412,9 @@ export interface FileRouteTypes {
     | '/navie/$'
     | '/research/runtime-rca'
     | '/research/runtime-rca.pdf'
+    | '/use-cases/financial-services'
+    | '/use-cases/regression-testing'
+    | '/use-cases/security'
     | '/benchmarks/'
     | '/docs/navie/$'
   fileRoutesByTo: FileRoutesByTo
@@ -416,12 +428,10 @@ export interface FileRouteTypes {
     | '/compatibility'
     | '/enterprise'
     | '/examples'
+    | '/features'
     | '/get-appmap'
     | '/gold-traces'
     | '/how-it-works'
-    | '/use-cases/security'
-    | '/use-cases/regression-testing'
-    | '/use-cases/financial-services'
     | '/platform'
     | '/pricing'
     | '/privacy'
@@ -442,6 +452,9 @@ export interface FileRouteTypes {
     | '/navie/$'
     | '/research/runtime-rca'
     | '/research/runtime-rca.pdf'
+    | '/use-cases/financial-services'
+    | '/use-cases/regression-testing'
+    | '/use-cases/security'
     | '/benchmarks'
     | '/docs/navie/$'
   id:
@@ -456,12 +469,10 @@ export interface FileRouteTypes {
     | '/compatibility'
     | '/enterprise'
     | '/examples'
+    | '/features'
     | '/get-appmap'
     | '/gold-traces'
     | '/how-it-works'
-    | '/use-cases/security'
-    | '/use-cases/regression-testing'
-    | '/use-cases/financial-services'
     | '/platform'
     | '/pricing'
     | '/privacy'
@@ -482,6 +493,9 @@ export interface FileRouteTypes {
     | '/navie/$'
     | '/research/runtime-rca'
     | '/research/runtime-rca.pdf'
+    | '/use-cases/financial-services'
+    | '/use-cases/regression-testing'
+    | '/use-cases/security'
     | '/benchmarks/'
     | '/docs/navie/$'
   fileRoutesById: FileRoutesById
@@ -497,12 +511,10 @@ export interface RootRouteChildren {
   CompatibilityRoute: typeof CompatibilityRoute
   EnterpriseRoute: typeof EnterpriseRoute
   ExamplesRoute: typeof ExamplesRoute
+  FeaturesRoute: typeof FeaturesRoute
   GetAppmapRoute: typeof GetAppmapRoute
   GoldTracesRoute: typeof GoldTracesRoute
   HowItWorksRoute: typeof HowItWorksRoute
-  UseCasesSecurityRoute: typeof UseCasesSecurityRoute
-  UseCasesRegressionTestingRoute: typeof UseCasesRegressionTestingRoute
-  UseCasesFinancialServicesRoute: typeof UseCasesFinancialServicesRoute
   PlatformRoute: typeof PlatformRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -522,6 +534,9 @@ export interface RootRouteChildren {
   NavieSplatRoute: typeof NavieSplatRoute
   ResearchRuntimeRcaRoute: typeof ResearchRuntimeRcaRoute
   ResearchRuntimeRcaDotpdfRoute: typeof ResearchRuntimeRcaDotpdfRoute
+  UseCasesFinancialServicesRoute: typeof UseCasesFinancialServicesRoute
+  UseCasesRegressionTestingRoute: typeof UseCasesRegressionTestingRoute
+  UseCasesSecurityRoute: typeof UseCasesSecurityRoute
   DocsNavieSplatRoute: typeof DocsNavieSplatRoute
 }
 
@@ -604,27 +619,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/use-cases/security': {
-      id: '/use-cases/security'
-      path: '/use-cases/security'
-      fullPath: '/use-cases/security'
-      preLoaderRoute: typeof UseCasesSecurityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/use-cases/regression-testing': {
-      id: '/use-cases/regression-testing'
-      path: '/use-cases/regression-testing'
-      fullPath: '/use-cases/regression-testing'
-      preLoaderRoute: typeof UseCasesRegressionTestingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/use-cases/financial-services': {
-      id: '/use-cases/financial-services'
-      path: '/use-cases/financial-services'
-      fullPath: '/use-cases/financial-services'
-      preLoaderRoute: typeof UseCasesFinancialServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/gold-traces': {
       id: '/gold-traces'
       path: '/gold-traces'
@@ -637,6 +631,13 @@ declare module '@tanstack/react-router' {
       path: '/get-appmap'
       fullPath: '/get-appmap'
       preLoaderRoute: typeof GetAppmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features': {
+      id: '/features'
+      path: '/features'
+      fullPath: '/features'
+      preLoaderRoute: typeof FeaturesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/examples': {
@@ -715,6 +716,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/benchmarks/'
       preLoaderRoute: typeof BenchmarksIndexRouteImport
       parentRoute: typeof BenchmarksRoute
+    }
+    '/use-cases/security': {
+      id: '/use-cases/security'
+      path: '/use-cases/security'
+      fullPath: '/use-cases/security'
+      preLoaderRoute: typeof UseCasesSecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/use-cases/regression-testing': {
+      id: '/use-cases/regression-testing'
+      path: '/use-cases/regression-testing'
+      fullPath: '/use-cases/regression-testing'
+      preLoaderRoute: typeof UseCasesRegressionTestingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/use-cases/financial-services': {
+      id: '/use-cases/financial-services'
+      path: '/use-cases/financial-services'
+      fullPath: '/use-cases/financial-services'
+      preLoaderRoute: typeof UseCasesFinancialServicesRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/research/runtime-rca.pdf': {
       id: '/research/runtime-rca.pdf'
@@ -821,12 +843,10 @@ const rootRouteChildren: RootRouteChildren = {
   CompatibilityRoute: CompatibilityRoute,
   EnterpriseRoute: EnterpriseRoute,
   ExamplesRoute: ExamplesRoute,
+  FeaturesRoute: FeaturesRoute,
   GetAppmapRoute: GetAppmapRoute,
   GoldTracesRoute: GoldTracesRoute,
   HowItWorksRoute: HowItWorksRoute,
-  UseCasesSecurityRoute: UseCasesSecurityRoute,
-  UseCasesRegressionTestingRoute: UseCasesRegressionTestingRoute,
-  UseCasesFinancialServicesRoute: UseCasesFinancialServicesRoute,
   PlatformRoute: PlatformRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
@@ -847,6 +867,9 @@ const rootRouteChildren: RootRouteChildren = {
   NavieSplatRoute: NavieSplatRoute,
   ResearchRuntimeRcaRoute: ResearchRuntimeRcaRoute,
   ResearchRuntimeRcaDotpdfRoute: ResearchRuntimeRcaDotpdfRoute,
+  UseCasesFinancialServicesRoute: UseCasesFinancialServicesRoute,
+  UseCasesRegressionTestingRoute: UseCasesRegressionTestingRoute,
+  UseCasesSecurityRoute: UseCasesSecurityRoute,
   DocsNavieSplatRoute: DocsNavieSplatRoute,
 }
 export const routeTree = rootRouteImport

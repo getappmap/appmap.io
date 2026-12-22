@@ -11,7 +11,7 @@ export const GITHUB_URL = "https://github.com/getappmap";
 // `external` marks same-domain paths served by the legacy Jekyll site via the
 // Worker proxy fallback — they must render as plain <a>, not router <Link>.
 const navLinks: { label: string; href: string; external?: boolean }[] = [
-  { label: "How it works", href: "/how-it-works" },
+  { label: "Features", href: "/features" },
   { label: "Benchmarks", href: "/benchmarks" },
   { label: "Enterprise", href: "/enterprise" },
   { label: "Pricing", href: "/pricing" },

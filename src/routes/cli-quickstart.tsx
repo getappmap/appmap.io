@@ -1,8 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AgentFirstTasks, FirstAnalysisPair } from "@/components/common/AgentFirstTasks";
 import { Header } from "@/components/layout/Header";
 import {
-  AGENT_INSTRUCTIONS_URL,
   COMMUNITY_SLACK_URL,
   INSTALL_SKILLS_DOCS_URL,
   SKILLS_REPO_URL,
@@ -10,7 +8,7 @@ import {
 
 const title = "CLI + skills quickstart | AppMap";
 const description =
-  "Paste one plain-text prompt into your existing agent to investigate how your repository runs and request an AppMap diagram, with optional manual CLI and MCP references below.";
+  "Install the AppMap CLI, record a test, query the result, and connect an optional MCP client, step by step from the command line.";
 const url = "https://appmap.io/cli-quickstart";
 
 export const Route = createFileRoute("/cli-quickstart")({
@@ -165,35 +163,17 @@ function CliQuickstartPage() {
               Run AppMap from the command line.
             </h1>
             <p className="mt-5 max-w-[780px] text-[18px] leading-[1.65] text-[#a99fc7]">
-              Open your project in your coding agent. Paste the prompt below to trace one workflow and see what needs attention. No saved baseline required.
+              These are the steps <code className={code}>appmap-setup</code> runs for you. Follow
+              them yourself to install the CLI, record a test and inspect the result.
             </p>
-            <p className="mt-3 max-w-[780px] text-[15px] leading-[1.65] text-[#a99fc7]">
-              The prompt is ordinary text. Your agent follows AppMap&apos;s instructions with its
-              existing tools.
-            </p>
-            <div className="mt-8">
-              <FirstAnalysisPair />
-            </div>
-            <p className="mt-4 text-[14px] leading-[1.6] text-[#a99fc7]">
-              Prefer a temporary trial?{" "}
-              <Link to="/security-faq" hash="try-skills" className={linkAccent}>
-                Use a separate branch or worktree &rarr;
+            <p className="mt-3 text-[15px] leading-[1.65] text-[#a99fc7]">
+              Prefer to have your agent do it?{" "}
+              <Link to="/get-appmap" className={linkAccent}>
+                Paste one prompt instead &rarr;
               </Link>
             </p>
-            <p className="mt-5 text-[14px] leading-[1.6] text-[#a99fc7]">
-              <a
-                href={AGENT_INSTRUCTIONS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-[#f2effb] underline decoration-[#ff07aa] underline-offset-4 hover:text-[#ff07aa]"
-              >
-                Agent setup instructions
-              </a>{" "}
-              <span className="break-all">{AGENT_INSTRUCTIONS_URL}</span>
-            </p>
-            <AgentFirstTasks />
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/how-it-works" hash="before-merge" className={docBtn}>
+              <Link to="/features" hash="before-merge" className={docBtn}>
                 What AppMap catches &rarr;
               </Link>
               <a
@@ -218,16 +198,6 @@ function CliQuickstartPage() {
 
         <section className="px-6 pb-16">
           <div className="mx-auto max-w-[1080px] space-y-5">
-            <div className="pt-4">
-              <h2 className="text-[24px] font-extrabold tracking-[-0.6px] text-[#f2effb] sm:text-[28px]">
-                Optional manual CLI reference
-              </h2>
-              <p className="mt-2 text-[15px] leading-[1.65] text-[#a99fc7]">
-                Prefer to run each step yourself, or check what{" "}
-                <code className={code}>appmap-setup</code> configures? Here are the underlying CLI
-                mechanics. Your agent can handle them through the shared prompt above.
-              </p>
-            </div>
             {steps.map((s) => (
               <div key={s.n} className="rounded-2xl border border-[#2c2353] bg-[#1c1538] p-6">
                 <div className="flex items-baseline gap-4">

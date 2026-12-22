@@ -66,9 +66,9 @@ export function HomeHero() {
         </div>
 
         <div className="order-2 min-w-0 lg:order-none">
-          <InteractionWebPanel homepage />
+          <InteractionWebPanel />
           <Link
-            to="/how-it-works"
+            to="/features"
             className="mt-5 inline-block font-semibold text-am-ink underline underline-offset-4"
           >
             See how AppMap compares two runs →

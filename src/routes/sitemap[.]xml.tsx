@@ -8,7 +8,7 @@ const entries = [
   { path: "/use-cases/regression-testing", priority: "0.8", changefreq: "monthly" as const },
   { path: "/use-cases/financial-services", priority: "0.8", changefreq: "monthly" as const },
   { path: "/", priority: "1.0", changefreq: "weekly" as const },
-  { path: "/how-it-works", priority: "0.9", changefreq: "weekly" as const },
+  { path: "/features", priority: "0.9", changefreq: "weekly" as const },
   { path: "/architecture", priority: "0.8", changefreq: "monthly" as const },
   { path: "/benchmarks", priority: "0.9", changefreq: "monthly" as const },
   { path: "/benchmarks/swe-bench", priority: "0.8", changefreq: "monthly" as const },

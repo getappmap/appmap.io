@@ -92,7 +92,7 @@ export function UseCasePage({ index }: { index: number }) {
           <CopyablePrompt label="Paste this into your coding agent" buttonLabel="Copy review prompt" prompt={prompt} rows={6} />
           <div className="mt-6 flex flex-wrap gap-6 font-semibold text-am-brand">
             <a href="/get-appmap">Set up AppMap →</a>
-            <a href="/how-it-works#before-merge">See how it works →</a>
+            <a href="/features">Explore features →</a>
             <a href="/book-a-demo">Book a demo →</a>
           </div>
         </section>

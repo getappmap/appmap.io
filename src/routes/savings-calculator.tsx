@@ -131,7 +131,7 @@ function SavingsCalculatorPage() {
               <Link to="/pricing" className={secondaryButton}>
                 Review pricing
               </Link>
-              <Link to="/how-it-works" hash="before-merge" className={secondaryButton}>
+              <Link to="/features" hash="before-merge" className={secondaryButton}>
                 See what AppMap catches
               </Link>
             </div>

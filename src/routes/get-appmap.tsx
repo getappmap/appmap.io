@@ -186,7 +186,7 @@ function GetAppMapPage() {
               </div>
             </details>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[13.5px]">
-              <Link to="/how-it-works" hash="before-merge" className={referenceLink}>
+              <Link to="/features" hash="before-merge" className={referenceLink}>
                 What AppMap catches
               </Link>
               <Link to="/pricing" className={referenceLink}>

@@ -14,7 +14,7 @@ const cols: {
   {
     heading: "Product",
     links: [
-      { label: "How it works", href: "/how-it-works" },
+      { label: "Features", href: "/features" },
       { label: "Gold Traces", href: "/gold-traces" },
       { label: "Benchmarks", href: "/benchmarks" },
       { label: "Pricing", href: "/pricing" },
